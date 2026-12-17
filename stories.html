@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قصص الأطفال | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصورة، أحاجي، حساب ذهني، أغاني أطفال ومعلومات — Kids stories, riddles, mental math, songs and facts, free Arabic & English.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/stories.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body>
+<script>header()</script><main>
+<div class="card"><h2 data-t="stories"></h2>
+<select id="genre"></select><input id="hero" data-tph="name">
+<button onclick="makeStory()" data-t="make"></button><button class="alt" onclick="listenStory()" data-t="listen"></button><button class="gold" onclick="speechSynthesis.cancel()" data-t="stop"></button>
+<div id="pic"></div><h3 id="stitle"></h3><p class="story" id="story"></p>
+<div class="card"><h3 data-t="quiz"></h3><p id="q"></p><div id="opts"></div><p class="feedback" id="fb"></p></div></div>
+</main><script>footer()</script><script>
+const GENRES={ar:["حكاية قبل النوم 🌙","مغامرة الحيوانات 🦊","الفضاء والنجوم 🚀","البحر والكنز ⛵","الصداقة واللطف 💛","المدرسة والأصدقاء 🎒"],en:["Bedtime tale 🌙","Animal adventure 🦊","Space & stars 🚀","Sea & treasure ⛵","Friendship & kindness 💛","School & friends 🎒"]};
+const HEROES={ar:["نور","ليلى","عمر","سلمى","يوسف","مريم"],en:["Noor","Layla","Omar","Salma","Yusuf","Maryam"]};
+const FRIENDS={ar:["الأرنب فلفل","البومة حكيمة","السلحفاة لولو","العصفور زقزوق"],en:["Pepper the rabbit","Wise the owl","Lulu the turtle","Ziggy the bird"]};
+let current="";
+function makeStory(){let g=document.getElementById('genre').selectedIndex;let hero=document.getElementById('hero').value.trim()||HEROES[lang][Math.floor(Math.random()*6)];
+let fr=FRIENDS[lang][Math.floor(Math.random()*4)];document.getElementById('pic').innerHTML=scene();
+let ar=[`في قرية صغيرة تلمع تحت النجوم، عاش ${hero} الذي يحب الاستكشاف والضحك. في صباح مشمس، سمع ${hero} صوتاً صغيراً ينادي من خلف الشجرة الكبيرة: «ساعدني!». ركض بسرعة فوجد ${fr} عالقاً بين الأغصان، فمدّ يده بلطف وأنقذه.`,
+`قال ${fr}: «شكراً يا ${hero}! سأريك مكاناً سرياً لا يعرفه أحد». مشيا معاً عبر الحقول الخضراء، عدّا الفراشات: واحدة، اثنتان، ثلاث... حتى وصلا إلى باب صغير مضيء تحت قوس قزح. طرق ${hero} الباب ثلاث مرات: طق، طق، طق!`,
+`انفتح الباب على حديقة عجيبة فيها أزهار تغني وأشجار تحمل فواكه على شكل نجوم. لكن الحديقة كانت حزينة، لأن نبع الماء توقف. فكّر ${hero} جيداً، ثم حفر قناة صغيرة بالعصا، وساعده ${fr}، فعاد الماء يجري ويضحك من جديد.`,
+`رقصت الأزهار وغنّت الطيور، وأهدت الحديقةُ ${hero} نجمة ذهبية صغيرة تلمع كلما ساعد صديقاً. عاد ${hero} إلى البيت قبل الغروب، وحكى لأمه المغامرة وهو يبتسم.`,
+`وفي الليل، وضع ${hero} النجمة بجانب سريره، وأغمض عينيه وهو يعرف أن اللطف والشجاعة والتفكير يجعلون كل يوم مغامرة جميلة. تصبحون على خير يا أبطال! 🌙`];
+let en=[`In a small village shining under the stars lived ${hero}, who loved exploring and laughing. One sunny morning, ${hero} heard a tiny voice calling from behind the big tree: "Help me!" ${hero} ran quickly and found ${fr} stuck between the branches, and gently rescued the little friend.`,
+`${fr} said: "Thank you, ${hero}! I will show you a secret place nobody knows." Together they walked through green fields, counting butterflies: one, two, three... until they reached a small glowing door under a rainbow. ${hero} knocked three times: knock, knock, knock!`,
+`The door opened onto a magical garden where flowers sang and trees carried star-shaped fruit. But the garden was sad, because its spring had stopped. ${hero} thought carefully, dug a small channel with a stick, and with help from ${fr}, the water flowed and laughed again.`,
+`The flowers danced and the birds sang, and the garden gave ${hero} a small golden star that shines whenever you help a friend. ${hero} went home before sunset and told the adventure with a big smile.`,
+`At night, ${hero} put the star beside the bed and closed sleepy eyes, knowing that kindness, courage and thinking make every day a beautiful adventure. Good night, little heroes! 🌙`];
+let parts=lang==='ar'?ar:en;current=parts.join("\n\n");
+document.getElementById('stitle').textContent=(lang==='ar'?'مغامرة ':'The adventure of ')+hero;
+document.getElementById('story').textContent=current;addStar();
+let q=lang==='ar'?`من ساعد ${hero} في الحديقة؟`:`Who helped ${hero} in the garden?`;
+document.getElementById('q').textContent=q;
+let opts=[fr,lang==='ar'?'الذئب':'the wolf',lang==='ar'?'لا أحد':'nobody'].sort(()=>Math.random()-.5);
+document.getElementById('opts').innerHTML=opts.map(o=>`<button class="opt alt" onclick="answer(this,'${fr.replace(/'/g,"")}')">${o}</button>`).join('');
+document.getElementById('fb').textContent='';}
+function answer(btn,right){let ok=btn.textContent===right;document.getElementById('fb').textContent=ok?t('correct'):t('wrong');if(ok)addStar(2);}
+function listenStory(){if(current)speak(current)}
+function onLang(){let sel=document.getElementById('genre');let i=sel.selectedIndex<0?0:sel.selectedIndex;sel.innerHTML=GENRES[lang].map(g=>`<option>${g}</option>`).join('');sel.selectedIndex=i;makeStory();}
+</script></body></html>

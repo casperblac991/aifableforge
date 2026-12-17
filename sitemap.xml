@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://aifableforge.site/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://aifableforge.site/</loc></url>
+<url><loc>https://aifableforge.site/stories.html</loc></url>
+<url><loc>https://aifableforge.site/riddles.html</loc></url>
+<url><loc>https://aifableforge.site/math.html</loc></url>
+<url><loc>https://aifableforge.site/facts.html</loc></url>
+<url><loc>https://aifableforge.site/music.html</loc></url>
+<url><loc>https://aifableforge.site/videos.html</loc></url>
+</urlset>

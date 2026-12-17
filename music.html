@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أغاني الأطفال | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصورة، أحاجي، حساب ذهني، أغاني أطفال ومعلومات — Kids stories, riddles, mental math, songs and facts, free Arabic & English.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/music.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body>
+<script>header()</script><main>
+<div class="card"><div id="pic"></div><h2 data-t="music"></h2><div id="songs"></div>
+<p class="feedback" id="now"></p><button class="gold" onclick="stopMusic()" data-t="pause"></button></div></main><script>footer()</script><script>
+const SONGS={ar:[["⭐ نجمة صغيرة (Twinkle)",[261,261,392,392,440,440,392,349,349,330,330,294,294,261]],["🐑 مريم والحمل الصغير",[330,294,261,294,330,330,330,294,294,294,330,392,392]],["🌙 تهويدة النوم الهادئة",[392,330,261,294,330,392,440,392,330,294,261]],["🔢 أغنية العد 1-2-3",[261,294,330,349,392,440,494,523,494,440,392,349,330,294,261]],["🎵 لحن الفرح الأصلي",[523,587,659,784,659,587,523,587,659,587,523]]],
+en:[["⭐ Twinkle Twinkle Little Star",[261,261,392,392,440,440,392,349,349,330,330,294,294,261]],["🐑 Mary Had a Little Lamb",[330,294,261,294,330,330,330,294,294,294,330,392,392]],["🌙 Gentle Bedtime Lullaby",[392,330,261,294,330,392,440,392,330,294,261]],["🔢 Counting Song 1-2-3",[261,294,330,349,392,440,494,523,494,440,392,349,330,294,261]],["🎵 Original Happy Tune",[523,587,659,784,659,587,523,587,659,587,523]]]};
+let ctx,timers=[];
+function stopMusic(){timers.forEach(clearTimeout);timers=[];if(ctx)ctx.close();ctx=null;document.getElementById('now').textContent='';}
+function playSong(i){stopMusic();ctx=new(window.AudioContext||window.webkitAudioContext)();let notes=SONGS[lang][i][1];
+document.getElementById('now').textContent='🎶 '+SONGS[lang][i][0];document.getElementById('pic').innerHTML=scene();
+notes.forEach((f,k)=>{timers.push(setTimeout(()=>{if(!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(.25,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.55);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.6);},k*480));});
+addStar();}
+function onLang(){document.getElementById('pic').innerHTML=scene(9);
+document.getElementById('songs').innerHTML=SONGS[lang].map((s,i)=>`<button class="opt alt" onclick="playSong(${i})">${s[0]}</button>`).join('');}
+</script></body></html>

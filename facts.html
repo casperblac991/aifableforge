@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معلومات جديدة | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصورة، أحاجي، حساب ذهني، أغاني أطفال ومعلومات — Kids stories, riddles, mental math, songs and facts, free Arabic & English.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/facts.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body>
+<script>header()</script><main>
+<div class="card"><div id="pic"></div><h2 data-t="facts"></h2><p class="story" id="fact"></p>
+<button onclick="showFact()" data-t="newfact"></button><button class="alt" onclick="speak(document.getElementById('fact').textContent)" data-t="listen"></button></div>
+<div class="grid" id="cards"></div></main><script>footer()</script><script>
+const F={ar:["🦒 الزرافة أطول حيوان بري، ولسانها أزرق طويل يساعدها على أكل أوراق الشجر العالية.","🐙 للأخطبوط ثلاثة قلوب وثماني أذرع، ويستطيع تغيير لونه للاختباء.","🌙 القمر لا يضيء بنفسه، بل يعكس ضوء الشمس.","🦋 الفراشات تتذوق بأقدامها وتشم بقرونها.","🍯 العسل غذاء لا يفسد، ووجد العلماء عسلاً قديماً جداً صالحاً للأكل.","🐧 البطريق لا يطير لكنه سبّاح رائع وسريع تحت الماء.","🌈 قوس قزح يظهر عندما يمر ضوء الشمس عبر قطرات المطر.","🦉 البومة تدير رأسها كثيراً لترى حولها دون تحريك جسمها.","🚀 أول إنسان مشى على القمر كان نيل أرمسترونغ عام 1969.","🐘 الفيل يستخدم خرطومه للشرب والشم والإمساك بالأشياء."],
+en:["🦒 The giraffe is the tallest land animal, with a long blue tongue for high leaves.","🐙 An octopus has three hearts and eight arms, and can change color to hide.","🌙 The Moon does not make its own light; it reflects sunlight.","🦋 Butterflies taste with their feet and smell with their antennae.","🍯 Honey does not spoil; very old honey was found still good to eat.","🐧 Penguins cannot fly, but they are fast, wonderful swimmers.","🌈 A rainbow appears when sunlight passes through raindrops.","🦉 An owl can turn its head far around to look behind.","🚀 The first person to walk on the Moon was Neil Armstrong in 1969.","🐘 An elephant uses its trunk to drink, smell and grab things."]};
+function showFact(){let f=F[lang];document.getElementById('fact').textContent=f[Math.floor(Math.random()*f.length)];document.getElementById('pic').innerHTML=scene();addStar();}
+function onLang(){showFact();document.getElementById('cards').innerHTML=F[lang].map((f,i)=>`<div class="tile">${scene(i*13+2)}<p>${f}</p></div>`).join('');}
+</script></body></html>

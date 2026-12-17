@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الحساب الذهني | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصورة، أحاجي، حساب ذهني، أغاني أطفال ومعلومات — Kids stories, riddles, mental math, songs and facts, free Arabic & English.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/math.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body>
+<script>header()</script><main>
+<div class="card"><h2 data-t="math"></h2><select id="level"><option value="10">⭐ 1-10</option><option value="20">⭐⭐ 1-20</option><option value="100">⭐⭐⭐ 1-100</option></select>
+<p class="big" id="prob"></p><div id="opts"></div><p class="feedback" id="fb"></p>
+<p><span data-t="score"></span>: <b id="score">0</b> · ⏱ <b id="timer">0</b></p>
+<button onclick="newProb()" data-t="next"></button></div></main><script>footer()</script><script>
+let ans=0,score=0,sec=0;setInterval(()=>{sec++;let e=document.getElementById('timer');if(e)e.textContent=sec;},1000);
+function newProb(){let max=+document.getElementById('level').value;let a=1+Math.floor(Math.random()*max),b=1+Math.floor(Math.random()*max);
+let ops=['+','-','×'];let op=max<=10?ops[Math.floor(Math.random()*2)]:ops[Math.floor(Math.random()*3)];
+if(op==='-'&&b>a)[a,b]=[b,a];if(op==='×'){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8);}
+ans=op==='+'?a+b:op==='-'?a-b:a*b;document.getElementById('prob').textContent=`${a} ${op} ${b} = ؟`;
+let set=new Set([ans]);while(set.size<4)set.add(Math.max(0,ans+[-3,-2,-1,1,2,3,10][Math.floor(Math.random()*7)]));
+document.getElementById('opts').innerHTML=[...set].sort(()=>Math.random()-.5).map(o=>`<button class="opt" onclick="pick(${o})">${o}</button>`).join('');
+document.getElementById('fb').textContent='';}
+function pick(o){let ok=o===ans;document.getElementById('fb').textContent=ok?t('correct'):t('wrong');if(ok){score+=10;addStar();document.getElementById('score').textContent=score;setTimeout(newProb,900);}}
+function onLang(){newProb();}
+</script></body></html>
