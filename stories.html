@@ -27,13 +27,17 @@ let en=[`In a small village shining under the stars lived ${hero}, who loved exp
 `At night, ${hero} put the star beside the bed and closed sleepy eyes, knowing that kindness, courage and thinking make every day a beautiful adventure. Good night, little heroes! 🌙`];
 let parts=lang==='ar'?ar:en;current=parts.join("\n\n");
 document.getElementById('stitle').textContent=(lang==='ar'?'مغامرة ':'The adventure of ')+hero;
-document.getElementById('story').textContent=current;addStar();
+document.getElementById('story').innerHTML=current.split(/(\s+)/).map(w=>w.trim()?`<span class="word">${w}</span>`:w).join('');addStar();
 let q=lang==='ar'?`من ساعد ${hero} في الحديقة؟`:`Who helped ${hero} in the garden?`;
 document.getElementById('q').textContent=q;
 let opts=[fr,lang==='ar'?'الذئب':'the wolf',lang==='ar'?'لا أحد':'nobody'].sort(()=>Math.random()-.5);
 document.getElementById('opts').innerHTML=opts.map(o=>`<button class="opt alt" onclick="answer(this,'${fr.replace(/'/g,"")}')">${o}</button>`).join('');
 document.getElementById('fb').textContent='';}
 function answer(btn,right){let ok=btn.textContent===right;document.getElementById('fb').textContent=ok?t('correct'):t('wrong');if(ok)addStar(2);}
-function listenStory(){if(current)speak(current)}
+let hlTimer;function listenStory(){if(!current)return;speechSynthesis.cancel();let words=[...document.querySelectorAll('#story .word')];
+let u=new SpeechSynthesisUtterance(current);u.lang=lang==='ar'?'ar-SA':'en-US';u.rate=.82;
+u.onboundary=e=>{if(e.charIndex==null)return;let upto=current.slice(0,e.charIndex).trim().split(/\s+/).length-1;
+words.forEach((w,i)=>w.classList.toggle('hl',i===upto))};
+u.onend=()=>words.forEach(w=>w.classList.remove('hl'));speechSynthesis.speak(u)}
 function onLang(){let sel=document.getElementById('genre');let i=sel.selectedIndex<0?0:sel.selectedIndex;sel.innerHTML=GENRES[lang].map(g=>`<option>${g}</option>`).join('');sel.selectedIndex=i;makeStory();}
 </script></body></html>

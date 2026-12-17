@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الأهل | AI Fable Forge Kids</title><meta name="description" content="Kids Arabic English free stories songs games — AI Fable Forge">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/parents.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body><script>header()</script><main>
+<div class="card"><h2 data-t="parents"></h2><div id="stats" class="story"></div>
+<button onclick="window.print()">🖨️ <span id="pr"></span></button>
+<button class="gold" onclick="if(confirm('Reset?')){localStorage.clear();location.reload()}">↺ Reset</button>
+<p class="story" id="note"></p></div></main><script>footer()</script><script>
+function onLang(){let ar=lang==='ar';document.getElementById('pr').textContent=ar?'اطبع التقرير':'Print report';
+document.getElementById('stats').innerHTML=
+`⭐ ${ar?'النجوم':'Stars'}: <b>${stars()}</b><br>🏆 ${ar?'المستوى':'Level'}: <b>${level()}</b><br>🔥 ${ar?'أيام متتالية':'Day streak'}: <b>${streak()}</b><br>`+
+`🎯 ${ar?'أنشطة منجزة':'Activities done'}: <b>${localStorage.getItem('aff-acts')||0}</b><br>👀 ${ar?'زيارات':'Visits'}: <b>${localStorage.getItem('aff-visits')||0}</b><br>`+
+`🕐 ${ar?'آخر نشاط':'Last activity'}: <b>${localStorage.getItem('aff-lastact')||'-'}</b>`;
+document.getElementById('note').textContent=ar?'كل البيانات على هذا الجهاز فقط، لا حساب ولا تتبع ولا إعلانات. نصيحة: 20 دقيقة لعب ثم استراحة للعينين.':'All data stays on this device only — no account, no tracking, no ads. Tip: 20 minutes of play, then an eye break.'}
+</script></body></html>

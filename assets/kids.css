@@ -33,3 +33,14 @@ main,header,footer{position:relative;z-index:1}
 .memcard{font-size:44px;padding:22px 0;background:#2a1a5e;border-radius:16px;cursor:pointer;text-align:center}
 .progressbar{height:20px;background:#0a0f2a;border-radius:999px;overflow:hidden}.progressbar div{height:100%;background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan));transition:width .8s}
 .daily{border:2px dashed var(--gold)}
+
+/* TOP-10 colors: bright kid palette on platform navy */
+.quest{display:block;background:#0d2a4a;border:2px solid var(--cyan);border-radius:16px;padding:14px;margin:10px 0;font-size:1.2rem;font-weight:800;cursor:pointer}
+.quest.done{border-color:var(--green);opacity:.75;text-decoration:line-through}.quest input{width:26px;height:26px;vertical-align:middle}
+.tile.locked{opacity:.45;filter:grayscale(1)}
+.path{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.step{display:flex;flex-direction:column;align-items:center;width:150px;height:150px;border-radius:50%;justify-content:center;color:#02131c;text-decoration:none;font-size:1.1rem;animation:bounce 2.4s ease-in-out infinite}
+.step span{font-size:48px}.s0{background:linear-gradient(160deg,#6ee7b7,#34d399)}.s1{background:linear-gradient(160deg,#fde68a,#f59e0b);animation-delay:.4s}.s2{background:linear-gradient(160deg,#f9a8d4,#ec4899);color:#fff;animation-delay:.8s}
+.trail{color:var(--gold);font-size:2rem;letter-spacing:4px}
+.word.hl{background:var(--gold);color:#2a1800;border-radius:6px;padding:0 3px}
+@media print{header,footer,nav,button,.floaters{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #999;background:#fff;color:#000}}

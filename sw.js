@@ -1,0 +1,3 @@
+const C='aff-v2';const F=['index.html','stories.html','riddles.html','math.html','facts.html','music.html','videos.html','games.html','parents.html','printables.html','assets/kids.css','assets/kids.js','images/hero.svg','og-image.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{let cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl));return res}).catch(()=>caches.match('index.html')))));
