@@ -10,3 +10,26 @@ input,select{padding:11px;border-radius:10px;border:1px solid #3b3480;background
 #scene{width:100%;border-radius:16px}.story{font-size:1.18rem;white-space:pre-line}.stars{font-size:1.3rem;color:var(--gold)}.big{font-size:2.2rem;text-align:center;font-weight:900}.opt{display:block;width:100%;margin:8px 0}.feedback{font-weight:800;font-size:1.15rem;text-align:center;min-height:1.6em}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px}.lang{float:left}[dir=ltr] .lang{float:right}footer{color:var(--muted);text-align:center}a{color:var(--cyan)}
 .badge{display:inline-block;background:#2a1a5e;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px;margin:3px;font-weight:700}
+/* ALIVE upgrade */
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-26px) rotate(3deg)}}
+@keyframes floaty{0%{transform:translateY(20px)}100%{transform:translateY(-110vh)}}
+@keyframes wiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes popIn{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+@keyframes rainbow{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.4)}}
+.mascot{font-size:110px;display:inline-block;animation:bounce 1.6s ease-in-out infinite;cursor:pointer;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5))}
+.mascot:active{animation:wiggle .4s ease-in-out 3}
+.bubble{display:inline-block;background:#fff;color:#2a1052;font-weight:800;border-radius:22px;padding:14px 20px;max-width:420px;vertical-align:top;margin:18px;position:relative;animation:popIn .6s}
+.floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaters span{position:absolute;bottom:-60px;font-size:34px;animation:floaty linear infinite;opacity:.85}
+main,header,footer{position:relative;z-index:1}
+.tile{transition:.25s}.tile:hover{transform:translateY(-8px) scale(1.04) rotate(-1deg);border-color:var(--gold)}
+.confetti{position:fixed;top:-20px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.tapchar{cursor:pointer;transition:.2s}.tapchar:hover{transform:scale(1.15)}
+.balloon{position:absolute;font-size:64px;cursor:pointer;animation:bounce 2s infinite;user-select:none}
+#gameArea{position:relative;height:420px;background:linear-gradient(#0b2a5e,#7c3aed);border-radius:20px;overflow:hidden}
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:auto}
+.memcard{font-size:44px;padding:22px 0;background:#2a1a5e;border-radius:16px;cursor:pointer;text-align:center}
+.progressbar{height:20px;background:#0a0f2a;border-radius:999px;overflow:hidden}.progressbar div{height:100%;background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan));transition:width .8s}
+.daily{border:2px dashed var(--gold)}

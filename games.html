@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب متحركة | AI Fable Forge Kids Games</title><meta name="description" content="Balloon pop and memory games for kids, free Arabic and English.">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body>
+<script>header()</script><main>
+<div class="card"><div id="mascotBox"></div><h2 id="g1"></h2><p class="big" id="bscore"></p><div id="gameArea"></div>
+<button class="gold" onclick="startBalloons()" id="startBtn"></button></div>
+<div class="card"><h2 id="g2"></h2><p class="feedback" id="mfeed"></p><div class="memgrid" id="mem"></div>
+<button onclick="startMemory()" id="memBtn"></button></div>
+</main><script>footer()</script><script>
+let popped=0,timer;
+function startBalloons(){popped=0;upd();let a=document.getElementById('gameArea');a.innerHTML='';clearInterval(timer);let n=0;
+timer=setInterval(()=>{if(n++>24){clearInterval(timer);if(popped>=15){confetti(90);addStar(3)}return}
+let b=document.createElement('span');b.className='balloon';b.textContent=['🎈','🫧','⭐','🦋'][n%4];
+b.style.left=(5+Math.random()*85)+'%';b.style.top=(55+Math.random()*30)+'%';
+b.onclick=()=>{popped++;sfx('pop');b.textContent='💥';setTimeout(()=>b.remove(),180);upd();if(popped%5===0)confetti(25)};
+a.appendChild(b);setTimeout(()=>b.remove(),3800)},750)}
+function upd(){document.getElementById('bscore').textContent='💥 '+popped+' / 15'}
+let first=null,matched=0;
+function startMemory(){matched=0;first=null;let em=['🦊','🐰','🦁','🐼','🦄','🐸','🦉','🐢'];let deck=[...em,...em].sort(()=>Math.random()-.5);
+document.getElementById('mem').innerHTML=deck.map(e=>`<div class="memcard" data-e="${e}" onclick="flip(this)">❓</div>`).join('');document.getElementById('mfeed').textContent=''}
+function flip(c){if(c.textContent!=='❓')return;c.textContent=c.dataset.e;sfx('pop');
+if(!first){first=c;return}
+if(first.dataset.e===c.dataset.e){matched++;first=null;sfx('win');confetti(20);
+if(matched===8){document.getElementById('mfeed').textContent=t('correct');confetti(100);addStar(3)}}
+else{let f=first;first=null;setTimeout(()=>{f.textContent='❓';c.textContent='❓'},750)}}
+function onLang(){document.getElementById('mascotBox').innerHTML=mascotHTML();
+document.getElementById('g1').textContent=lang==='ar'?'🎈 فرقع 15 بالونة!':'🎈 Pop 15 balloons!';
+document.getElementById('g2').textContent=lang==='ar'?'🧠 لعبة الذاكرة: طابق الحيوانات':'🧠 Memory: match the animals';
+document.getElementById('startBtn').textContent=lang==='ar'?'▶ ابدأ اللعب':'▶ Start playing';
+document.getElementById('memBtn').textContent=lang==='ar'?'🔄 لعبة جديدة':'🔄 New game';upd();startMemory()}
+</script></body></html>
