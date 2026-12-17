@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المستكشف الصغير | Little Explorer — AI Fable Forge</title><meta name="description" content="حروف تنطق، صور مخفية، حيوانات، مشاعر، تزيين فلفل وقصة+حقيقة — phonics, hidden pictures, animals, feelings, dress-up and story+fact pairs, free Arabic & English.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/explore.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<style>
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px}
+.letter{font-size:2.4rem;font-weight:900;padding:16px 0;border-radius:18px;text-align:center;cursor:pointer;color:#02131c;transition:.2s}
+.letter:hover{transform:scale(1.12) rotate(-3deg)}
+.hiddenScene{position:relative;font-size:2.6rem;line-height:1.7;background:linear-gradient(160deg,#0b2a5e,#14532d);border-radius:18px;padding:18px;text-align:center}
+.hiddenScene span{cursor:pointer;display:inline-block;transition:.2s}.hiddenScene span:hover{transform:scale(1.25)}
+.found{outline:4px solid var(--gold);border-radius:50%;background:rgba(255,209,102,.35)}
+.avatarStage{font-size:120px;text-align:center;position:relative;min-height:190px}
+.avatarStage .hat{position:absolute;top:-38px;left:50%;transform:translateX(-50%);font-size:84px}
+.avatarStage .glasses{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:64px}
+.shopItem{font-size:52px}.wordwall{display:flex;flex-wrap:wrap;gap:8px}
+</style></head><body>
+<script>header()</script><main>
+<div class="card"><h2 id="hTitle"></h2><p class="story" id="hIntro"></p></div>
+
+<div class="card"><h2 id="hLetters"></h2><p id="pLetters"></p><div class="letters" id="letters"></div><p class="feedback" id="letterFb"></p></div>
+
+<div class="card"><h2 id="hHidden"></h2><p id="pHidden"></p><div class="hiddenScene" id="hiddenScene"></div><p class="feedback" id="hiddenFb"></p><button onclick="newHidden()" id="btnHidden"></button></div>
+
+<div class="card"><h2 id="hAnimals"></h2><div class="grid" id="animals"></div><p class="story" id="animalInfo"></p></div>
+
+<div class="card"><h2 id="hFeel"></h2><p id="pFeel"></p><div class="grid" id="feelings"></div><p class="feedback" id="feelFb"></p></div>
+
+<div class="card"><h2 id="hPair"></h2><div id="pairBox"></div><button onclick="newPair()" id="btnPair"></button></div>
+
+<div class="card"><h2 id="hLesson"></h2><p class="story" id="lessonTxt"></p><div class="wordwall" id="wordWall"></div><div id="quizBox"></div></div>
+
+<div class="card"><h2 id="hDress"></h2><p id="pDress"></p><div class="avatarStage" id="avatarStage">🦊</div><div class="grid" id="shop"></div><p class="feedback" id="shopFb"></p></div>
+</main><script>footer()</script><script>
+const PALETTE=['#6ee7b7','#fde68a','#f9a8d4','#93c5fd','#c4b5fd','#fca5a5','#67e8f9','#fcd34d'];
+const LETTERS={ar:[['أ','أسد','🦁'],['ب','بطة','🦆'],['ت','تفاح','🍎'],['ث','ثعلب','🦊'],['ج','جمل','🐪'],['ح','حصان','🐴'],['خ','خبز','🍞'],['د','دب','🐻'],['ر','رمان','🍎'],['س','سمكة','🐟'],['ش','شمس','☀️'],['ص','صقر','🦅'],['ط','طائرة','✈️'],['ع','عنب','🍇'],['ف','فيل','🐘'],['ق','قمر','🌙'],['ك','كتاب','📖'],['ل','ليمون','🍋'],['م','موز','🍌'],['ن','نجمة','⭐'],['هـ','هلال','🌙'],['و','وردة','🌹'],['ي','يد','✋']],
+en:[['A','Apple','🍎'],['B','Bear','🐻'],['C','Cat','🐱'],['D','Duck','🦆'],['E','Elephant','🐘'],['F','Fox','🦊'],['G','Grapes','🍇'],['H','Horse','🐴'],['L','Lion','🦁'],['M','Moon','🌙'],['O','Owl','🦉'],['P','Penguin','🐧'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Tiger','🐯'],['W','Whale','🐳']]};
+function renderLetters(){document.getElementById('letters').innerHTML=LETTERS[lang].map((l,i)=>
+`<div class="letter" style="background:${PALETTE[i%8]}" onclick="tapLetter(${i})">${l[0]}<div style="font-size:1.6rem">${l[2]}</div></div>`).join('')}
+function tapLetter(i){let l=LETTERS[lang][i];sfx('pop');
+let txt=lang==='ar'?`حرف ${l[0]}... ${l[1]}!`:`${l[0]} is for ${l[1]}!`;
+document.getElementById('letterFb').textContent=l[2]+' '+txt;speak(txt)}
+
+const HIDDEN_ITEMS=['⭐','🦋','🍓','🐢','🌙','🎈','🐝','🍎'];
+const DECOY=['🌳','🌸','☁️','🍃','🌻','🪨','🌿','🍄','🌼','☀️','🌲','💧','🦜','🐞','🌺','🍂'];
+let hiddenTarget='',hiddenFound=0;
+function newHidden(){hiddenFound=0;hiddenTarget=HIDDEN_ITEMS[Math.floor(Math.random()*HIDDEN_ITEMS.length)];
+let cells=[];for(let i=0;i<3;i++)cells.push(hiddenTarget);
+for(let i=0;i<21;i++)cells.push(DECOY[Math.floor(Math.random()*DECOY.length)]);
+cells.sort(()=>Math.random()-.5);
+document.getElementById('hiddenScene').innerHTML=cells.map(c=>`<span onclick="tapHidden(this,'${c}')">${c}</span>`).join(' ');
+document.getElementById('pHidden').textContent=(lang==='ar'?'ابحث عن 3 من: ':'Find 3 of these: ')+hiddenTarget;
+document.getElementById('hiddenFb').textContent=''}
+function tapHidden(el,c){if(c===hiddenTarget&&!el.classList.contains('found')){el.classList.add('found');hiddenFound++;sfx('star');
+document.getElementById('hiddenFb').textContent=(lang==='ar'?'وجدت ':'Found ')+hiddenFound+'/3 ⭐';
+if(hiddenFound===3){addStar(3);confetti(60);document.getElementById('hiddenFb').textContent=t('correct')}}
+else sfx('pop')}
+
+const ANIMALS={ar:[['🦁','الأسد','ملك الغابة، زئيره يُسمع من بعيد جداً!'],['🐘','الفيل','أكبر حيوان على اليابسة، وخرطومه يشم ويشرب ويلتقط.'],['🐧','البطريق','طائر لا يطير لكنه سبّاح رائع في الماء البارد.'],['🦉','البومة','ترى في الليل وتدير رأسها كثيراً.'],['🐳','الحوت','أكبر حيوان في العالم، ويغني تحت الماء.'],['🦒','الزرافة','أطول حيوان، لسانها طويل وقلبها قوي.'],['🐢','السلحفاة','تعيش سنوات طويلة وتحمل بيتها على ظهرها.'],['🦋','الفراشة','كانت يرقة صغيرة ثم صارت تطير بأجنحة ملونة.']],
+en:[['🦁','Lion','King of the jungle; its roar carries very far!'],['🐘','Elephant','The biggest land animal; its trunk smells, drinks and grabs.'],['🐧','Penguin','A bird that cannot fly but swims wonderfully in cold water.'],['🦉','Owl','Sees at night and turns its head a lot.'],['🐳','Whale','The biggest animal in the world; it sings under water.'],['🦒','Giraffe','The tallest animal, with a long tongue and a strong heart.'],['🐢','Turtle','Lives many years and carries its home on its back.'],['🦋','Butterfly','It was a little caterpillar, then grew colorful wings.']]};
+function renderAnimals(){document.getElementById('animals').innerHTML=ANIMALS[lang].map((a,i)=>
+`<div class="tile" onclick="tapAnimal(${i})"><div style="font-size:64px">${a[0]}</div><h3>${a[1]}</h3></div>`).join('')}
+function tapAnimal(i){let a=ANIMALS[lang][i];sfx('pop');
+document.getElementById('animalInfo').textContent=a[0]+' '+a[1]+': '+a[2];speak(a[1]+'. '+a[2])}
+
+const FEELINGS={ar:[['😊','سعيد','ابتسم وشارك فرحك مع صديق!'],['😢','حزين','لا بأس، خذ نفساً عميقاً واطلب حضناً.'],['😠','غاضب','عدّ حتى 10 وتنفس ببطء، ثم تكلم بهدوء.'],['😴','نعسان','حان وقت قصة قبل النوم.'],['🤗','محب','قل شكراً لمن تحب اليوم.'],['😲','متفاجئ','واو! ما أجمل المفاجآت!']],
+en:[['😊','Happy','Smile and share your joy with a friend!'],['😢','Sad','It is okay. Breathe deeply and ask for a hug.'],['😠','Angry','Count to 10, breathe slowly, then talk calmly.'],['😴','Sleepy','Time for a bedtime story.'],['🤗','Loving','Say thank you to someone you love today.'],['😲','Surprised','Wow! What a lovely surprise!']]};
+function renderFeelings(){document.getElementById('feelings').innerHTML=FEELINGS[lang].map((f,i)=>
+`<div class="tile" onclick="tapFeel(${i})"><div style="font-size:64px">${f[0]}</div><h3>${f[1]}</h3></div>`).join('')}
+function tapFeel(i){let f=FEELINGS[lang][i];sfx('star');addStar(1);
+document.getElementById('feelFb').textContent=f[0]+' '+f[1]+' — '+f[2];speak(f[1]+'. '+f[2])}
+
+const PAIRS={ar:[['🦊 قصة: فلفل والنجمة الضائعة','ساعد فلفل نجمة صغيرة لتعود إلى السماء بمساعدة أصدقائه.','🌟 حقيقة: النجوم شموس بعيدة جداً، وضوؤها يسافر سنوات ليصل إلينا.'],
+['🐢 قصة: السلحفاة والأرنب','فازت السلحفاة لأنها لم تتوقف أبداً.','🐢 حقيقة: بعض السلاحف تعيش أكثر من 100 سنة!'],
+['🌙 قصة: القمر الذي خاف من الظلام','تعلم القمر أن نوره يساعد الأطفال على النوم.','🌙 حقيقة: القمر لا يضيء بنفسه، بل يعكس ضوء الشمس.'],
+['🐝 قصة: النحلة الشجاعة','طارت النحلة بعيداً لتجد أجمل وردة لخليتها.','🍯 حقيقة: النحل يرقص ليخبر أصدقاءه أين توجد الزهور!']],
+en:[['🦊 Story: Pepper and the Lost Star','Pepper helped a little star return to the sky with his friends.','🌟 Fact: Stars are very far suns; their light travels for years to reach us.'],
+['🐢 Story: The Turtle and the Rabbit','The turtle won because she never stopped.','🐢 Fact: Some turtles live more than 100 years!'],
+['🌙 Story: The Moon Afraid of the Dark','The Moon learned its light helps children sleep.','🌙 Fact: The Moon does not shine by itself; it reflects sunlight.'],
+['🐝 Story: The Brave Bee','The bee flew far to find the prettiest flower for her hive.','🍯 Fact: Bees dance to tell friends where the flowers are!']]};
+let pairIdx=0;
+function newPair(){pairIdx=(pairIdx+1)%PAIRS[lang].length;renderPair()}
+function renderPair(){let p=PAIRS[lang][pairIdx];
+document.getElementById('pairBox').innerHTML=`<div class="grid"><div class="tile"><h3>${p[0]}</h3><p>${p[1]}</p></div><div class="tile"><h3>${p[2].split(':')[0]}</h3><p>${p[2]}</p></div></div>
+<button onclick="speakPair()">${t('listen')}</button>`}
+function speakPair(){let p=PAIRS[lang][pairIdx];speak(p[0]+'. '+p[1]+' '+p[2]);addStar(1)}
+
+const LESSON={ar:{txt:'🎬 درس اليوم: دورة الماء! الشمس تسخّن البحر فيصعد البخار، يصير سحاباً، ينزل مطراً، ويعود إلى البحر. اضغط الكلمات لتسمعها، ثم أجب.',
+words:['شمس','بخار','سحاب','مطر','بحر','نهر'],
+q:'من أين يأتي المطر؟',opts:['من السحاب','من الشجرة','من القمر'],ans:0},
+en:{txt:"🎬 Today's lesson: the water cycle! The sun warms the sea, vapor rises, becomes clouds, falls as rain, and returns to the sea. Tap the words to hear them, then answer.",
+words:['sun','vapor','cloud','rain','sea','river'],
+q:'Where does rain come from?',opts:['From clouds','From trees','From the Moon'],ans:0}};
+function renderLesson(){let L=LESSON[lang];document.getElementById('lessonTxt').textContent=L.txt;
+document.getElementById('wordWall').innerHTML=L.words.map(w=>`<button class="alt" onclick="speak('${w}');sfx('pop')">${w} 🔊</button>`).join('');
+document.getElementById('quizBox').innerHTML=`<h3>${L.q}</h3>`+L.opts.map((o,i)=>
+`<button class="opt" onclick="answerLesson(${i})">${o}</button>`).join('')+'<p class="feedback" id="lessonFb"></p>'}
+function answerLesson(i){let L=LESSON[lang],fb=document.getElementById('lessonFb');
+if(i===L.ans){fb.textContent=t('correct');addStar(2);confetti(50)}else{fb.textContent=t('wrong');sfx('pop')}}
+
+const SHOP=[['🎩','hat',5,'قبعة ساحر','Wizard hat'],['👑','hat',10,'تاج الملك','King crown'],['🎀','hat',3,'فيونكة','Bow'],['🕶️','glasses',5,'نظارة نجم','Star glasses'],['🥽','glasses',8,'نظارة سباحة','Swim goggles'],['🌸','hat',2,'وردة','Flower']];
+function owned(){return JSON.parse(localStorage.getItem('aff-shop')||'[]')}
+function wearing(){return JSON.parse(localStorage.getItem('aff-wear')||'{}')}
+function renderShop(){let ow=owned(),w=wearing();
+document.getElementById('avatarStage').innerHTML='🦊'+(w.hat?`<span class="hat">${w.hat}</span>`:'')+(w.glasses?`<span class="glasses">${w.glasses}</span>`:'');
+document.getElementById('shop').innerHTML=SHOP.map((s,i)=>{let has=ow.includes(i);
+return `<div class="tile" onclick="buyItem(${i})"><div class="shopItem">${s[0]}</div><h3>${lang==='ar'?s[3]:s[4]}</h3><p>${has?(lang==='ar'?'✅ عندك — اضغط للبس':'✅ Yours — tap to wear'):s[2]+' ⭐'}</p></div>`}).join('')}
+function buyItem(i){let s=SHOP[i],ow=owned(),w=wearing(),fb=document.getElementById('shopFb');
+if(!ow.includes(i)){if(stars()<s[2]){fb.textContent=lang==='ar'?`تحتاج ${s[2]} نجوم، عندك ${stars()} — العب واكسب المزيد! ⭐`:`You need ${s[2]} stars, you have ${stars()} — play to earn more! ⭐`;sfx('pop');return}
+localStorage.setItem('aff-stars',stars()-s[2]);ow.push(i);localStorage.setItem('aff-shop',JSON.stringify(ow));
+let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();confetti(50)}
+w[s[1]]=w[s[1]]===s[0]?'':s[0];localStorage.setItem('aff-wear',JSON.stringify(w));renderShop();sfx('win')}
+
+function onLang(){
+document.getElementById('hTitle').textContent=lang==='ar'?'🔭 المستكشف الصغير':'🔭 Little Explorer';
+document.getElementById('hIntro').textContent=lang==='ar'?'أفضل ما في منصات الأطفال العالمية، بالعربية: حروف تنطق، صور مخفية، حيوانات، مشاعر، قصة+حقيقة، درس مصور وتزيين فلفل بنجومك!':'The best of global kids platforms, in Arabic & English: talking letters, hidden pictures, animals, feelings, story+fact pairs, a mini lesson and dressing Pepper with your stars!';
+document.getElementById('hLetters').textContent=lang==='ar'?'🔤 الحروف تتكلم':'🔤 Talking letters';
+document.getElementById('pLetters').textContent=lang==='ar'?'اضغط أي حرف لتسمعه مع كلمة وصورة:':'Tap any letter to hear it with a word and picture:';
+document.getElementById('hHidden').textContent=lang==='ar'?'🖼️ الصور المخفية':'🖼️ Hidden pictures';
+document.getElementById('btnHidden').textContent=lang==='ar'?'🔄 مشهد جديد':'🔄 New scene';
+document.getElementById('hAnimals').textContent=lang==='ar'?'🦁 مستكشف الحيوانات':'🦁 Animal explorer';
+document.getElementById('hFeel').textContent=lang==='ar'?'💛 كيف تشعر اليوم؟':'💛 How do you feel today?';
+document.getElementById('pFeel').textContent=lang==='ar'?'اضغط شعورك واكسب نجمة:':'Tap your feeling and earn a star:';
+document.getElementById('hPair').textContent=lang==='ar'?'📚 قصة + حقيقة':'📚 Story + fact';
+document.getElementById('btnPair').textContent=lang==='ar'?'🔄 زوج جديد':'🔄 New pair';
+document.getElementById('hLesson').textContent=lang==='ar'?'🎬 درس مصوّر قصير':'🎬 Short picture lesson';
+document.getElementById('hDress').textContent=lang==='ar'?'👗 زيّن فلفل بنجومك':'👗 Dress Pepper with your stars';
+document.getElementById('pDress').textContent=lang==='ar'?'اكسب النجوم من الأنشطة واشترِ بها قبعات ونظارات لفلفل:':'Earn stars in activities and buy hats and glasses for Pepper:';
+renderLetters();newHidden();renderAnimals();renderFeelings();renderPair();renderLesson();renderShop()}
+</script></body></html>

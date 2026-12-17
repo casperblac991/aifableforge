@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المكتبة المجانية | AI Fable Forge Kids Library</title><meta name="description" content="مكتبة شاملة مجانية وقانونية: كتب وصور وفيديوهات وأغانٍ وتقارير للأطفال والأهل — Free legal Arabic kids library.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/library.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<style>.book{display:block;text-decoration:none}.book img{width:100%;height:150px;object-fit:cover;border-radius:14px}.src{font-size:.85em;opacity:.85}</style></head><body>
+<script>header()</script><main>
+<div class="card"><h2 id="h"></h2><p class="story" id="intro"></p>
+<input id="q" style="width:70%;padding:12px;border-radius:14px;font-size:1.1em" placeholder="🔍 ابحث عن كتاب… Search a book">
+<button onclick="searchOL()" id="searchBtn"></button>
+<div class="grid" id="results"></div></div>
+<div class="card"><h2 id="shelfH"></h2><div class="grid" id="shelf"></div></div>
+<div class="card"><h2 id="imgH"></h2><input id="iq" style="width:70%;padding:12px;border-radius:14px" value="children animals"><button onclick="searchImages()">🔍</button><div class="grid" id="imgs"></div><p class="src">Openverse / Wikimedia Commons — CC licenses, attribution shown per image.</p></div>
+<div class="card"><h2 id="vidH"></h2><div class="grid" id="vids"></div></div>
+<div class="card"><h2 id="songH"></h2><div class="grid" id="songs"></div></div>
+<div class="card"><h2 id="repH"></h2><div class="grid" id="reports"></div></div>
+<div class="card"><h2 id="srcH"></h2><div class="grid" id="sources"></div>
+<p class="src" id="legal"></p></div>
+</main><script>footer()</script><script>
+const BOOKS=[
+["لُؤْلُؤَةُ الصَّبَاحِ","كامل كيلاني","https://downloads.hindawi.org/books/28183971.pdf","مؤسسة هنداوي — مجاني قانوني"],
+["الْحِمَارُ الْقَارِئ","كامل كيلاني","https://downloads.hindawi.org/books/64182791.pdf","مؤسسة هنداوي — مجاني قانوني"],
+["لغز البيت الخفي","محمود سالم","https://downloads.hindawi.org/books/47069137.pdf","مؤسسة هنداوي — مجاني قانوني"],
+["لغز القصر الأخضر","محمود سالم","https://downloads.hindawi.org/books/80802572.pdf","مؤسسة هنداوي — مجاني قانوني"],
+["جزيرة ريوكيو","محمود سالم","https://downloads.hindawi.org/books/73952838.pdf","مؤسسة هنداوي — مجاني قانوني"],
+["الحصان الفضي","محمود سالم","https://downloads.hindawi.org/books/26461483.pdf","مؤسسة هنداوي — مجاني قانوني"],
+["إِهْداءٌ","3asafeer","https://content.digitallibrary.io/ar/book/%d8%a5%d9%90%d9%87%d9%92%d8%af%d8%a7%d8%a1%d9%8c/","المكتبة الرقمية العالمية GDL — CC BY-NC-SA 4.0"],
+["سناء في الفضاء","3asafeer","https://content.digitallibrary.io/ar/book/%d8%b3%d9%86%d8%a7%d8%a1-%d9%81%d9%8a-%d8%a7%d9%84%d9%81%d8%b6%d8%a7%d8%a1/","المكتبة الرقمية العالمية GDL — CC BY-NC-SA 4.0"],
+["البحث عن بلوتو","3asafeer","https://content.digitallibrary.io/ar/book/%d8%a7%d9%84%d8%a8%d8%ad%d8%ab-%d8%b9%d9%86-%d8%a8%d9%84%d9%88%d8%aa%d9%88/","المكتبة الرقمية العالمية GDL — CC BY-NC-SA 4.0"],
+["طَمْطومْ","3asafeer","https://content.digitallibrary.io/ar/book/%d8%b7%d9%85%d9%92%d8%b7%d9%88%d9%85%d9%92/","المكتبة الرقمية العالمية GDL — CC BY-NC-SA 4.0"]];
+const SOURCES=[
+["📚 مؤسسة هنداوي","آلاف الكتب العربية المجانية قانونياً، منها قصص أطفال كامل كيلاني ومحمود سالم","https://www.hindawi.org/books/"],
+["🌍 المكتبة الرقمية العالمية","كتب مصورة عربية للأطفال برخص مفتوحة CC","https://digitallibrary.io/ar"],
+["🦊 StoryWeaver","قصص أطفال مصورة برخصة CC BY 4.0 بلغات كثيرة منها العربية","https://storyweaver.org.in/"],
+["🔎 Open Library","بحث حي في ملايين الكتب مع أغلفة وروابط قراءة","https://openlibrary.org/"],
+["📖 Project Gutenberg","كتب الملكية العامة مجاناً","https://www.gutenberg.org/"],
+["🖼️ Openverse","صور برخص CC مع النسب للمصور","https://openverse.org/"],
+["🏛️ Wikimedia Commons","صور ووسائط حرة","https://commons.wikimedia.org/"],
+["🎬 Internet Archive","فيديوهات وأفلام ملكية عامة","https://archive.org/details/movies"],
+["🎥 Pexels / Pixabay","فيديوهات مجانية للاستخدام","https://www.pexels.com/videos/"],
+["🎵 Free Music Archive","موسيقى برخص CC","https://freemusicarchive.org/"],
+["🎼 Musopen","موسيقى كلاسيكية ملكية عامة","https://musopen.org/"],
+["📊 تقارير UNICEF / UNESCO","تقارير مجانية عن الأطفال والتعليم","https://www.unicef.org/reports"]];
+function render(){
+ const ar=lang==='ar';
+ h.textContent=ar?'📚 المكتبة المجانية':'📚 Free Library';
+ intro.textContent=ar?'كتب وقصص أطفال عربية مجانية وقانونية من مكتبات عالمية موثوقة، بلا اشتراك وبلا قرصنة. ابحث أو اختر كتاباً من الرف.':'Free, legal Arabic kids books from trusted world libraries. Search or pick from the shelf.';
+ searchBtn.textContent=ar?'ابحث':'Search';
+ shelfH.textContent=ar?'⭐ رف الكتب العربية':'⭐ Arabic books shelf';
+ srcH.textContent=ar?'🌍 مكتبات عالمية مجانية':'🌍 Free world libraries';
+ legal.textContent=ar?'كل الروابط تفتح عند المصدر الرسمي مع ذكر المؤلف والرخصة. كتب هنداوي للاستخدام الشخصي المجاني، وكتب GDL وStoryWeaver برخص المشاع الإبداعي مع النسب للمؤلف. لا ننسخ ولا نعيد نشر أي كتاب هنا.':'All links open at the official source with author and licence credited. Hindawi books are free for personal use; GDL and StoryWeaver use Creative Commons with attribution. We copy and republish nothing here.';
+ shelf.innerHTML=BOOKS.map(b=>`<a class="card book" target="_blank" rel="noopener" href="${b[2]}"><h3>📖 ${b[0]}</h3><p>${b[1]}</p><p class="src">${b[3]}</p><span class="btn">${ar?'اقرأ مجاناً':'Read free'}</span></a>`).join('');
+ sources.innerHTML=SOURCES.map(s=>`<a class="card book" target="_blank" rel="noopener" href="${s[2]}"><h3>${s[0]}</h3><p>${s[1]}</p></a>`).join('');
+ imgH.textContent=ar?'🖼️ صور مجانية قانونية':'🖼️ Free legal images';
+ vidH.textContent=ar?'🎬 فيديوهات مجانية':'🎬 Free videos';
+ songH.textContent=ar?'🎵 أغانٍ وموسيقى مجانية':'🎵 Free songs & music';
+ repH.textContent=ar?'📊 تقارير ومعلومات للأهل':'📊 Reports for parents';
+ const V=[["Internet Archive — Kids movies","https://archive.org/details/movies?query=children"],["Pexels Videos","https://www.pexels.com/search/videos/children/"],["Pixabay Videos","https://pixabay.com/videos/search/children/"],["Wikimedia Commons Videos","https://commons.wikimedia.org/wiki/Category:Videos_of_children"]];
+ vids.innerHTML=V.map(v=>`<a class="card book" target="_blank" rel="noopener" href="${v[1]}"><h3>🎬 ${v[0]}</h3><p class="src">Free / public domain / CC — check licence on page</p></a>`).join('');
+ const S=[["Free Music Archive — Children","https://freemusicarchive.org/genre/Childrens_Music/"],["Musopen — Classical","https://musopen.org/music/"],["Openverse Audio","https://openverse.org/search/audio?q=children+song"],["Internet Archive Audio","https://archive.org/details/audio?query=children+songs"]];
+ songs.innerHTML=S.map(v=>`<a class="card book" target="_blank" rel="noopener" href="${v[1]}"><h3>🎵 ${v[0]}</h3><p class="src">CC / public domain — attribution on source</p></a>`).join('');
+ const R=[["UNICEF Reports","https://www.unicef.org/reports"],["UNESCO Education","https://www.unesco.org/en/education"],["WHO Child Health","https://www.who.int/health-topics/child-health"],["Common Sense Media Guides","https://www.commonsensemedia.org/"]];
+ reports.innerHTML=R.map(v=>`<a class="card book" target="_blank" rel="noopener" href="${v[1]}"><h3>📊 ${v[0]}</h3><p class="src">Free official reports</p></a>`).join('');
+
+}
+async function searchImages(){imgs.innerHTML='<p>⏳…</p>';try{let r=await fetch('https://api.openverse.org/v1/images/?page_size=12&q='+encodeURIComponent(iq.value));let d=await r.json();imgs.innerHTML=(d.results||[]).map(x=>`<a class='card book' target='_blank' rel='noopener' href='${x.foreign_landing_url}'><img loading='lazy' src='${x.thumbnail||x.url}'><h3>${x.title||''}</h3><p class='src'>${x.creator||''} · ${x.license||''} ${x.license_version||''} · Openverse</p></a>`).join('')||'<p>—</p>'}catch(e){imgs.innerHTML='<p>⚠️</p>'}}
+async function searchOL(){
+ const query=q.value.trim()||'children stories';results.innerHTML='<p>⏳…</p>';
+ try{
+  const r=await fetch('https://openlibrary.org/search.json?limit=12&fields=key,title,author_name,cover_i,first_publish_year&q='+encodeURIComponent(query)+' language:ara');
+  const d=await r.json();
+  results.innerHTML=(d.docs||[]).map(b=>`<a class="card book" target="_blank" rel="noopener" href="https://openlibrary.org${b.key}">${b.cover_i?`<img loading="lazy" src="https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg" alt="">`:'📚'}<h3>${b.title||''}</h3><p>${(b.author_name||[]).join(', ')}</p><p class="src">Open Library ${b.first_publish_year||''}</p></a>`).join('')||'<p>—</p>';
+ }catch(e){results.innerHTML='<p>⚠️</p>'}
+}
+render();searchOL();searchImages();
+</script></body></html>
