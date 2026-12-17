@@ -17,7 +17,7 @@ function header(){document.write(`<header><button class="lang gold" id="langBtn"
 function footer(){document.write(`<footer><p data-t="parent"></p><p><a href="https://aidreamweaver.store">Weaver</a> · <a href="https://neo-pulse-hub.it.com">NEO</a> · <a href="https://mindweave.store">MindWeave</a></p></footer>`)}
 // Consistent illustrated scene (same characters/style, varied crops)
 function scene(seed){let s=seed||Math.floor(Math.random()*1e9);let pos=['50% 50%','20% 40%','80% 40%','35% 65%','65% 65%','50% 25%'][Math.abs(s)%6];
-return `<img src="images/hero.jpg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:${pos};border-radius:16px;display:block">`}
+return `<img src="images/hero.svg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:${pos};border-radius:16px;display:block">`}
 function speak(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';u.rate=.88;u.pitch=1.05;speechSynthesis.speak(u)}
 document.addEventListener('DOMContentLoaded',applyLang);
 // ===== ALIVE: sounds, confetti, mascot, daily, progress =====
@@ -31,7 +31,7 @@ function dailyPick(arr){return arr[daySeed()%arr.length]}
 function streak(){let today=new Date().toDateString(),last=localStorage.getItem('aff-last'),st=+localStorage.getItem('aff-streak')||0;
 if(last!==today){let y=new Date(Date.now()-864e5).toDateString();st=(last===y)?st+1:1;localStorage.setItem('aff-streak',st);localStorage.setItem('aff-last',today)}return st}
 const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط عليّ!","اليوم عندنا قصة جديدة! 📖","العب واكسب النجوم ⭐","هل سمعت أغنية اليوم؟ 🎵","أنت بطل رائع! 🌟"],en:["Hi! I'm Pepper the Fox 🦊 Tap me!","A new story today! 📖","Play and earn stars ⭐","Heard today's song? 🎵","You're a great hero! 🌟"]};
-function mascotHTML(){return `<div style="text-align:center"><img class="mascot" id="mascot" src="images/hero.jpg" alt="Pepper the Fox" onclick="mascotTap()" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
+function mascotHTML(){return `<div style="text-align:center"><img class="mascot" id="mascot" src="images/hero.svg" alt="Pepper the Fox" onclick="mascotTap()" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
 <div class="progressbar" style="max-width:460px;margin:10px auto"><div style="width:${Math.min(100,stars()%50*2)}%"></div></div>
 <p>⭐ ${stars()} · ${lang==='ar'?'المستوى':'Level'} ${level()} · 🔥 ${streak()} ${lang==='ar'?'أيام متتالية':'day streak'}</p></div>`}
 function mascotTap(){sfx('pop');let b=document.getElementById('bubble');b.textContent=MASCOT_SAY[lang][Math.floor(Math.random()*MASCOT_SAY[lang].length)];b.style.animation='none';void b.offsetWidth;b.style.animation='popIn .5s';confetti(18)}
