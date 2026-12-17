@@ -5,7 +5,9 @@
 <script>header()</script><main>
 <div class="card"><div id="mascotBox"></div><div id="heroScene" onclick="sfx('pop');confetti(25)"></div><h2 id="welcome"></h2><p id="welcomeP"></p>
 <a class="btn" href="stories.html" data-t="stories"></a><a class="btn" href="music.html" data-t="music"></a><a class="btn" href="math.html" data-t="math"></a></div>
+<div class="card"><h2 id="ageH"></h2><div class="grid" id="ages"></div></div>
 <div class="grid" id="tiles"></div>
+<div class="card" id="parents"><h2 id="parentH"></h2><p class="story" id="parentP"></p></div>
 <div class="card"><h2 data-t="fact"></h2><p class="story" id="dailyFact"></p><button onclick="showFact()" data-t="newfact"></button></div>
 </main><script>footer()</script><script>
 const FACTS={ar:["قلب الأخطبوط ثلاثة قلوب!","العسل لا يفسد أبداً تقريباً.","الفراشة تتذوق بأقدامها.","القمر يبتعد عن الأرض قليلاً كل سنة.","أطول حيوان هو الزرافة، عنقها وحده بطول إنسان!","الباندا تأكل الخيزران معظم يومها."],en:["An octopus has three hearts!","Honey almost never spoils.","Butterflies taste with their feet.","The Moon moves a little farther from Earth every year.","A giraffe's neck alone is as tall as a person!","Pandas eat bamboo most of the day."]};
@@ -14,5 +16,10 @@ function showFact(){let f=FACTS[lang];document.getElementById('dailyFact').textC
 function onLang(){document.getElementById('mascotBox').innerHTML=mascotHTML();document.getElementById('heroScene').innerHTML=scene();
 document.getElementById('welcome').textContent=lang==='ar'?'مرحباً يا بطل! 🌟':'Hello, little hero! 🌟';
 document.getElementById('welcomeP').textContent=lang==='ar'?'اختر مغامرتك: قصة، أحجية، لعبة حساب، أغنية أو معلومة جديدة. كل نشاط يكسبك نجوماً!':'Choose your adventure: a story, a riddle, a math game, a song or a new fact. Every activity earns you stars!';
+document.getElementById('ageH').textContent=lang==='ar'?'اختر حسب العمر':'Choose by age';
+const AGES=[['2-4','🌱','قصص وأغانٍ قصيرة','Short stories & songs','stories.html'],['5-7','🌟','أحاجي وحساب وألعاب','Riddles, math & games','riddles.html'],['8-10','🚀','معلومات وتحديات أكبر','Facts & bigger challenges','facts.html']];
+document.getElementById('ages').innerHTML=AGES.map(a=>`<div class="tile" onclick="location.href='${a[4]}?age=${a[0]}'"><h3>${a[1]} ${a[0]} ${lang==='ar'?'سنوات':'years'}</h3><p>${lang==='ar'?a[2]:a[3]}</p></div>`).join('');
+document.getElementById('parentH').textContent=lang==='ar'?'🛡️ للأهل: لماذا تثقون بنا؟':'🛡️ For parents: why trust us?';
+document.getElementById('parentP').textContent=lang==='ar'?'✅ بلا إعلانات وبلا محادثات وبلا روابط خارجية للأطفال\n✅ بلا تسجيل وبلا شراء داخل الموقع\n✅ لا نجمع أي بيانات عن الأطفال، والنجوم تبقى على الجهاز فقط\n✅ محتوى عربي أولاً مناسب للأعمار 2–10، مع وضع قبل النوم':'✅ No ads, no chat, no external links for children\n✅ No sign-up and no in-app purchases\n✅ We collect no child data; stars stay only on this device\n✅ Arabic-first content for ages 2–10, with bedtime mode';
 document.getElementById('tiles').innerHTML=SECTIONS.map((s,i)=>`<div class="tile" onclick="location.href='${s[0]}'">${scene(i*77+3)}<h3>${s[1]} ${lang==='ar'?s[2]:s[3]}</h3></div>`).join('');document.getElementById('dailyFact').textContent=dailyPick(FACTS[lang]);}
 </script></body></html>
