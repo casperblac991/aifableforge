@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أكاديمية الذكاء الاصطناعي للأطفال | AI Academy for Kids</title><meta name="description" content="منصة لجيل أطفال مستقبل الذكاء الاصطناعي: تعلّم ما هو الذكاء الاصطناعي، الروبوتات والوكلاء، واصنع قصصاً وفناً وموسيقى — AI Academy for the future generation.">
+<meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/ai.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<style>.chat{max-height:320px;overflow:auto;text-align:start}.msg{margin:8px;padding:10px 14px;border-radius:16px;max-width:85%}.bot{background:#123}.me{background:#432;margin-inline-start:auto}.chip{margin:4px}canvas{max-width:100%;border-radius:16px}select,input{font-size:1.1em;padding:8px;border-radius:10px}</style></head><body>
+<script>header()</script><main>
+<div class="card"><h2 id="hTitle"></h2><p class="story" id="hIntro"></p><div style="font-size:64px">🤖🦊🚀</div></div>
+<div class="card"><h2 id="lessonsH"></h2><div class="grid" id="lessons"></div><p class="story" id="lessonOut"></p></div>
+<div class="card"><h2 id="chatH"></h2><div class="chat" id="chat"></div><div id="chips"></div>
+<input id="chatIn" style="width:65%"><button onclick="ask()" id="askBtn"></button></div>
+<div class="card"><h2 id="promptH"></h2><p class="story" id="promptP"></p>
+<select id="pWho"></select><select id="pWhere"></select><select id="pMagic"></select>
+<button onclick="makePrompt()" id="promptBtn"></button><p class="story" id="promptOut"></p></div>
+<div class="card"><h2 id="createH"></h2>
+<button onclick="aiArt()" id="artBtn"></button><button onclick="aiMusic()" id="musicBtn"></button><a class="btn" href="stories.html" id="storyBtn"></a>
+<div id="artBox"></div></div>
+<div class="card"><h2 id="gameH"></h2><p class="story" id="gameP"></p><div id="game"></div><p id="gameOut"></p></div>
+<div class="card"><h2 id="safeH"></h2><p class="story" id="safeP"></p></div>
+</main><script>footer()</script><script>
+const L={
+ar:{title:"🤖 أكاديمية الذكاء الاصطناعي — منصة لجيل أطفال مستقبل الذكاء الاصطناعي",
+intro:"أهلاً يا بطل المستقبل! هنا نتعلّم ما هو الذكاء الاصطناعي، وكيف نستعمله بأمان وذكاء، ونتعرّف على الروبوتات والبوتات والوكلاء، ونصنع به قصصاً وفناً وموسيقى.",
+lessonsH:"📚 دروس صغيرة كبيرة",chatH:"💬 تحدّث مع الروبوت فلفل",ask:"اسأل",ph:"اكتب سؤالك هنا…",
+promptH:"✨ ملعب الأوامر (Prompt Playground)",promptP:"الأمر الجيد = مَن؟ + أين؟ + ماذا يحدث؟ اختر واصنع أمرك ثم جرّبه في مولّد القصص!",
+promptBtn:"اصنع الأمر ✨",createH:"🎨 اصنع بالذكاء الاصطناعي",art:"🖼️ لوحة AI جديدة",music:"🎵 لحن AI جديد",story:"📖 قصة AI",
+gameH:"🎮 لعبة: روبوت أم إنسان؟",gameP:"اضغط الإجابة الصحيحة واكسب النجوم!",safeH:"🛡️ أمان وأخلاق الذكاء الاصطناعي",
+safe:"١) لا تشارك اسمك الكامل أو عنوانك أو صورك مع أي بوت. ٢) الذكاء الاصطناعي قد يخطئ — تحقق دائماً مع الكبار. ٣) استعمله للتعلم والإبداع، لا للغش. ٤) إذا أزعجك شيء، أخبر والديك فوراً.",
+lessons:[["🧠","ما هو الذكاء الاصطناعي؟","هو برنامج كمبيوتر يتعلّم من أمثلة كثيرة، مثلما تتعلّم أنت من التدريب. يرى صوراً كثيرة للقطط فيتعرّف على القطة!"],
+["🤖","ما هو الروبوت؟","الروبوت آلة لها جسم وحساسات ومحركات، تتحرك وتعمل في العالم الحقيقي، مثل ذراع في مصنع أو روبوت ينظّف الأرض."],
+["💬","ما هو البوت؟","البوت برنامج يعيش داخل الكمبيوتر ويتحدث معك أو يجيب عن أسئلتك، بلا جسم. مثل صديقنا فلفل هنا!"],
+["🕵️","ما هو الوكيل الذكي؟","الوكيل بوت ذكي يخطط وينفّذ مهام خطوة بخطوة وحده، مثل مساعد يبحث ويرتّب ويكتب لك ملخصاً."],
+["👁️","كيف يرى ويسمع؟","بالكاميرات والميكروفونات والبيانات: يحوّل الصور والأصوات إلى أرقام يفهمها ويتعلّم منها."],
+["🚀","مهن المستقبل","مهندس روبوتات، مدرّب ذكاء اصطناعي، فنان رقمي، طبيب يستعمل AI، وحارس أمان رقمي. المستقبل لك!"]],
+chips:["ما هو الذكاء الاصطناعي؟","ما الفرق بين الروبوت والبوت؟","علّمني أمراً جيداً","احكِ لي نكتة","كيف أبقى آمناً؟"],
+who:["ثعلب صغير","روبوت لطيف","أميرة شجاعة","رائد فضاء"],where:["على القمر","في غابة سحرية","تحت البحر","في مدينة الروبوتات"],magic:["يجد مفتاحاً ذهبياً","يتعلم الطيران","يصادق نجمة","ينقذ صديقه"],
+game:[["يكنس الأرض وحده في البيت","روبوت"],["يجيب عن أسئلتك في الشاشة","بوت"],["يخطط رحلة وينفّذها خطوة بخطوة","وكيل"],["ذراع معدنية في مصنع السيارات","روبوت"]],
+bot:"روبوت 🤖",agent:"وكيل 🕵️",chatbot:"بوت 💬",promptOut:(a,b,c)=>`أمرك: «اكتب قصة عن ${a} ${b} ${c}، بأسلوب مرح ونهاية سعيدة» — انسخه وجرّبه! كلما كان الأمر أوضح، كانت النتيجة أجمل.`},
+en:{title:"🤖 AI Academy — A Platform for the AI Future Generation of Kids",
+intro:"Hello, future hero! Here we learn what AI is, how to use it safely and smartly, meet robots, bots and agents, and create stories, art and music with it.",
+lessonsH:"📚 Small lessons, big ideas",chatH:"💬 Chat with Pepper the Robot",ask:"Ask",ph:"Type your question…",
+promptH:"✨ Prompt Playground",promptP:"A good prompt = Who? + Where? + What happens? Choose and build yours, then try it in the story maker!",
+promptBtn:"Build my prompt ✨",createH:"🎨 Create with AI",art:"🖼️ New AI artwork",music:"🎵 New AI melody",story:"📖 AI story",
+gameH:"🎮 Game: Robot, Bot or Agent?",gameP:"Tap the right answer and earn stars!",safeH:"🛡️ AI safety & ethics",
+safe:"1) Never share your full name, address or photos with any bot. 2) AI can be wrong — always check with a grown-up. 3) Use it to learn and create, not to cheat. 4) If something worries you, tell your parents at once.",
+lessons:[["🧠","What is AI?","A computer program that learns from many examples, like you learn by practising. It sees many cat photos and learns to spot a cat!"],
+["🤖","What is a robot?","A machine with a body, sensors and motors that moves and works in the real world, like a factory arm or a floor-cleaning robot."],
+["💬","What is a bot?","A program that lives inside the computer and talks or answers questions, with no body. Like our friend Pepper here!"],
+["🕵️","What is an AI agent?","A smart bot that plans and does tasks step by step by itself, like a helper that searches, organises and writes a summary for you."],
+["👁️","How does it see & hear?","With cameras, microphones and data: it turns pictures and sounds into numbers it can understand and learn from."],
+["🚀","Future jobs","Robot engineer, AI trainer, digital artist, doctor using AI, digital safety guardian. The future is yours!"]],
+chips:["What is AI?","Robot vs bot?","Teach me a good prompt","Tell me a joke","How do I stay safe?"],
+who:["a little fox","a kind robot","a brave princess","an astronaut"],where:["on the Moon","in a magic forest","under the sea","in Robot City"],magic:["finds a golden key","learns to fly","befriends a star","saves a friend"],
+game:[["Cleans the floor by itself at home","robot"],["Answers your questions on screen","bot"],["Plans a trip and does it step by step","agent"],["Metal arm in a car factory","robot"]],
+bot:"Robot 🤖",agent:"Agent 🕵️",chatbot:"Bot 💬",promptOut:(a,b,c)=>`Your prompt: "Write a story about ${a} ${b} who ${c}, fun style, happy ending" — copy and try it! The clearer the prompt, the better the result.`}};
+function reply(q){q=q.toLowerCase();let ar=lang==='ar';
+if(/سلام|مرحبا|hello|hi/.test(q))return ar?"أهلاً يا بطل المستقبل! 🤖 اسألني عن الذكاء الاصطناعي أو الروبوتات!":"Hello future hero! 🤖 Ask me about AI or robots!";
+if(/روبوت|robot/.test(q)&&/بوت|bot/.test(q))return ar?"الروبوت له جسم ويتحرك في العالم الحقيقي 🤖، أما البوت فبرنامج يتحدث داخل الشاشة 💬":"A robot has a body and moves in the real world 🤖, a bot is a program that talks on screen 💬";
+if(/وكيل|agent/.test(q))return ar?"الوكيل الذكي يخطط وينفّذ مهام خطوة بخطوة وحده 🕵️":"An AI agent plans and does tasks step by step by itself 🕵️";
+if(/أمر|prompt/.test(q))return ar?"الأمر الجيد: مَن + أين + ماذا يحدث. جرّب ملعب الأوامر تحت! ✨":"A good prompt: Who + Where + What happens. Try the Prompt Playground below! ✨";
+if(/نكتة|joke/.test(q))return ar?"لماذا ذهب الروبوت إلى الطبيب؟ لأنه كان يشعر بفيروس! 😄":"Why did the robot go to the doctor? It had a virus! 😄";
+if(/أمان|آمن|safe/.test(q))return L[lang].safe;
+if(/ذكاء|ai|اصطناعي/.test(q))return L[lang].lessons[0][2];
+if(/قصة|story/.test(q))return ar?"اضغط زر قصة AI تحت وسأصنع لك قصة! 📖":"Tap the AI story button below and I'll make you one! 📖";
+return ar?"سؤال جميل! أنا بوت صغير آمن، أجيب عن الذكاء الاصطناعي والروبوتات والأوامر. جرّب أحد الأزرار! 🤖":"Great question! I'm a small safe bot for AI, robots and prompts. Try one of the buttons! 🤖";}
+function addMsg(txt,who){let d=document.createElement('div');d.className='msg '+who;d.textContent=txt;chat.appendChild(d);chat.scrollTop=1e6}
+function ask(v){let q=(v||chatIn.value).trim();if(!q)return;addMsg(q,'me');chatIn.value='';setTimeout(()=>{let r=reply(q);addMsg('🤖 '+r,'bot');speak(r);addStar(1)},400)}
+function makePrompt(){promptOut.textContent=L[lang].promptOut(pWho.value,pWhere.value,pMagic.value);sfx('win');addStar(2)}
+function aiArt(){let c=document.createElement('canvas');c.width=640;c.height=400;let x=c.getContext('2d');
+let g=x.createLinearGradient(0,0,0,400);g.addColorStop(0,['#123','#314','#135'][Math.random()*3|0]);g.addColorStop(1,'#ec4899');x.fillStyle=g;x.fillRect(0,0,640,400);
+for(let i=0;i<90;i++){x.fillStyle='#fff';x.beginPath();x.arc(Math.random()*640,Math.random()*260,Math.random()*2.4,0,7);x.fill()}
+x.fillStyle='#ffd166';x.beginPath();x.arc(90+Math.random()*460,70+Math.random()*80,42,0,7);x.fill();
+x.fillStyle='#0a2';x.beginPath();x.ellipse(320,430,420,110,0,Math.PI,0);x.fill();
+x.font='90px serif';x.fillText(['🤖','🦊','🚀','🦉','🐰'][Math.random()*5|0],250+Math.random()*140,330);
+artBox.innerHTML='';artBox.appendChild(c);sfx('win');addStar(2)}
+function aiMusic(){let notes=[523,587,659,784,880,784,659,587];notes.forEach((f,i)=>setTimeout(()=>tone(f,.35,'triangle'),i*260));addStar(2)}
+let gi=0;function showGame(){let g=L[lang].game[gi%L[lang].game.length];
+game.innerHTML=`<p class="story">${g[0]}</p>`+['robot','bot','agent'].map(k=>`<button class="chip" onclick="ans('${k}')">${k==='robot'?L[lang].bot:k==='bot'?L[lang].chatbot:L[lang].agent}</button>`).join('')}
+function ans(k){let g=L[lang].game[gi%L[lang].game.length];if(k===g[1]){gameOut.textContent=t('correct');addStar(2);confetti(30);gi++;setTimeout(showGame,900)}else gameOut.textContent=t('wrong')}
+function onLang(){let d=L[lang];hTitle.textContent=d.title;hIntro.textContent=d.intro;lessonsH.textContent=d.lessonsH;
+lessons.innerHTML=d.lessons.map((l,i)=>`<button class="chip" onclick="lesson(${i})">${l[0]} ${l[1]}</button>`).join('');
+chatH.textContent=d.chatH;askBtn.textContent=d.ask;chatIn.placeholder=d.ph;
+chips.innerHTML=d.chips.map(c=>`<button class="chip" onclick="ask('${c}')">${c}</button>`).join('');
+promptH.textContent=d.promptH;promptP.textContent=d.promptP;promptBtn.textContent=d.promptBtn;
+pWho.innerHTML=d.who.map(v=>`<option>${v}</option>`).join('');pWhere.innerHTML=d.where.map(v=>`<option>${v}</option>`).join('');pMagic.innerHTML=d.magic.map(v=>`<option>${v}</option>`).join('');
+createH.textContent=d.createH;artBtn.textContent=d.art;musicBtn.textContent=d.music;storyBtn.textContent=d.story;
+gameH.textContent=d.gameH;gameP.textContent=d.gameP;safeH.textContent=d.safeH;safeP.textContent=d.safe;showGame()}
+function lesson(i){lessonOut.textContent=L[lang].lessons[i][2];speak(lessonOut.textContent);addStar(1)}
+chatIn.addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+</script></body></html>
