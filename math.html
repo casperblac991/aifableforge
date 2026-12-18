@@ -12,7 +12,10 @@ function newProb(){let max=+document.getElementById('level').value;let a=1+Math.
 let ops=['+','-','×'];let op=max<=10?ops[Math.floor(Math.random()*2)]:ops[Math.floor(Math.random()*3)];
 if(op==='-'&&b>a)[a,b]=[b,a];if(op==='×'){a=2+Math.floor(Math.random()*8);b=2+Math.floor(Math.random()*8);}
 ans=op==='+'?a+b:op==='-'?a-b:a*b;document.getElementById('prob').textContent=`${a} ${op} ${b} = ؟`;
-let set=new Set([ans]);while(set.size<4)set.add(Math.max(0,ans+[-3,-2,-1,1,2,3,10][Math.floor(Math.random()*7)]));
+let hi=op==='×'?81:op==='+'?2*max:max;
+let offs=[1,2,3,5,10,-1,-2,-3,-5,-10].sort(()=>Math.random()-.5);
+let set=new Set([ans]);for(let d of offs){if(set.size>=4)break;let v=ans+d;if(v>=0&&v<=hi)set.add(v)}
+for(let v=0;set.size<4&&v<=hi;v++)set.add(v);
 document.getElementById('opts').innerHTML=[...set].sort(()=>Math.random()-.5).map(o=>`<button class="opt" onclick="pick(${o})">${o}</button>`).join('');
 document.getElementById('fb').textContent='';}
 function pick(o){let ok=o===ans;document.getElementById('fb').textContent=ok?t('correct'):t('wrong');if(ok){score+=10;addStar();document.getElementById('score').textContent=score;setTimeout(newProb,900);}}

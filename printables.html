@@ -6,7 +6,7 @@
 <button onclick="window.print()">🖨️ Print</button><button class="alt" onclick="sheet()" id="newSheet"></button>
 <div id="sheet" class="story" style="background:#fff;color:#111;border-radius:16px;padding:24px;margin-top:14px"></div></div>
 </main><script>footer()</script><script>
-function sheet(){let ar=lang==='ar';let letters=ar?'ا ب ت ث ج ح خ د ذ ر ز س ش ص':'A B C D E F G H I J K L M';
+function sheet(){let ar=lang==='ar';let letters=ar?'أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي':'A B C D E F G H I J K L M N O P Q R S T U V W X Y Z';
 let sums=Array.from({length:8},()=>{let a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9);return `${a} + ${b} = ___`}).join('&nbsp;&nbsp;&nbsp; ');
 document.getElementById('sheet').innerHTML=`<h2 style="color:#111">🦊 AI Fable Forge</h2>
 <p style="font-size:2rem;letter-spacing:6px">${letters}</p><p>${ar?'تتبّع الحروف ولوّنها':'Trace and color the letters'}</p>

@@ -1,1 +1,1 @@
-{"name":"AI Fable Forge Kids","short_name":"Fable Kids","start_url":"index.html","display":"standalone","background_color":"#050210","theme_color":"#7c3aed","icons":[{"src":"og-image.png","sizes":"512x512","type":"image/png"}]}
+{"name":"AI Fable Forge Kids","short_name":"Fable Kids","lang":"ar","dir":"rtl","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#050210","theme_color":"#7c3aed","icons":[{"src":"og-image.png","sizes":"1200x630","type":"image/png","purpose":"any"}]}

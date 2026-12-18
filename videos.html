@@ -1,11 +1,27 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فيديوهات القصص | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصورة، أحاجي، حساب ذهني، أغاني أطفال ومعلومات — Kids stories, riddles, mental math, songs and facts, free Arabic & English.">
+<title>فيديوهات الأطفال | AI Fable Forge Kids</title><meta name="description" content="فيديو أغنية أطفال آمن داخل الموقع: نجمة صغيرة تلمع بالكلمات — Safe kids song video inside the site, no external channels.">
 <meta property="og:image" content="https://aifableforge.site/og-image.png"><link rel="canonical" href="https://aifableforge.site/videos.html">
-<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script></head><body>
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<style>video{width:100%;border-radius:16px}.lyrics{font-size:1.3rem;line-height:2.1;text-align:center}</style></head><body>
 <script>header()</script><main>
 <div class="card"><h2 data-t="videos"></h2>
-<iframe src="https://www.youtube.com/embed/0C6dw2zRG5Y" title="Arabic story video" allowfullscreen loading="lazy"></iframe>
-<p id="vtext"></p><a class="btn" href="https://youtube.com/@sinname2015" target="_blank" rel="noopener">▶ YouTube</a>
-<a class="btn" href="https://www.instagram.com/saidchaik2/" target="_blank" rel="noopener">📸 Instagram</a></div></main><script>footer()</script><script>
-function onLang(){document.getElementById('vtext').textContent=lang==='ar'?'قصة عربية سينمائية جديدة كل يوم على يوتيوب وإنستغرام. شاهد مع عائلتك!':'A new cinematic Arabic story every day on YouTube and Instagram. Watch with your family!';}
+<video id="vid" controls preload="none" poster="images/hero.svg" playsinline></video>
+<button class="gold" id="vidBtn" onclick="loadVideo(this)">▶ شغّل الفيديو</button>
+<p class="feedback" id="vtext"></p>
+<div class="lyrics"><p>⭐ نجمة صغيرة تلمع في السماء</p><p>فوقنا تضيء مثل الأصدقاء</p><p>حين تنام الشمس في المساء</p><p>ننظر إليك في الليل بصفاء 🌙</p></div>
+<a class="btn" href="music.html">🎵 <span data-t="music"></span></a>
+<a class="btn" href="stories.html">📖 <span data-t="stories"></span></a>
+</div></main><script>footer()</script><script>
+function loadVideo(btn){btn.textContent='⏳ جار التحميل...';btn.disabled=true;
+let v=document.getElementById('vid');
+let play=src=>{v.src=src;btn.style.display='none';addStar();
+ v.play().catch(()=>{btn.disabled=false;btn.style.display='';btn.textContent='▶ شغّل الفيديو'})};
+if(window.VIDEODATA)return play(window.VIDEODATA);
+let sc=document.createElement('script');sc.src='video/twinkle.js';
+sc.onload=()=>window.VIDEODATA?play(window.VIDEODATA):fail();
+sc.onerror=fail;document.head.appendChild(sc);
+function fail(){btn.disabled=false;btn.textContent='⚠️ تعذّر تحميل الفيديو — حاول مرة أخرى'}}
+function onLang(){document.getElementById('vtext').textContent=lang==='ar'
+?'🎬 فيديو أغنية أطفال آمن يُشغَّل داخل موقعنا فقط، بلا قنوات خارجية وبلا محتوى للكبار. غنّوا مع النجمة!'
+:'🎬 A safe kids song video that plays only inside our site — no external channels and no adult content. Sing along with the star!';}
 </script></body></html>

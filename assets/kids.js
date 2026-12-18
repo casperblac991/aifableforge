@@ -1,35 +1,41 @@
 
 const T={
-ar:{home:"🏠 الرئيسية",stories:"📖 القصص",riddles:"🧩 الأحاجي",math:"🔢 الحساب الذهني",facts:"🌍 معلومات جديدة",music:"🎵 الموسيقى",videos:"🎬 الفيديو",games:"الألعاب",explore:"🔭 المستكشف",library:"📚 المكتبة المجانية",ai:"🤖 أكاديمية الذكاء الاصطناعي",draw:"🎨 ارسم ولوّن",brand:"AI Fable Forge — منصة لجيل أطفال مستقبل الذكاء الاصطناعي",tag:"منصة لجيل أطفال مستقبل الذكاء الاصطناعي: قصص وأغانٍ وألعاب، ونتعلّم الذكاء الاصطناعي والروبوتات والوكلاء بأمان — مجاناً وبدون إعلانات.",stars:"نجومي",make:"✨ اصنع قصة جديدة",listen:"🔊 اقرأ لي القصة",stop:"⏹ إيقاف الصوت",name:"اسم البطل (اختياري)",age:"العمر",all:"كل الأعمار",share:"شارك",next:"التالي ➜",show:"👀 أظهر الجواب",check:"تحقق",score:"النقاط",play:"▶ شغّل",pause:"⏸ إيقاف",fact:"معلومة اليوم",newfact:"معلومة جديدة",parent:"للأهل: محتوى آمن بلا إعلانات وبلا محادثات وبلا روابط خارجية للأطفال، بلا تسجيل وبلا شراء، والنجوم تُحفظ على الجهاز فقط ولا نجمع بيانات أطفال.",correct:"🎉 أحسنت! إجابة صحيحة",wrong:"💪 حاول مرة أخرى، أنت قريب!",bedtime:"🌙 وضع قبل النوم",quiz:"سؤال القصة",quest:"🎯 مهمة اليوم",badges:"🏅 شاراتي",parents:"👨‍👩‍👧 لوحة الأهل",print:"🖨️ أوراق للطباعة",path:"🗺️ مسار المغامرة"},
-en:{home:"🏠 Home",stories:"📖 Stories",riddles:"🧩 Riddles",math:"🔢 Mental Math",facts:"🌍 New Facts",music:"🎵 Music",videos:"🎬 Videos",games:"Games",explore:"🔭 Explorer",library:"📚 Free Library",ai:"🤖 AI Academy",draw:"🎨 Draw & Color",brand:"AI Fable Forge — For the AI Future Generation of Kids",tag:"A platform for the AI future generation of kids: stories, songs and games, learning AI, robots and agents safely — free, with no ads.",stars:"My stars",make:"✨ Make a new story",listen:"🔊 Read to me",stop:"⏹ Stop voice",name:"Hero name (optional)",age:"Age",all:"All ages",share:"Share",next:"Next ➜",show:"👀 Show answer",check:"Check",score:"Score",play:"▶ Play",pause:"⏸ Stop",fact:"Fact of the day",newfact:"New fact",parent:"For parents: safe content with no ads, no chat and no external links for children, no sign-up, no purchases; stars stay on this device and we collect no child data.",correct:"🎉 Well done! Correct answer",wrong:"💪 Try again, you are close!",bedtime:"🌙 Bedtime mode",quiz:"Story question",quest:"🎯 Daily quest",badges:"🏅 My badges",parents:"👨‍👩‍👧 Parent dashboard",print:"🖨️ Printables",path:"🗺️ Adventure path"}};
-let lang=localStorage.getItem('aff-lang')||'ar';
-function t(k){return T[lang][k]||k}
+ar:{home:"🏠 الرئيسية",stories:"📖 القصص",riddles:"🧩 الأحاجي",math:"🔢 الحساب الذهني",facts:"🌍 معلومات جديدة",music:"🎵 الموسيقى",videos:"🎬 الفيديو",games:"الألعاب",explore:"🔭 المستكشف",library:"📚 المكتبة المجانية",ai:"🤖 أكاديمية الذكاء الاصطناعي",draw:"🎨 ارسم ولوّن",brand:"AI Fable Forge — منصة لجيل أطفال مستقبل الذكاء الاصطناعي",tag:"منصة لجيل أطفال مستقبل الذكاء الاصطناعي: قصص وأغانٍ وألعاب، ونتعلّم الذكاء الاصطناعي والروبوتات والوكلاء بأمان — مجاناً وبدون إعلانات.",stars:"نجومي",make:"✨ اصنع قصة جديدة",listen:"🔊 اقرأ لي القصة",stop:"⏹ إيقاف الصوت",name:"اسم البطل (اختياري)",age:"العمر",all:"كل الأعمار",share:"شارك",next:"التالي ➜",show:"👀 أظهر الجواب",check:"تحقق",score:"النقاط",play:"▶ شغّل",pause:"⏸ إيقاف",fact:"معلومة اليوم",newfact:"معلومة جديدة",parent:"للأهل: محتوى آمن بلا إعلانات وبلا محادثات والروابط الخارجية موجودة فقط في أقسام الأهل والمكتبة وهي للكبار ويُفضّل إشراف الأهل عند فتحها، بلا تسجيل وبلا شراء، والنجوم تُحفظ على الجهاز فقط ولا نجمع بيانات أطفال.",correct:"🎉 أحسنت! إجابة صحيحة",wrong:"💪 حاول مرة أخرى، أنت قريب!",bedtime:"🌙 وضع قبل النوم",quiz:"سؤال القصة",quest:"🎯 مهمة اليوم",badges:"🏅 شاراتي",parents:"👨‍👩‍👧 لوحة الأهل",print:"🖨️ أوراق للطباعة",path:"🗺️ مسار المغامرة"},
+en:{home:"🏠 Home",stories:"📖 Stories",riddles:"🧩 Riddles",math:"🔢 Mental Math",facts:"🌍 New Facts",music:"🎵 Music",videos:"🎬 Videos",games:"Games",explore:"🔭 Explorer",library:"📚 Free Library",ai:"🤖 AI Academy",draw:"🎨 Draw & Color",brand:"AI Fable Forge — For the AI Future Generation of Kids",tag:"A platform for the AI future generation of kids: stories, songs and games, learning AI, robots and agents safely — free, with no ads.",stars:"My stars",make:"✨ Make a new story",listen:"🔊 Read to me",stop:"⏹ Stop voice",name:"Hero name (optional)",age:"Age",all:"All ages",share:"Share",next:"Next ➜",show:"👀 Show answer",check:"Check",score:"Score",play:"▶ Play",pause:"⏸ Stop",fact:"Fact of the day",newfact:"New fact",parent:"For parents: safe content with no ads, no chat and external links appear only in the parents/library sections, are meant for grown-ups and should be opened with parent supervision, no sign-up, no purchases; stars stay on this device and we collect no child data.",correct:"🎉 Well done! Correct answer",wrong:"💪 Try again, you are close!",bedtime:"🌙 Bedtime mode",quiz:"Story question",quest:"🎯 Daily quest",badges:"🏅 My badges",parents:"👨‍👩‍👧 Parent dashboard",print:"🖨️ Printables",path:"🗺️ Adventure path"}};
+function lsGet(k,d){try{let v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsJSON(k,d){try{let v=JSON.parse(lsGet(k,''));return v==null?d:v}catch(e){return d}}
+function lsNum(k){let n=parseInt(lsGet(k,'0'),10);return isFinite(n)&&n>0?n:0}
+let lang=lsGet('aff-lang','ar');if(lang!=='ar'&&lang!=='en')lang='ar';
+function t(k){return (T[lang]&&T[lang][k])||T.ar[k]||k}
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 document.querySelectorAll('[data-tph]').forEach(e=>e.placeholder=t(e.dataset.tph));
 let b=document.getElementById('langBtn');if(b)b.textContent=lang==='ar'?'🇬🇧 English':'🇸🇦 العربية';
 if(window.onLang)onLang();}
-function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('aff-lang',lang);applyLang();}
-function stars(){return +localStorage.getItem('aff-stars')||0}
-function addStar(n=1){localStorage.setItem('aff-stars',stars()+n);let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();}
+function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);applyLang();}
+function stars(){return lsNum('aff-stars')}
+function addStar(n=1){lsSet('aff-stars',stars()+(isFinite(n)?n:1));let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();}
 function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()"></button><h1 data-t="brand"></h1><p class="tag" data-t="tag"></p><span class="stars" id="stars">⭐ ${stars()}</span> <span data-t="stars"></span><nav>
 <a href="index.html" data-t="home"></a><a href="stories.html" data-t="stories"></a><a href="riddles.html" data-t="riddles"></a><a href="math.html" data-t="math"></a><a href="facts.html" data-t="facts"></a><a href="music.html" data-t="music"></a><a href="videos.html" data-t="videos"></a><a href="games.html">🎮 <span data-t="games"></span></a><a href="explore.html" data-t="explore"></a><a href="ai.html" data-t="ai"></a><a href="draw.html" data-t="draw"></a><a href="library.html" data-t="library"></a><a href="printables.html" data-t="print"></a><a href="parents.html" data-t="parents"></a></nav></header>`)}
-function footer(){document.write(`<footer><p data-t="parent"></p><p><a href="https://aidreamweaver.store">Weaver</a> · <a href="https://neo-pulse-hub.it.com">NEO</a> · <a href="https://mindweave.store">MindWeave</a></p></footer>`)}
+function footer(){document.write(`<footer><p data-t="parent"></p><p>👨‍👩‍👧 ${lang==='ar'?'للأهل فقط':'For parents only'}: <a href="https://aidreamweaver.store" rel="noopener">Weaver</a> · <a href="https://neo-pulse-hub.it.com" rel="noopener">NEO</a> · <a href="https://mindweave.store" rel="noopener">MindWeave</a></p></footer>`)}
 // Consistent illustrated scene (same characters/style, varied crops)
 function scene(seed){let s=seed||Math.floor(Math.random()*1e9);let pos=['50% 50%','20% 40%','80% 40%','35% 65%','65% 65%','50% 25%'][Math.abs(s)%6];
 return `<img src="images/hero.svg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:${pos};border-radius:16px;display:block">`}
-function speak(text){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';u.rate=.88;u.pitch=1.05;speechSynthesis.speak(u)}
+function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';u.rate=.88;u.pitch=1.05;speechSynthesis.speak(u)}
 document.addEventListener('DOMContentLoaded',applyLang);
 // ===== ALIVE: sounds, confetti, mascot, daily, progress =====
 let AC;function tone(f,d=.15,type='sine',v=.18){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function sfx(n){if(n==='pop'){tone(520,.12,'square');setTimeout(()=>tone(880,.15),70)}else if(n==='win'){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*130))}else if(n==='star'){tone(1318,.3,'triangle')}else tone(440,.1)}
 function confetti(n=70){const em=['🎉','⭐','🎈','🌟','🎊','💫'];for(let i=0;i<n;i++){let s=document.createElement('span');s.className='confetti';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*26)+'px';s.style.animationDuration=(2+Math.random()*2.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4800)}sfx('win')}
-const _addStar=addStar;addStar=function(n=1){_addStar(n);localStorage.setItem('aff-acts',(+localStorage.getItem('aff-acts')||0)+1);localStorage.setItem('aff-lastact',new Date().toLocaleString());sfx('star');if(stars()%5===0)confetti(50)};
+const _addStar=addStar;addStar=function(n=1){_addStar(n);touchStreak();lsSet('aff-acts',lsNum('aff-acts')+1);lsSet('aff-lastact',new Date().toLocaleString());sfx('star');if(stars()>0&&stars()%5===0)confetti(50)};
 function level(){let s=stars();return s>=50?5:s>=30?4:s>=15?3:s>=5?2:1}
 function daySeed(){let d=new Date();return d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()}
 function dailyPick(arr){return arr[daySeed()%arr.length]}
-function streak(){let today=new Date().toDateString(),last=localStorage.getItem('aff-last'),st=+localStorage.getItem('aff-streak')||0;
-if(last!==today){let y=new Date(Date.now()-864e5).toDateString();st=(last===y)?st+1:1;localStorage.setItem('aff-streak',st);localStorage.setItem('aff-last',today)}return st}
+function streak(){let today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),last=lsGet('aff-last',''),st=lsNum('aff-streak');
+return (last===today||last===y)?st:0}
+function touchStreak(){let today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),last=lsGet('aff-last','');
+if(last===today)return;lsSet('aff-streak',last===y?lsNum('aff-streak')+1:1);lsSet('aff-last',today)}
 const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط عليّ!","اليوم عندنا قصة جديدة! 📖","العب واكسب النجوم ⭐","هل سمعت أغنية اليوم؟ 🎵","أنت بطل رائع! 🌟"],en:["Hi! I'm Pepper the Fox 🦊 Tap me!","A new story today! 📖","Play and earn stars ⭐","Heard today's song? 🎵","You're a great hero! 🌟"]};
 function mascotHTML(){return `<div style="text-align:center"><img class="mascot" id="mascot" src="images/hero.svg" alt="Pepper the Fox" onclick="mascotTap()" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
 <div class="progressbar" style="max-width:460px;margin:10px auto"><div style="width:${Math.min(100,stars()%50*2)}%"></div></div>
@@ -39,24 +45,24 @@ function floaters(){let d=document.createElement('div');d.className='floaters';c
 document.addEventListener('DOMContentLoaded',floaters);
 // character voices
 const VOICES={fox:{pitch:1.4,rate:.95},owl:{pitch:.8,rate:.8},bunny:{pitch:1.7,rate:1.05},bear:{pitch:.55,rate:.78}};
-function speakAs(text,who){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
+function speakAs(text,who){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
 
 // ===== TOP-10 inspired: daily quest, badges, age path, PWA, theme =====
 const QUESTS={ar:[["📖 اقرأ قصة","stories.html"],["🎵 اسمع أغنية","music.html"],["🔢 العب حساباً","math.html"],["🧩 حل أحجية","riddles.html"],["🎮 العب لعبة","games.html"],["🌍 تعلّم معلومة","facts.html"]],
 en:[["📖 Read a story","stories.html"],["🎵 Hear a song","music.html"],["🔢 Play math","math.html"],["🧩 Solve a riddle","riddles.html"],["🎮 Play a game","games.html"],["🌍 Learn a fact","facts.html"]]};
 function questHTML(){let q=QUESTS[lang],d=daySeed(),items=[q[d%6],q[(d+2)%6],q[(d+4)%6]];
-let key='aff-quest-'+new Date().toDateString(),done=JSON.parse(localStorage.getItem(key)||'[]');
+let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];
 return `<h2>${t('quest')}</h2>`+items.map((it,i)=>`<label class="quest ${done.includes(i)?'done':''}"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="questDone(${i},this.checked)"> <a href="${it[1]}">${it[0]}</a></label>`).join('')+
 `<p>${done.length}/3 ${lang==='ar'?'أنجزت اليوم':'done today'} ${done.length===3?'🏆':''}</p>`}
-function questDone(i,on){let key='aff-quest-'+new Date().toDateString(),done=JSON.parse(localStorage.getItem(key)||'[]');
+function questDone(i,on){let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];
 if(on&&!done.includes(i)){done.push(i);addStar(2);if(done.length===3)confetti(90)}if(!on)done=done.filter(x=>x!==i);
-localStorage.setItem(key,JSON.stringify(done));let e=document.getElementById('quest');if(e)e.innerHTML=questHTML()}
+lsSet(key,JSON.stringify(done));let e=document.getElementById('quest');if(e)e.innerHTML=questHTML()}
 const BADGES=[[5,"🌱","البداية","First steps"],[15,"⭐","نجم صاعد","Rising star"],[30,"🏅","بطل القصص","Story hero"],[50,"👑","ملك المغامرات","Adventure king"],[100,"🚀","أسطورة","Legend"]];
 function badgesHTML(){return `<h2>${t('badges')}</h2><div class="grid">`+BADGES.map(b=>{let ok=stars()>=b[0];
 return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1]:'🔒'}</div><h3>${lang==='ar'?b[2]:b[3]}</h3><p>${b[0]} ⭐</p></div>`}).join('')+'</div>'}
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
 return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
-localStorage.setItem('aff-visits',(+localStorage.getItem('aff-visits')||0)+1)});
+lsSet('aff-visits',lsNum('aff-visits')+1)});

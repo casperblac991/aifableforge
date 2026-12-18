@@ -1,3 +1,11 @@
-const C='aff-v5';const F=['index.html','stories.html','riddles.html','math.html','facts.html','music.html','videos.html','games.html','parents.html','printables.html','explore.html','library.html','ai.html','draw.html','assets/kids.css','assets/kids.js','images/hero.svg','og-image.png'];
+const C='aff-v6';const F=['index.html','404.html','stories.html','riddles.html','math.html','facts.html','music.html','videos.html','games.html','parents.html','printables.html','explore.html','library.html','ai.html','draw.html','assets/kids.css','assets/kids.js','images/hero.svg','og-image.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{let cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl));return res}).catch(()=>caches.match('index.html')))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;
+ let url;try{url=new URL(e.request.url)}catch(err){return}
+ if(url.origin!==self.location.origin)return;
+ e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).then(res=>{
+  if(res&&res.ok){let cl=res.clone();caches.open(C).then(c=>c.put(e.request,cl))}
+  return res}).catch(()=>{
+   if(e.request.mode==='navigate')return caches.match('404.html').then(x=>x||caches.match('index.html'));
+   return new Response('',{status:504,statusText:'Offline'})})))});

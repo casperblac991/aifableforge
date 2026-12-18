@@ -44,3 +44,9 @@ main,header,footer{position:relative;z-index:1}
 .trail{color:var(--gold);font-size:2rem;letter-spacing:4px}
 .word.hl{background:var(--gold);color:#2a1800;border-radius:6px;padding:0 3px}
 @media print{header,footer,nav,button,.floaters{display:none!important}body{background:#fff;color:#000}.card{box-shadow:none;border:1px solid #999;background:#fff;color:#000}}
+
+.story{word-spacing:.06em;text-align:start}
+[dir=ltr] .story{text-align:left}
+[dir=rtl] .story{text-align:right}
+.word{display:inline;white-space:normal}
+#story{line-height:2}

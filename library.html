@@ -43,7 +43,7 @@ const SOURCES=[
 function render(){
  const ar=lang==='ar';
  h.textContent=ar?'📚 المكتبة المجانية':'📚 Free Library';
- intro.textContent=ar?'كتب وقصص أطفال عربية مجانية وقانونية من مكتبات عالمية موثوقة، بلا اشتراك وبلا قرصنة. ابحث أو اختر كتاباً من الرف.':'Free, legal Arabic kids books from trusted world libraries. Search or pick from the shelf.';
+ intro.textContent=ar?'👨‍👩‍👧 قسم للأهل والأطفال معاً: روابطه خارجية وتفتح عند المصدر الرسمي، فيُفضّل إشراف الأهل. كتب وقصص أطفال عربية مجانية وقانونية من مكتبات عالمية موثوقة، بلا اشتراك وبلا قرصنة. ابحث أو اختر كتاباً من الرف.':'👨‍👩‍👧 For parents and kids together: its links are external and open at the official source, so parent supervision is recommended. Free, legal Arabic kids books from trusted world libraries. Search or pick from the shelf.';
  searchBtn.textContent=ar?'ابحث':'Search';
  shelfH.textContent=ar?'⭐ رف الكتب العربية':'⭐ Arabic books shelf';
  srcH.textContent=ar?'🌍 مكتبات عالمية مجانية':'🌍 Free world libraries';
@@ -62,14 +62,14 @@ function render(){
  reports.innerHTML=R.map(v=>`<a class="card book" target="_blank" rel="noopener" href="${v[1]}"><h3>📊 ${v[0]}</h3><p class="src">Free official reports</p></a>`).join('');
 
 }
-async function searchImages(){imgs.innerHTML='<p>⏳…</p>';try{let r=await fetch('https://api.openverse.org/v1/images/?page_size=12&q='+encodeURIComponent(iq.value));let d=await r.json();imgs.innerHTML=(d.results||[]).map(x=>`<a class='card book' target='_blank' rel='noopener' href='${x.foreign_landing_url}'><img loading='lazy' src='${x.thumbnail||x.url}'><h3>${x.title||''}</h3><p class='src'>${x.creator||''} · ${x.license||''} ${x.license_version||''} · Openverse</p></a>`).join('')||'<p>—</p>'}catch(e){imgs.innerHTML='<p>⚠️</p>'}}
+async function searchImages(){imgs.innerHTML='<p>⏳…</p>';try{let r=await fetch('https://api.openverse.org/v1/images/?page_size=12&q='+encodeURIComponent(iq.value));if(!r.ok)throw 0;let d=await r.json();imgs.innerHTML=(d.results||[]).map(x=>`<a class='card book' target='_blank' rel='noopener' href='${x.foreign_landing_url}'><img loading='lazy' src='${x.thumbnail||x.url}'><h3>${x.title||''}</h3><p class='src'>${x.creator||''} · ${x.license||''} ${x.license_version||''} · Openverse</p></a>`).join('')||'<p>—</p>'}catch(e){imgs.innerHTML='<p>⚠️</p>'}}
 async function searchOL(){
  const query=q.value.trim()||'children stories';results.innerHTML='<p>⏳…</p>';
  try{
   const r=await fetch('https://openlibrary.org/search.json?limit=12&fields=key,title,author_name,cover_i,first_publish_year&q='+encodeURIComponent(query)+' language:ara');
-  const d=await r.json();
+  if(!r.ok)throw 0;const d=await r.json();
   results.innerHTML=(d.docs||[]).map(b=>`<a class="card book" target="_blank" rel="noopener" href="https://openlibrary.org${b.key}">${b.cover_i?`<img loading="lazy" src="https://covers.openlibrary.org/b/id/${b.cover_i}-M.jpg" alt="">`:'📚'}<h3>${b.title||''}</h3><p>${(b.author_name||[]).join(', ')}</p><p class="src">Open Library ${b.first_publish_year||''}</p></a>`).join('')||'<p>—</p>';
  }catch(e){results.innerHTML='<p>⚠️</p>'}
 }
-render();searchOL();searchImages();
+function onLang(){render()}render();searchOL();searchImages();
 </script></body></html>
