@@ -43,4 +43,4 @@ u.onboundary=e=>{if(e.charIndex==null)return;let upto=current.slice(0,e.charInde
 words.forEach((w,i)=>w.classList.toggle('hl',i===upto))};
 u.onend=()=>words.forEach(w=>w.classList.remove('hl'));speechSynthesis.speak(u)}
 function onLang(){let sel=document.getElementById('genre');let i=sel.selectedIndex<0?0:sel.selectedIndex;sel.innerHTML=GENRES[lang].map(g=>`<option>${g}</option>`).join('');sel.selectedIndex=i;makeStory();}
-</script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261219" defer></script></body></html>
