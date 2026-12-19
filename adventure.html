@@ -22,7 +22,7 @@ endRiver:{e:"🏆⭐",ar:"نهاية النهر: وجد فلفل صندوق ال
 endSpace:{e:"🏆🚀",ar:"نهاية الفضاء: عاد فلفل بنجمة القمر وعلّم أصدقاءه أسماء النجوم. أحسنت يا بطل!",en:"Space ending: Pepper returned with a Moon star and taught his friends the star names. Well done, hero!",end:1},
 endCastle:{e:"🏆🏰",ar:"نهاية القلعة: أعطت البومة فلفل تاج الحكمة لأنه عرف أن الفرح يكبر بالمشاركة.",en:"Castle ending: the owl gave Pepper the crown of wisdom because joy grows when shared.",end:1}};
 let cur='start',trail=[];
-function go(id){cur=id;let n=NODES[id];trail.push(n.e.split('')[0]);render();
+function go(id){cur=id;let n=NODES[id];trail.push([...n.e][0]);render();
 if(n.end){addStar(3);confetti(70);let seen=lsJSON('aff-endings',[]);if(!Array.isArray(seen))seen=[];
 if(!seen.includes(id)){seen.push(id);lsSet('aff-endings',JSON.stringify(seen))}}}
 function render(){let n=NODES[cur];
@@ -34,6 +34,6 @@ document.getElementById('restartBtn').textContent=lang==='ar'?'🔄 ابدأ م�
 let seen=lsJSON('aff-endings',[]);if(!Array.isArray(seen))seen=[];
 document.getElementById('choices').innerHTML=(n.c||[]).map(c=>`<button class="choice" onclick="sfx('pop');go('${c[3]}')">${c[0]} ${lang==='ar'?c[1]:c[2]}</button>`).join('')+
 (n.end?`<p class="story">${lang==='ar'?'🏅 نهايات اكتشفتها':'🏅 Endings discovered'}: ${seen.length}/3 ${seen.length===3?'👑':''}</p>`:'')}
-function onLang(){trail=[NODES[cur].e.split('')[0]];render()}
+function onLang(){trail=[[...NODES[cur].e][0]];render()}
 render();
 </script><script src="assets/assistant.js?v=20261219"></script></body></html>
