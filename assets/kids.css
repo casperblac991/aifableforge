@@ -50,3 +50,5 @@ main,header,footer{position:relative;z-index:1}
 [dir=rtl] .story{text-align:right}
 .word{display:inline;white-space:normal}
 #story{line-height:2}
+
+button,input,select,textarea{font-family:inherit}
