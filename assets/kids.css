@@ -1,6 +1,6 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 :root{--bg:#050210;--card:#141033;--purple:#7c3aed;--pink:#ec4899;--cyan:#00d4ff;--gold:#ffd166;--text:#eef6ff;--muted:#b9c6e8;--green:#34d399}
-*{box-sizing:border-box}body{font-family:system-ui,'Segoe UI',Arial,sans-serif;margin:0;color:var(--text);background:radial-gradient(900px 450px at 85% -10%,#2a0a52,transparent),radial-gradient(700px 400px at 5% 0,#06283d,transparent),linear-gradient(#050210,#020510);line-height:1.8}
+*{box-sizing:border-box}body{font-family:'Cairo',system-ui,'Segoe UI',Arial,sans-serif;margin:0;color:var(--text);background:radial-gradient(900px 450px at 85% -10%,#2a0a52,transparent),radial-gradient(700px 400px at 5% 0,#06283d,transparent),linear-gradient(#050210,#020510);line-height:1.8}
 header,main,footer{max-width:1020px;margin:auto;padding:18px}nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}nav a{color:#fff;text-decoration:none;background:#1d1850;border:1px solid #3b3480;padding:9px 15px;border-radius:999px;font-weight:700}nav a:hover{background:var(--purple)}
 h1{font-size:2.6rem;margin:.15em 0;background:linear-gradient(90deg,var(--gold),var(--pink),#a855f7,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}h2{color:var(--gold)}.tag{color:var(--muted);font-size:1.1rem}
 .card{background:linear-gradient(160deg,#1a1450,#0d1230);border:1px solid #322b73;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 10px 32px rgba(124,58,237,.28)}
