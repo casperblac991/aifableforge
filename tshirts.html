@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوّن تيشرتك | Color Your T-Shirt — AI Fable Forge Kids</title><meta name="description" content="Design and color kids t-shirts for boys and girls free Arabic English — AI Fable Forge. Preview, customize, print your design.">
+<title>لوّن تيشرتك | Color Your T-Shirt — AI Fable Forge Kids</title><meta name="description" content="Original AI-generated designs: color kids t-shirts for boys and girls free Arabic English — AI Fable Forge. Preview, customize, print your design.">
 <meta property="og:image" content="https://aifableforge.site/og-image.svg"><link rel="canonical" href="https://aifableforge.site/tshirts.html">
 <link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DWEYWYWTM3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DWEYWYWTM3')</script>
@@ -9,7 +9,7 @@
 input,select{font-size:1.15rem;padding:10px;border-radius:12px;text-align:center;max-width:90%}
 @media print{.row,input,select,.noprint{display:none!important}}</style></head><body><script>header()</script><main>
 <div class="card"><h2 id="title"></h2><p class="story" id="intro"></p>
-<div class="row" id="who"></div>
+<p class="story" id="aiLbl" style="font-weight:bold"></p><div class="row" id="who"></div>
 <div class="row" id="designs"></div>
 <p class="story" id="shirtLbl"></p><div class="row" id="shirtColors"></div>
 <p class="story" id="inkLbl"></p><div class="row" id="inkColors"></div>
@@ -21,6 +21,21 @@ input,select{font-size:1.15rem;padding:10px;border-radius:12px;text-align:center
 </main><script>footer()</script><script>
 const DESIGNS={boys:[['🦊','فلفل البطل','Pepper Hero'],['🚀','صاروخ النجوم','Star Rocket'],['🦖','ديناصور لطيف','Friendly Dino'],['⚽','نجم الكرة','Football Star'],['🤖','روبوت صديقي','Robot Friend'],['🦁','ملك الغابة','Jungle King']],
 girls:[['🦊','فلفل والزهور','Pepper & Flowers'],['🦄','حصان قوس قزح','Rainbow Unicorn'],['🦋','فراشة ملونة','Colorful Butterfly'],['🌸','زهرة الربيع','Spring Flower'],['🐰','أرنب لطيف','Cute Bunny'],['👑','أميرة النجوم','Star Princess']]};
+
+const ART={
+fox:'<circle cx="200" cy="175" r="52" fill="#f97316"/><path d="M158 140 L145 95 L185 122Z" fill="#ea580c"/><path d="M242 140 L255 95 L215 122Z" fill="#ea580c"/><ellipse cx="200" cy="200" rx="30" ry="24" fill="#fff7ed"/><circle cx="182" cy="168" r="6" fill="#111"/><circle cx="218" cy="168" r="6" fill="#111"/><path d="M192 192 Q200 200 208 192" stroke="#111" fill="none" stroke-width="4"/>',
+rocket:'<path d="M200 85 Q235 135 228 195 L172 195 Q165 135 200 85Z" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/><circle cx="200" cy="145" r="17" fill="#38bdf8"/><path d="M172 185 L145 225 L178 215Z" fill="#ef4444"/><path d="M228 185 L255 225 L222 215Z" fill="#ef4444"/><path d="M188 205 Q200 245 212 205Z" fill="#f59e0b"/>',
+dino:'<ellipse cx="200" cy="185" rx="62" ry="45" fill="#22c55e"/><circle cx="252" cy="150" r="28" fill="#22c55e"/><path d="M150 155 L168 125 L184 152 L202 122 L218 150" fill="#facc15"/><circle cx="260" cy="145" r="5" fill="#111"/><ellipse cx="205" cy="200" rx="34" ry="26" fill="#dcfce7"/>',
+ball:'<circle cx="200" cy="170" r="58" fill="#fff" stroke="#111" stroke-width="4"/><path d="M200 140 L228 160 L217 192 L183 192 L172 160Z" fill="#111"/><path d="M200 140 L200 112 M228 160 L255 150 M217 192 L235 215 M183 192 L165 215 M172 160 L145 150" stroke="#111" stroke-width="4"/>',
+robot:'<rect x="150" y="120" width="100" height="85" rx="18" fill="#cbd5e1" stroke="#64748b" stroke-width="4"/><path d="M200 120 L200 92" stroke="#64748b" stroke-width="6"/><circle cx="200" cy="86" r="10" fill="#ef4444"/><circle cx="178" cy="155" r="10" fill="#0ea5e9"/><circle cx="222" cy="155" r="10" fill="#0ea5e9"/><rect x="178" y="182" width="44" height="10" rx="5" fill="#334155"/>',
+lion:'<circle cx="200" cy="170" r="66" fill="#d97706"/><circle cx="200" cy="170" r="48" fill="#fde68a"/><circle cx="182" cy="162" r="6" fill="#111"/><circle cx="218" cy="162" r="6" fill="#111"/><path d="M188 188 Q200 198 212 188" stroke="#111" fill="none" stroke-width="4"/><path d="M192 178 L208 178 L200 188Z" fill="#b45309"/>',
+flowers:'<circle cx="200" cy="175" r="48" fill="#f97316"/><path d="M162 145 L150 105 L186 128Z" fill="#ea580c"/><path d="M238 145 L250 105 L214 128Z" fill="#ea580c"/><ellipse cx="200" cy="198" rx="27" ry="22" fill="#fff7ed"/><circle cx="184" cy="168" r="6" fill="#111"/><circle cx="216" cy="168" r="6" fill="#111"/><g fill="#ec4899"><circle cx="135" cy="215" r="12"/><circle cx="265" cy="215" r="12"/><circle cx="200" cy="235" r="12"/></g>',
+unicorn:'<ellipse cx="200" cy="180" rx="48" ry="55" fill="#fff" stroke="#e9d5ff" stroke-width="4"/><path d="M200 70 L186 125 L214 125Z" fill="#facc15"/><path d="M158 130 Q130 180 150 230 Q168 190 172 145Z" fill="#ec4899"/><path d="M242 130 Q270 180 250 230 Q232 190 228 145Z" fill="#38bdf8"/><circle cx="182" cy="170" r="6" fill="#111"/><circle cx="218" cy="170" r="6" fill="#111"/><ellipse cx="200" cy="208" rx="22" ry="15" fill="#fce7f3"/>',
+butterfly:'<ellipse cx="158" cy="150" rx="48" ry="34" fill="#a855f7" transform="rotate(-25 158 150)"/><ellipse cx="242" cy="150" rx="48" ry="34" fill="#ec4899" transform="rotate(25 242 150)"/><ellipse cx="162" cy="205" rx="40" ry="28" fill="#38bdf8" transform="rotate(25 162 205)"/><ellipse cx="238" cy="205" rx="40" ry="28" fill="#f59e0b" transform="rotate(-25 238 205)"/><rect x="192" y="125" width="16" height="105" rx="8" fill="#334155"/><path d="M196 125 Q175 95 155 92 M204 125 Q225 95 245 92" stroke="#334155" fill="none" stroke-width="4"/>',
+flower:'<g fill="#ec4899"><circle cx="200" cy="118" r="30"/><circle cx="252" cy="155" r="30"/><circle cx="232" cy="212" r="30"/><circle cx="168" cy="212" r="30"/><circle cx="148" cy="155" r="30"/></g><circle cx="200" cy="168" r="30" fill="#facc15"/><circle cx="190" cy="162" r="4" fill="#111"/><circle cx="210" cy="162" r="4" fill="#111"/><path d="M188 178 Q200 188 212 178" stroke="#111" fill="none" stroke-width="4"/>',
+bunny:'<ellipse cx="172" cy="105" rx="17" ry="48" fill="#fbcfe8"/><ellipse cx="228" cy="105" rx="17" ry="48" fill="#fbcfe8"/><circle cx="200" cy="185" r="52" fill="#fff" stroke="#f9a8d4" stroke-width="4"/><circle cx="182" cy="178" r="6" fill="#111"/><circle cx="218" cy="178" r="6" fill="#111"/><path d="M194 196 L206 196 L200 204Z" fill="#ec4899"/>',
+crown:'<path d="M140 215 L128 130 L178 172 L200 105 L222 172 L272 130 L260 215Z" fill="#facc15" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><circle cx="200" cy="190" r="13" fill="#ec4899"/><circle cx="160" cy="198" r="9" fill="#38bdf8"/><circle cx="240" cy="198" r="9" fill="#a855f7"/><rect x="140" y="215" width="120" height="16" rx="8" fill="#f59e0b"/>'};
+const KEYS={boys:['fox','rocket','dino','ball','robot','lion'],girls:['flowers','unicorn','butterfly','flower','bunny','crown']};
 const SHIRTS=['#ffffff','#ffe3ec','#dbeafe','#dcfce7','#fef3c7','#111827','#7c3aed','#f97316'];
 const INKS=['#111827','#dc2626','#2563eb','#16a34a','#9333ea','#ec4899','#f59e0b','#ffffff'];
 let who='boys',di=0,shirt=SHIRTS[2],ink=INKS[0];
@@ -28,7 +43,7 @@ function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 function render(){let ar=lang==='ar',d=DESIGNS[who][di],name=esc(document.getElementById('kidName').value.trim());
 document.getElementById('stage').innerHTML=`<svg viewBox="0 0 400 380" style="max-width:420px;width:100%" role="img" aria-label="t-shirt preview">
 <path d="M140 40 L70 75 L35 150 L105 175 L105 340 Q200 360 295 340 L295 175 L365 150 L330 75 L260 40 Q200 85 140 40Z" fill="${shirt}" stroke="#94a3b8" stroke-width="5" stroke-linejoin="round"/>
-<text x="200" y="205" font-size="105" text-anchor="middle">${d[0]}</text>
+${ART[KEYS[who][di]]}
 <text x="200" y="255" font-size="30" font-weight="bold" fill="${ink}" text-anchor="middle">${ar?d[1]:d[2]}</text>
 ${name?`<text x="200" y="300" font-size="28" font-weight="bold" fill="${ink}" text-anchor="middle">⭐ ${name} ⭐</text>`:''}
 </svg><p style="color:#111;font-size:1.2rem">${ar?'المقاس':'Size'}: <b>${document.getElementById('size').value}</b> · ${who==='boys'?(ar?'أولاد':'Boys'):(ar?'بنات':'Girls')}</p>`}
@@ -38,7 +53,7 @@ function saveDesign(){addStar(2);confetti(50);alert(lang==='ar'?'🎉 تصميم
 function onLang(){let ar=lang==='ar';
 document.getElementById('title').textContent=ar?'👕 لوّن تيشرتك':'👕 Color Your T-Shirt';
 document.getElementById('intro').textContent=ar?'اختر أولاد أو بنات، اختر التصميم ولون التيشرت والحبر، واكتب اسمك — وشاهد تيشرتك فوراً!':'Choose boys or girls, pick a design, shirt and ink colors, add your name — and see your t-shirt instantly!';
-document.getElementById('who').innerHTML=`<button onclick="pickWho('boys')">👦 ${ar?'أولاد':'Boys'}</button><button onclick="pickWho('girls')">👧 ${ar?'بنات':'Girls'}</button>`;
+document.getElementById('aiLbl').textContent=ar?'🤖 تصاميم أصلية مولّدة بالذكاء الاصطناعي':'🤖 Original AI-generated designs';document.getElementById('who').innerHTML=`<button onclick="pickWho('boys')">👦 ${ar?'أولاد':'Boys'}</button><button onclick="pickWho('girls')">👧 ${ar?'بنات':'Girls'}</button>`;
 document.getElementById('designs').innerHTML=DESIGNS[who].map((d,i)=>`<button class="${i===di?'gold':'alt'}" onclick="di=${i};onLang()">${d[0]} ${ar?d[1]:d[2]}</button>`).join('');
 document.getElementById('shirtLbl').textContent=ar?'🎨 لون التيشرت':'🎨 Shirt color';
 document.getElementById('inkLbl').textContent=ar?'✏️ لون الكتابة':'✏️ Text color';
