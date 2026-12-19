@@ -66,3 +66,17 @@ return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="ste
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
+// ===== ENRICH: every page gets multiple useful sections =====
+function enrichPage(){let old=document.getElementById('enrich');if(old)old.remove();let main=document.querySelector('main');if(!main)return;
+let ar=lang==='ar';let page=(location.pathname.split('/').pop()||'index.html');
+let feats=[['adventure.html','🗺️','مغامرة اختر طريقك','Choose-your-path adventure'],['printables.html','🖨️','أوراق طباعة مجانية','Free printables'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['games.html','🎮','ألعاب الذاكرة والبالونات','Memory & balloon games'],['riddles.html','🧩','أحاجي ذكية','Smart riddles'],['math.html','🔢','حساب ذهني','Mental math'],['facts.html','🌍','معلومة جديدة','New fact'],['ai.html','🤖','أكاديمية الذكاء الاصطناعي','AI Academy'],['stories.html','📖','قصص فلفل','Pepper stories'],['music.html','🎵','أغاني الأطفال','Kids songs']].filter(f=>f[0]!==page);
+let seed=page.length+daySeed();let picks=[0,1,2,3].map(i=>feats[(seed+i*3)%feats.length]);
+let quests=ar?['اقرأ قصة وارسم بطلها','عدّ 10 أشياء حمراء حولك','اطبع ورقة متاهة وحلّها','قلّد صوت حيوان وخمنه مع عائلتك','تتبّع اسمك ثلاث مرات','ابحث عن شكل دائرة ومربع حولك']:['Read a story and draw its hero','Count 10 red things around you','Print a maze sheet and solve it','Imitate an animal sound for your family','Trace your name three times','Find a circle and a square around you'];
+let d=document.createElement('section');d.id='enrich';d.className='card';
+d.innerHTML=`<h2>${ar?'🌟 المزيد لاستكشافه':'🌟 More to explore'}</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${picks.map(f=>`<a href="${f[0]}" style="text-decoration:none"><button style="width:100%;height:100%">${f[1]} ${ar?f[2]:f[3]}</button></a>`).join('')}</div>
+<p class="story">🎯 <b>${ar?'تحدي اليوم':'Today challenge'}:</b> ${dailyPick(quests)} <button onclick="addStar(2);confetti(40)">${ar?'أنجزته ⭐':'Done ⭐'}</button></p>
+<p class="story">🖨️ ${ar?'ورقة طباعة اليوم جاهزة بلا شاشة':'Today printable is ready, screen-free'}: <a href="printables.html">${ar?'اطبع الآن':'Print now'}</a> · 🗺️ <a href="adventure.html">${ar?'ابدأ مغامرة جديدة':'Start a new adventure'}</a></p>`;
+main.appendChild(d)}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(enrichPage,50));
+const _toggleLang=toggleLang;toggleLang=function(){_toggleLang();setTimeout(enrichPage,50)};
