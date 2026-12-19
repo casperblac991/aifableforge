@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مغامرة اختر طريقك | Choose Your Adventure — AI Fable Forge</title><meta name="description" content="قصة تفاعلية للأطفال: اختر الطريق وغيّر النهاية مع فلفل الثعلب — interactive choose-your-path story for kids, free Arabic & English.">
+<meta property="og:image" content="https://aifableforge.site/og-image.svg"><link rel="canonical" href="https://aifableforge.site/adventure.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DWEYWYWTM3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DWEYWYWTM3')</script>
+<style>.choice{display:block;width:100%;margin:12px 0;padding:18px;font-size:1.25rem;text-align:start}.trail{text-align:center;font-size:1.6rem;letter-spacing:6px}</style></head><body>
+<script>header()</script><main><div class="card"><div id="sceneBox"></div><h2 id="advTitle"></h2><p class="story" id="advText"></p><div class="trail" id="trail"></div><div id="choices"></div>
+<button onclick="speak(document.getElementById('advText').textContent)" data-t="listen"></button>
+<button onclick="go('start')" id="restartBtn"></button></div></main><script>footer()</script>
+<script>
+const NODES={
+start:{e:"🦊🌲",ar:"وجد فلفل خريطة ذهبية في الغابة. عليها نجمة كبيرة وثلاثة طرق. أي طريق تختار يا بطل؟",en:"Pepper found a golden map in the forest. It shows a big star and three paths. Which path do you choose, hero?",c:[["🌉","الجسر فوق النهر","The bridge over the river","river"],["🚀","الصاروخ الصغير","The little rocket","space"],["🏰","باب القلعة","The castle door","castle"]]},
+river:{e:"🌉🐢",ar:"على الجسر سلحفاة صغيرة تحمل مفتاحاً فضياً. قالت: ساعدني أعبر وسأعطيك المفتاح.",en:"On the bridge, a little turtle holds a silver key. She says: help me cross and I will give you the key.",c:[["🤝","أساعد السلحفاة","Help the turtle","key"],["🏊","أسبح وحدي","Swim alone","swim"]]},
+key:{e:"🔑✨",ar:"شكراً يا بطل! المفتاح يفتح صندوق النجوم تحت الشجرة الكبيرة.",en:"Thank you, hero! The key opens the star box under the big tree.",c:[["⭐","افتح الصندوق","Open the box","endRiver"]]},
+swim:{e:"💦🦆",ar:"الماء بارد! بطة لطيفة حملت فلفل إلى الضفة الأخرى وضحك الجميع.",en:"The water is cold! A kind duck carried Pepper to the other side and everyone laughed.",c:[["🌳","امشِ إلى الشجرة","Walk to the tree","endRiver"]]},
+space:{e:"🚀🌙",ar:"طار الصاروخ إلى القمر! هناك روبوت صغير يبحث عن صديق يلعب معه.",en:"The rocket flew to the Moon! A little robot there is looking for a friend to play with.",c:[["🤖","العب مع الروبوت","Play with the robot","robot"],["🔭","انظر إلى النجوم","Look at the stars","stars"]]},
+robot:{e:"🤖💃",ar:"رقص الروبوت وفلفل على القمر، ثم أعطاه الروبوت نجمة مضيئة.",en:"The robot and Pepper danced on the Moon, then the robot gave him a glowing star.",c:[["🌍","عد إلى الأرض","Return to Earth","endSpace"]]},
+stars:{e:"⭐🔭",ar:"رأى فلفل نجمة ترسم قلباً في السماء. يا لها من لوحة جميلة!",en:"Pepper saw a star draw a heart in the sky. What a beautiful picture!",c:[["🚀","عد بالصاروخ","Return by rocket","endSpace"]]},
+castle:{e:"🏰🦉",ar:"فتحت البومة الحكيمة باب القلعة وقالت: أجب عن سؤال واحد: ما الذي يكبر كلما شاركته؟",en:"The wise owl opened the castle door and asked: what grows bigger when you share it?",c:[["❤️","الحب والفرح","Love and joy","endCastle"],["🍰","الكعكة","Cake","cake"]]},
+cake:{e:"🍰😄",ar:"ضحكت البومة: الكعكة تصغر عندما نشاركها، لكن الفرح يكبر! جرّب مرة أخرى.",en:"The owl laughed: cake gets smaller when shared, but joy grows! Try again.",c:[["❤️","الحب والفرح","Love and joy","endCastle"]]},
+endRiver:{e:"🏆⭐",ar:"نهاية النهر: وجد فلفل صندوق النجوم وشاركها مع أصدقائه. أحسنت يا بطل!",en:"River ending: Pepper found the star box and shared it with his friends. Well done, hero!",end:1},
+endSpace:{e:"🏆🚀",ar:"نهاية الفضاء: عاد فلفل بنجمة القمر وعلّم أصدقاءه أسماء النجوم. أحسنت يا بطل!",en:"Space ending: Pepper returned with a Moon star and taught his friends the star names. Well done, hero!",end:1},
+endCastle:{e:"🏆🏰",ar:"نهاية القلعة: أعطت البومة فلفل تاج الحكمة لأنه عرف أن الفرح يكبر بالمشاركة.",en:"Castle ending: the owl gave Pepper the crown of wisdom because joy grows when shared.",end:1}};
+let cur='start',trail=[];
+function go(id){cur=id;let n=NODES[id];trail.push(n.e.split('')[0]);render();
+if(n.end){addStar(3);confetti(70);let seen=lsJSON('aff-endings',[]);if(!Array.isArray(seen))seen=[];
+if(!seen.includes(id)){seen.push(id);lsSet('aff-endings',JSON.stringify(seen))}}}
+function render(){let n=NODES[cur];
+document.getElementById('sceneBox').innerHTML=scene(cur.length*131+trail.length);
+document.getElementById('advTitle').textContent=(lang==='ar'?'🗺️ مغامرة اختر طريقك ':'🗺️ Choose Your Adventure ')+n.e;
+document.getElementById('advText').textContent=n[lang];
+document.getElementById('trail').textContent=trail.join(' ➜ ');
+document.getElementById('restartBtn').textContent=lang==='ar'?'🔄 ابدأ من جديد':'🔄 Start again';
+let seen=lsJSON('aff-endings',[]);if(!Array.isArray(seen))seen=[];
+document.getElementById('choices').innerHTML=(n.c||[]).map(c=>`<button class="choice" onclick="sfx('pop');go('${c[3]}')">${c[0]} ${lang==='ar'?c[1]:c[2]}</button>`).join('')+
+(n.end?`<p class="story">${lang==='ar'?'🏅 نهايات اكتشفتها':'🏅 Endings discovered'}: ${seen.length}/3 ${seen.length===3?'👑':''}</p>`:'')}
+function onLang(){trail=[NODES[cur].e.split('')[0]];render()}
+render();
+</script><script src="assets/assistant.js?v=20261219"></script></body></html>
