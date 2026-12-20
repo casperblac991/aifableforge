@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كتاب القصص المصوّر الصوتي | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصوّرة تفاعلية بالصوت، صفحة بصفحة، بالعربية والإنجليزية مجاناً — Interactive illustrated audio storybook for kids, page by page, free in Arabic & English.">
+<link rel="canonical" href="https://aifableforge.site/storybook.html">
+<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-DWEYWYWTM3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DWEYWYWTM3');</script><meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Fable Forge"><meta property="og:title" content="كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook"><meta property="og:description" content="6 قصص مصوّرة تفاعلية بالصوت صفحة بصفحة، عربي وإنجليزي، مجاناً وبلا إعلانات."><meta property="og:url" content="https://aifableforge.site/storybook.html"><meta property="og:image" content="https://aifableforge.site/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook"><meta name="twitter:description" content="Interactive illustrated audio stories for kids, page by page, free Arabic & English."><meta name="twitter:image" content="https://aifableforge.site/og-image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook","description":"Interactive illustrated audio stories for kids, page by page, free in Arabic and English.","url":"https://aifableforge.site/storybook.html","inLanguage":["ar","en"],"isPartOf":{"@type":"WebSite","name":"AI Fable Forge","url":"https://aifableforge.site/"},"audience":{"@type":"PeopleAudience","suggestedMinAge":2,"suggestedMaxAge":10}}</script>
+<style>
+.book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.book{background:#0d1230;border:2px solid #322b73;border-radius:18px;padding:12px;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s;color:var(--text);font-family:inherit}
+.book:hover,.book:focus-visible{transform:translateY(-4px);border-color:var(--gold);outline:3px solid var(--gold);outline-offset:2px}
+.book svg{width:100%;height:auto;border-radius:12px;display:block}
+.book h3{margin:.5em 0 .2em;font-size:1.15rem}
+.book small{color:var(--muted)}
+#reader{display:none}
+#pic svg{width:100%;height:auto;border-radius:16px;display:block}
+.page-text{font-size:1.35rem;line-height:2.1;min-height:5.5em}
+.page-text .word{cursor:pointer;border-radius:6px;padding:0 2px}
+.page-text .word:hover{background:#2a1a5e}
+.page-text .word.hl{background:var(--gold);color:#2a1800;font-weight:900}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.controls button{min-height:52px;min-width:52px}
+.dots{text-align:center;font-size:1.3rem;letter-spacing:6px}
+.dots .on{color:var(--gold)}
+.progressbar2{height:12px;background:#0a0f2a;border-radius:999px;overflow:hidden;margin:10px 0}
+.progressbar2>div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .4s}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(26px)}}
+.tw{animation:twinkle 2.2s infinite}.bob{animation:bob 3s ease-in-out infinite}.drift{animation:drift 6s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.tw,.bob,.drift{animation:none}.book{transition:none}}
+@media (max-width:600px){.page-text{font-size:1.2rem}.controls button{padding:12px 14px}}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important;color:#000;background:#fff;padding:24px;font-size:18px;line-height:2}}
+</style></head><body>
+<script>header()</script><main>
+<div class="card" id="shelf">
+<h2 id="shelfTitle"></h2>
+<p class="story" id="shelfIntro"></p>
+<label id="heroLabel" for="hero"></label>
+<input id="hero" maxlength="24" autocomplete="off">
+<div class="book-grid" id="books"></div>
+</div>
+
+<div class="card" id="reader" aria-live="polite">
+<button class="alt" id="backBtn" onclick="closeBook()"></button>
+<h2 id="rTitle" style="text-align:center"></h2>
+<div id="pic" role="img" aria-label=""></div>
+<div class="progressbar2"><div id="bar" style="width:0%"></div></div>
+<p class="dots" id="dots" aria-hidden="true"></p>
+<p class="page-text" id="pageText"></p>
+<p class="feedback" id="voiceMsg"></p>
+<div class="controls">
+<button class="alt" id="prevBtn" onclick="turn(-1)"></button>
+<button id="listenBtn" onclick="listenPage()"></button>
+<button class="gold" id="pauseBtn" onclick="pauseResume()"></button>
+<button class="gold" onclick="stopVoice()" id="stopBtn"></button>
+<button class="alt" id="nextBtn" onclick="turn(1)"></button>
+</div>
+<div class="controls">
+<button class="alt" id="slowBtn" onclick="setRate(.62)"></button>
+<button class="alt" id="normBtn" onclick="setRate(.85)"></button>
+<button class="alt" id="fontBtn" onclick="biggerFont()"></button>
+<label style="font-weight:800"><input type="checkbox" id="autoRead"> <span id="autoLabel"></span></label>
+<button class="alt" id="printBtn" onclick="printStory()"></button>
+</div>
+<div id="predict"></div>
+<div id="quizBox"></div>
+</div>
+</main><script>footer()</script>
+<div id="printArea"></div>
+<script>
+const UI={
+ar:{shelf:"📚 كتاب القصص المصوّر الصوتي",intro:"اختر قصة، واقرأها صفحة بصفحة مع الصور والصوت. اضغط أي كلمة لتسمعها، وأجب عن الأسئلة في النهاية لتكسب النجوم ⭐",hero:"اسم البطل (اختياري):",back:"📚 كل القصص",prev:"➡️ الصفحة السابقة",next:"الصفحة التالية ⬅️",listen:"🔊 اقرأ لي هذه الصفحة",pause:"⏸ إيقاف مؤقت",resume:"▶ أكمل الصوت",stop:"⏹ إيقاف الصوت",slow:"🐢 بطيء",norm:"🐰 عادي",font:"🔠 خط أكبر",auto:"قراءة تلقائية لكل صفحة",print:"🖨️ اطبع القصة",page:"صفحة",of:"من",predict:"🤔 ماذا تتوقع أن يحدث؟",quiz:"🧠 أسئلة القصة",finish:"🎉 أحسنت! أنهيت القصة",again:"📖 اقرأ قصة أخرى",noVoice:"الصوت غير متاح في هذا المتصفح، لكن يمكنك قراءة القصة مع طفلك.",tapWord:"اضغط أي كلمة لتسمع نطقها 👆"},
+en:{shelf:"📚 Illustrated Audio Storybook",intro:"Pick a story and read it page by page with pictures and voice. Tap any word to hear it, then answer the questions at the end to earn stars ⭐",hero:"Hero name (optional):",back:"📚 All stories",prev:"⬅️ Previous page",next:"Next page ➡️",listen:"🔊 Read this page to me",pause:"⏸ Pause",resume:"▶ Resume voice",stop:"⏹ Stop voice",slow:"🐢 Slow",norm:"🐰 Normal",font:"🔠 Bigger text",auto:"Auto-read every page",print:"🖨️ Print story",page:"Page",of:"of",predict:"🤔 What do you think will happen?",quiz:"🧠 Story questions",finish:"🎉 Well done! You finished the story",again:"📖 Read another story",noVoice:"Voice is not available in this browser, but you can read the story together.",tapWord:"Tap any word to hear it 👆"}};
+const STORIES=[
+{id:"moon",type:"moon",friend:{ar:"البومة حكيمة",en:"Wise the owl"},title:{ar:"نجمة قبل النوم",en:"The Bedtime Star"},
+ar:["في ليلة هادئة، جلس {H} قرب النافذة يعدّ النجوم: واحدة، اثنتان، ثلاث. فجأة، سقطت نجمة صغيرة في الحديقة وتدحرجت بين الأزهار وهي تلمع وتقول: «أنا تائهة!».",
+"خرج {H} بحذائه الأحمر فوجد {F} تحرس النجمة. قالت {F}: «النجمة تخاف الظلام، وتحتاج من يرافقها إلى أعلى التلة». حمل {H} النجمة بلطف، وكانت دافئة مثل كوب حليب.",
+"في الطريق، أضاءت النجمة الدرب فلم يتعثر أحد. مرّوا بجسر صغير فوق جدول يغنّي، وعدّ {H} الحصى اللامع: أربعة، خمسة، ستة، حتى وصلوا إلى التلة العالية.",
+"هناك، نفخت {F} بجناحيها نفخة قوية، ورفع {H} النجمة عالياً، فطارت النجمة ودارت حول القمر ثم ثبتت في مكانها وغمزت لهما: «شكراً يا صديقيّ!».",
+"عاد {H} إلى سريره، ومن النافذة رأى النجمة تلمع فوق بيته. أغمض عينيه وهمس: «تصبحين على خير يا نجمتي». ونام نوماً عميقاً مليئاً بالأحلام الجميلة. 🌙"],
+en:["On a quiet night, {H} sat by the window counting stars: one, two, three. Suddenly, a little star fell into the garden and rolled between the flowers, shining and saying, \"I am lost!\"",
+"{H} went out in red shoes and found {F} guarding the star. {F} said, \"The star is afraid of the dark. She needs someone to walk with her to the top of the hill.\" {H} held the star gently. She was warm like a cup of milk.",
+"On the way, the star lit the path so nobody tripped. They crossed a small bridge over a singing stream, and {H} counted the shiny pebbles: four, five, six, until they reached the high hill.",
+"There, {F} flapped her wings with a strong whoosh, and {H} lifted the star high. The star flew around the moon, settled in her place, and winked: \"Thank you, my friends!\"",
+"{H} went back to bed and saw the star shining above the house. {H} closed sleepy eyes and whispered, \"Good night, my star,\" and slept deeply, full of beautiful dreams. 🌙"],
+predict:{ar:["ستطير النجمة وحدها","سيرافقها {H} إلى التلة","ستنام النجمة في الحديقة"],en:["The star will fly alone","{H} will walk her to the hill","The star will sleep in the garden"],right:1},
+quiz:[{ar:["أين سقطت النجمة الصغيرة؟","في الحديقة","في البحر","على السطح"],en:["Where did the little star fall?","In the garden","In the sea","On the roof"],right:0},
+{ar:["من رافق النجمة مع {H}؟","{F}","الذئب","لا أحد"],en:["Who went with {H} and the star?","{F}","The wolf","Nobody"],right:0},
+{ar:["ماذا فعلت النجمة في النهاية؟","نامت في الحديقة","ثبتت في السماء وغمزت","اختفت تماماً"],en:["What did the star do at the end?","Slept in the garden","Settled in the sky and winked","Disappeared"],right:1}]},
+{id:"fox",type:"forest",friend:{ar:"الأرنب فلفل",en:"Pepper the rabbit"},title:{ar:"جسر الأصدقاء",en:"The Friends' Bridge"},
+ar:["في غابة خضراء، كان {H} يلعب قرب النهر حين سمع بكاءً صغيراً. كان {F} على الضفة الأخرى، والماء قد جرف الجسر الخشبي، فلم يستطع العودة إلى بيته.",
+"قال {H}: «لا تخف، سأبني لك جسراً». جمع أغصاناً قوية وحبالاً من الكروم، لكن الأغصان وحدها لم تكفِ. نادى العصافير والسناجب: «تعالوا نساعد صديقنا!».",
+"عمل الجميع معاً: السناجب ربطت الحبال، والعصافير حملت الأغصان الخفيفة، و{H} ثبّت الألواح واحداً واحداً. صار الجسر أطول وأقوى مع كل يد تساعد.",
+"مشى {F} على الجسر ببطء، خطوة... خطوة... حتى وصل سالماً وقفز فرحاً في حضن {H}. صفّقت حيوانات الغابة كلها وغنّت أغنية الأصدقاء.",
+"ومنذ ذلك اليوم، صار الجسر مكان لقاء الأصدقاء كل صباح. تعلّم {H} أن اليد الواحدة قد تتعب، لكن أيدي الأصدقاء معاً تبني المستحيل. 🌳"],
+en:["In a green forest, {H} was playing by the river when a small cry was heard. {F} was on the other bank, and the water had washed the wooden bridge away, so he could not get home.",
+"{H} said, \"Do not be afraid. I will build you a bridge.\" Strong branches and vine ropes were gathered, but branches alone were not enough. {H} called the birds and squirrels: \"Come and help our friend!\"",
+"Everyone worked together: the squirrels tied the ropes, the birds carried light branches, and {H} fixed the planks one by one. The bridge grew longer and stronger with every helping hand.",
+"{F} walked across slowly, step... step... until he arrived safely and jumped happily into {H}'s arms. All the forest animals clapped and sang the friends' song.",
+"From that day, the bridge became the friends' morning meeting place. {H} learned that one hand may get tired, but friends' hands together can build the impossible. 🌳"],
+predict:{ar:["سيسبح {F} وحده","سيبني الأصدقاء جسراً معاً","سيبقى {F} وحيداً"],en:["{F} will swim alone","The friends will build a bridge together","{F} will stay alone"],right:1},
+quiz:[{ar:["لماذا لم يستطع {F} العودة؟","جرف الماء الجسر","كان نائماً","ضاع في السوق"],en:["Why could {F} not get home?","The water washed the bridge away","He was asleep","He was lost in the market"],right:0},
+{ar:["من ساعد في بناء الجسر؟","العصافير والسناجب","لا أحد","الذئب"],en:["Who helped build the bridge?","The birds and squirrels","Nobody","The wolf"],right:0},
+{ar:["ما درس القصة؟","التعاون يبني المستحيل","النوم مبكراً","السباحة سريعاً"],en:["What is the lesson?","Working together can do the impossible","Sleep early","Swim fast"],right:0}]},
+{id:"space",type:"space",friend:{ar:"الروبوت لولو",en:"Lulu the robot"},title:{ar:"رحلة إلى كوكب الألوان",en:"Trip to the Color Planet"},
+ar:["بنى {H} صاروخاً من الكرتون في حديقة البيت، ووضع فيه كرسياً وخوذة من مصفاة المطبخ. ضغط الزر الأحمر وقال: «ثلاثة، اثنان، واحد... انطلاق!».",
+"فجأة، اهتز الصاروخ وطار فوق السحاب! كان بجانبه {F} يلوّح بذراعيه المعدنيتين ويقول بصوت مضحك: «نحن نطير يا {H}، نحن نطير فعلاً!».",
+"وصلا إلى كوكب الألوان، حيث الأشجار زرقاء والمطر يرسم أقواس قزح. لكن الكوكب كان باهتاً في جهة واحدة، لأن آلة الألوان توقفت عن العمل.",
+"فتح {H} الآلة فوجد ترساً صغيراً عالقاً بحجر نجمي. أخرجه بحذر، ودار الترس، فانطلقت الألوان في كل مكان: أحمر وأصفر وأخضر وبنفسجي!",
+"شكر سكان الكوكب {H} و{F} وأهدوهما لوحة تلمع في الظلام. عادا إلى الحديقة قبل العشاء، وعلّق {H} اللوحة فوق سريره وهو يحلم برحلته القادمة. 🚀"],
+en:["{H} built a cardboard rocket in the garden, with a chair and a kitchen-strainer helmet. {H} pressed the red button and said, \"Three, two, one... blast off!\"",
+"Suddenly, the rocket shook and flew above the clouds! Beside {H} was {F}, waving metal arms and saying in a funny voice, \"We are flying, {H}, we are really flying!\"",
+"They reached the Color Planet, where trees are blue and rain paints rainbows. But one side of the planet was pale, because the color machine had stopped working.",
+"{H} opened the machine and found a small gear stuck on a star stone. The stone was removed carefully, the gear turned, and colors burst everywhere: red, yellow, green and purple!",
+"The planet people thanked {H} and {F} and gave them a painting that glows in the dark. They returned to the garden before dinner, and {H} hung the painting above the bed, dreaming of the next trip. 🚀"],
+predict:{ar:["سيصلح {H} آلة الألوان","سيعود الصاروخ فوراً","ستختفي الألوان كلها"],en:["{H} will fix the color machine","The rocket will return at once","All the colors will disappear"],right:0},
+quiz:[{ar:["ممّ صنع {H} الصاروخ؟","من الكرتون","من الذهب","من الثلج"],en:["What was the rocket made of?","Cardboard","Gold","Snow"],right:0},
+{ar:["لماذا توقفت آلة الألوان؟","ترس عالق بحجر نجمي","نفدت البطارية","كانت نائمة"],en:["Why did the color machine stop?","A gear was stuck on a star stone","The battery ran out","It was asleep"],right:0},
+{ar:["ماذا أهدى سكان الكوكب؟","لوحة تلمع في الظلام","سيارة","كعكة"],en:["What did the planet people give?","A glow-in-the-dark painting","A car","A cake"],right:0}]},
+{id:"sea",type:"sea",friend:{ar:"السلحفاة لولو",en:"Lulu the turtle"},title:{ar:"كنز البحر الحقيقي",en:"The Sea's Real Treasure"},
+ar:["في صباح مشمس، أبحر {H} في قارب صغير يبحث عن كنز البحر. على الشاطئ، لوّحت له {F} وقالت: «سأدلّك على الطريق، لكن الكنز ليس كما تتخيل».",
+"أبحرا فوق موجات زرقاء، وقفزت الدلافين حول القارب ترشّ الماء وتضحك. عدّ {H} الدلافين: واحد، اثنان، ثلاثة، أربعة، ثم لوّح لها بيده.",
+"قرب جزيرة صغيرة، رأى {H} شبكة صيد قديمة عالقة بالشعاب، وسمكة صغيرة تسبح حولها بخوف. قال: «يجب أن نحرر الشعاب أولاً، فهي بيت الأسماك».",
+"عمل {H} و{F} معاً حتى أزالا الشبكة كلها. فجأة، لمعت الشعاب بألوان وردية وبرتقالية، وخرجت الأسماك الصغيرة ترقص حولهما شاكرة.",
+"قالت {F}: «هذا هو كنز البحر الحقيقي: بحر نظيف وحياة سعيدة». عاد {H} إلى الشاطئ بلا ذهب، لكن قلبه كان أغنى من كل الكنوز. ⛵"],
+en:["On a sunny morning, {H} sailed in a small boat looking for the sea's treasure. On the shore, {F} waved and said, \"I will show you the way, but the treasure is not what you imagine.\"",
+"They sailed over blue waves, and dolphins jumped around the boat, splashing and laughing. {H} counted the dolphins: one, two, three, four, then waved at them.",
+"Near a small island, {H} saw an old fishing net stuck on the coral, with a little fish swimming around it in fear. \"We must free the coral first. It is the fishes' home.\"",
+"{H} and {F} worked together until the whole net was removed. Suddenly, the coral glowed pink and orange, and little fish came out dancing around them in thanks.",
+"{F} said, \"This is the sea's real treasure: a clean sea and happy life.\" {H} returned to shore with no gold, but a heart richer than any treasure. ⛵"],
+predict:{ar:["سيجد {H} صندوق ذهب","سيحرر {H} الشعاب من الشبكة","سيغرق القارب"],en:["{H} will find a chest of gold","{H} will free the coral from the net","The boat will sink"],right:1},
+quiz:[{ar:["كم دلفيناً عدّ {H}؟","أربعة","واحداً","عشرة"],en:["How many dolphins did {H} count?","Four","One","Ten"],right:0},
+{ar:["ماذا كان عالقاً بالشعاب؟","شبكة صيد قديمة","سفينة كبيرة","حوت"],en:["What was stuck on the coral?","An old fishing net","A big ship","A whale"],right:0},
+{ar:["ما كنز البحر الحقيقي؟","بحر نظيف وحياة سعيدة","صندوق ذهب","لؤلؤة كبيرة"],en:["What is the sea's real treasure?","A clean sea and happy life","A chest of gold","A big pearl"],right:0}]},
+{id:"kind",type:"kind",friend:{ar:"العصفور زقزوق",en:"Ziggy the bird"},title:{ar:"كلمة لطيفة تغيّر اليوم",en:"A Kind Word Changes the Day"},
+ar:["كان {H} في طريقه إلى الحديقة حين رأى جارته العجوز تحمل أكياساً ثقيلة وتمشي ببطء. توقف وقال بابتسامة: «صباح الخير! هل أساعدك في حمل كيس؟».",
+"فرحت الجارة وقالت: «شكراً يا بطل». حمل {H} الكيس حتى باب بيتها، فأهدته برتقالة كبيرة. في الحديقة، وجد {F} حزيناً لأن جناحه متعب ولا يستطيع الطيران عالياً.",
+"جلس {H} قرب {F} وقسّم البرتقالة نصفين، وغنّى له أغنية صغيرة. ضحك {F} وقال: «كلماتك اللطيفة جعلت جناحي أخف». ثم طار دورة صغيرة فوق الأزهار.",
+"في المساء، وجد {H} على باب بيته سلة صغيرة فيها خبز دافئ وبطاقة مكتوب عليها: «اللطف يعود دائماً إلى صاحبه». كانت من الجارة العجوز.",
+"ابتسم {H} وقال: «كلمة لطيفة واحدة تستطيع تغيير يوم كامل». ومنذ ذلك اليوم، صار يبدأ صباحه بتحية وابتسامة لكل من يقابله. 💛"],
+en:["{H} was on the way to the garden when an elderly neighbor was seen carrying heavy bags and walking slowly. {H} stopped with a smile: \"Good morning! May I help you carry a bag?\"",
+"The neighbor was happy and said, \"Thank you, little hero.\" {H} carried the bag to her door, and she gave a big orange. In the garden, {F} was sad because his wing was tired and he could not fly high.",
+"{H} sat beside {F}, shared the orange in two halves, and sang a little song. {F} laughed and said, \"Your kind words made my wing lighter.\" Then he flew a small circle above the flowers.",
+"In the evening, {H} found a small basket at the door with warm bread and a card that said: \"Kindness always returns to its owner.\" It was from the elderly neighbor.",
+"{H} smiled and said, \"One kind word can change a whole day.\" From that day, every morning began with a greeting and a smile for everyone. 💛"],
+predict:{ar:["سيتجاهل {H} الجارة","سيساعد {H} الجارة","ستضيع البرتقالة"],en:["{H} will ignore the neighbor","{H} will help the neighbor","The orange will be lost"],right:1},
+quiz:[{ar:["ماذا حمل {H} للجارة؟","كيساً ثقيلاً","مظلة","كتاباً"],en:["What did {H} carry for the neighbor?","A heavy bag","An umbrella","A book"],right:0},
+{ar:["ماذا قسّم {H} مع {F}؟","البرتقالة","الكعكة","التفاحة"],en:["What did {H} share with {F}?","The orange","The cake","The apple"],right:0},
+{ar:["ماذا كُتب على البطاقة؟","اللطف يعود إلى صاحبه","تعال غداً","شكراً فقط"],en:["What did the card say?","Kindness returns to its owner","Come tomorrow","Thank you only"],right:0}]},
+{id:"school",type:"school",friend:{ar:"الأرنب فلفل",en:"Pepper the rabbit"},title:{ar:"أول يوم في المدرسة",en:"The First Day of School"},
+ar:["في أول يوم مدرسة، حمل {H} حقيبته الجديدة وقلبه يدق بسرعة. همس: «ماذا لو لم أجد صديقاً؟». عند الباب، ابتسم له {F} وقال: «أنا أيضاً جديد هنا!».",
+"في الفصل، رسمت المعلمة شمساً كبيرة على السبورة وقالت: «كل واحد منكم نجم يلمع بطريقته». رسم {H} صاروخاً، ورسم {F} جزرة عملاقة، وضحك الجميع.",
+"في الاستراحة، جلس طفل وحيد قرب الشجرة. دعاه {H} و{F} للعب معهما كرة القدم، فصاروا ثلاثة أصدقاء يركضون ويضحكون في الساحة.",
+"بعد الظهر، تعلّموا أغنية الحروف وصفّقوا مع الإيقاع. قال {H}: «المدرسة ليست مخيفة، إنها مغامرة جديدة كل يوم».",
+"عاد {H} إلى البيت يحكي كل شيء بفرح، وعلّق رسمته على الحائط. وقبل النوم، جهّز حقيبته بنفسه وهو يبتسم: «غداً مغامرة جديدة!». 🎒"],
+en:["On the first day of school, {H} carried a new bag with a fast-beating heart. \"What if I do not find a friend?\" At the door, {F} smiled and said, \"I am new here too!\"",
+"In class, the teacher drew a big sun on the board and said, \"Each of you is a star shining in your own way.\" {H} drew a rocket, {F} drew a giant carrot, and everyone laughed.",
+"At break time, a child sat alone near the tree. {H} and {F} invited him to play football with them, and they became three friends running and laughing in the yard.",
+"In the afternoon, they learned the alphabet song and clapped with the rhythm. {H} said, \"School is not scary. It is a new adventure every day.\"",
+"{H} went home telling everything happily and hung the drawing on the wall. Before bed, the bag was packed alone with a smile: \"Tomorrow, a new adventure!\" 🎒"],
+predict:{ar:["سيبقى {H} وحيداً","سيجد {H} أصدقاء جدداً","ستغلق المدرسة"],en:["{H} will stay alone","{H} will find new friends","The school will close"],right:1},
+quiz:[{ar:["من ابتسم لـ{H} عند الباب؟","{F}","المعلمة","لا أحد"],en:["Who smiled at {H} at the door?","{F}","The teacher","Nobody"],right:0},
+{ar:["ماذا رسم {H}؟","صاروخاً","بيتاً","سمكة"],en:["What did {H} draw?","A rocket","A house","A fish"],right:0},
+{ar:["ماذا فعل {H} مع الطفل الوحيد؟","دعاه للعب","تجاهله","أخذ كرته"],en:["What did {H} do with the lonely child?","Invited him to play","Ignored him","Took his ball"],right:0}]}];
+let cur=null,page=0,rate=.85,fontPx=0,quizDone={},predictDone=false,hlTimer=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function heroName(){let v=$('hero').value.trim().slice(0,24);return v||(lang==='ar'?'نور':'Noor')}
+function fill(s,st){return s.split('{H}').join(heroName()).split('{F}').join(st.friend[lang])}
+function starsSVG(n,seed){let o='';for(let i=0;i<n;i++){let x=(seed*37+i*83)%760+20,y=(seed*53+i*47)%170+15;o+=`<circle class="tw" style="animation-delay:${(i%5)*.4}s" cx="${x}" cy="${y}" r="${2+(i%3)}" fill="#ffe9a8"/>`}return o}
+function kidSVG(x,y,flip){return `<g class="bob" transform="translate(${x},${y}) scale(${flip?-1:1},1)"><circle cx="0" cy="-52" r="24" fill="#f2c49b"/><path d="M-24 -58 a24 24 0 0 1 48 0 l0 -6 a24 18 0 0 0 -48 0 z" fill="#5b3a1e"/><circle cx="-8" cy="-52" r="3" fill="#222"/><circle cx="9" cy="-52" r="3" fill="#222"/><path d="M-8 -40 q8 7 16 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="-20" y="-28" width="40" height="48" rx="14" fill="#7c3aed"/><rect x="-38" y="-22" width="16" height="36" rx="8" fill="#7c3aed" transform="rotate(24 -30 -22)"/><rect x="22" y="-22" width="16" height="36" rx="8" fill="#7c3aed" transform="rotate(-38 30 -22)"/><rect x="-18" y="18" width="15" height="34" rx="7" fill="#0369a1"/><rect x="4" y="18" width="15" height="34" rx="7" fill="#0369a1"/></g>`}
+function friendSVG(type,x,y){let b='class="bob" style="animation-delay:.7s"';
+if(type==='moon')return `<g ${b} transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="34" ry="42" fill="#8b5e34"/><ellipse cx="0" cy="12" rx="20" ry="26" fill="#f5deb3"/><circle cx="-13" cy="-18" r="11" fill="#fff"/><circle cx="13" cy="-18" r="11" fill="#fff"/><circle cx="-13" cy="-18" r="5" fill="#222"/><circle cx="13" cy="-18" r="5" fill="#222"/><path d="M-7 -4 l7 9 l7 -9 z" fill="#f59e0b"/><path d="M-32 -34 l-8 -18 l20 8 zM32 -34 l8 -18 l-20 8 z" fill="#6d4525"/></g>`;
+if(type==='sea')return `<g ${b} transform="translate(${x},${y})"><ellipse cx="0" cy="6" rx="52" ry="34" fill="#34d399"/><ellipse cx="0" cy="0" rx="40" ry="26" fill="#059669"/><path d="M-40 0 q40 -34 80 0 q-40 14 -80 0" fill="#047857"/><circle cx="58" cy="-8" r="17" fill="#6ee7b7"/><circle cx="63" cy="-12" r="3.5" fill="#222"/><path d="M56 2 q8 6 15 0" stroke="#065f46" stroke-width="3" fill="none"/><ellipse cx="-30" cy="34" rx="18" ry="9" fill="#6ee7b7"/><ellipse cx="28" cy="34" rx="18" ry="9" fill="#6ee7b7"/></g>`;
+if(type==='space')return `<g ${b} transform="translate(${x},${y})"><rect x="-34" y="-46" width="68" height="58" rx="16" fill="#c7d2fe"/><rect x="-24" y="-36" width="48" height="34" rx="10" fill="#1e1b4b"/><circle cx="-11" cy="-19" r="6" fill="#00d4ff"/><circle cx="11" cy="-19" r="6" fill="#00d4ff"/><path d="M-12 -6 q12 8 24 0" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="0" y1="-46" x2="0" y2="-66" stroke="#94a3b8" stroke-width="5"/><circle cx="0" cy="-72" r="8" fill="#ec4899"/><rect x="-26" y="12" width="52" height="42" rx="12" fill="#818cf8"/><circle cx="0" cy="32" r="10" fill="#ffd166"/></g>`;
+if(type==='kind')return `<g ${b} transform="translate(${x},${y})"><ellipse cx="0" cy="0" rx="34" ry="27" fill="#38bdf8"/><ellipse cx="8" cy="9" rx="20" ry="15" fill="#e0f2fe"/><circle cx="24" cy="-18" r="17" fill="#38bdf8"/><circle cx="29" cy="-22" r="3.5" fill="#222"/><path d="M40 -18 l20 5 l-20 8 z" fill="#f59e0b"/><path d="M-14 -6 q-26 -22 -40 -6 q20 20 40 14 z" fill="#0284c7"/><path d="M-30 8 l-26 16 l30 4 z" fill="#0369a1"/></g>`;
+return `<g ${b} transform="translate(${x},${y})"><ellipse cx="-14" cy="-78" rx="11" ry="38" fill="#e5e7eb"/><ellipse cx="14" cy="-78" rx="11" ry="38" fill="#e5e7eb"/><ellipse cx="-14" cy="-80" rx="5" ry="27" fill="#f9a8d4"/><ellipse cx="14" cy="-80" rx="5" ry="27" fill="#f9a8d4"/><circle cx="0" cy="-34" r="27" fill="#f3f4f6"/><circle cx="-9" cy="-38" r="3.5" fill="#222"/><circle cx="9" cy="-38" r="3.5" fill="#222"/><ellipse cx="0" cy="-27" rx="6" ry="4.5" fill="#ec4899"/><ellipse cx="0" cy="16" rx="31" ry="38" fill="#e5e7eb"/><ellipse cx="0" cy="22" rx="18" ry="25" fill="#fff"/></g>`}
+function sceneSVG(st,p){
+let sky={moon:['#1e1b4b','#4338ca'],forest:['#7dd3fc','#dcfce7'],space:['#0f0a2e','#312e81'],sea:['#38bdf8','#e0f2fe'],kind:['#fde68a','#fff7ed'],school:['#93c5fd','#fef9c3']}[st.type];
+let ground={moon:'#14532d',forest:'#22c55e',space:'#7c3aed',sea:'#0284c7',kind:'#4ade80',school:'#86efac'}[st.type];
+let kx=210+p*55,fx=560-p*35,ky=st.type==='sea'?300:330,fy=st.type==='kind'?215:(st.type==='sea'?345:335);
+let extra='';
+if(st.type==='moon')extra=`<circle cx="660" cy="88" r="46" fill="#fef3c7"/><circle cx="642" cy="76" r="40" fill="${sky[0]}" opacity=".25"/>${starsSVG(26,p+3)}<path d="M90 360 q14 -120 44 -150 q30 30 44 150 z" fill="#166534"/><circle cx="134" cy="185" r="58" fill="#15803d"/>`;
+if(st.type==='forest')extra=`<path d="M0 395 q200 -38 400 0 t400 0 l0 55 l-800 0 z" fill="#38bdf8" opacity=".85"/><path d="M60 360 q12 -110 40 -140 q28 30 40 140 z" fill="#166534"/><circle cx="100" cy="195" r="55" fill="#16a34a"/><circle cx="705" cy="205" r="48" fill="#16a34a"/><path d="M672 360 q10 -90 33 -115 q23 25 33 115 z" fill="#166534"/><rect x="300" y="372" width="200" height="16" rx="8" fill="#92400e"/>`;
+if(st.type==='space')extra=`${starsSVG(40,p+7)}<circle cx="120" cy="105" r="52" fill="#ec4899"/><ellipse cx="120" cy="105" rx="88" ry="20" fill="none" stroke="#ffd166" stroke-width="9"/><g class="bob"><path d="M640 300 q34 -95 74 -120 q16 55 -8 120 z" fill="#e5e7eb"/><circle cx="678" cy="235" r="17" fill="#38bdf8" stroke="#64748b" stroke-width="5"/><path d="M640 300 l-34 42 l44 -8 zM706 300 l34 42 l-44 -8 z" fill="#ef4444"/><path d="M662 342 q14 42 28 0 q-14 12 -28 0" fill="#f59e0b"/></g>`;
+if(st.type==='sea')extra=`<circle cx="690" cy="80" r="42" fill="#fde047"/><path d="M0 330 q100 -34 200 0 t200 0 t200 0 t200 0 l0 120 l-800 0 z" fill="#0ea5e9" opacity=".75"/><path d="M0 385 q100 -30 200 0 t200 0 t200 0 t200 0 l0 65 l-800 0 z" fill="#0369a1" opacity=".8"/><g class="bob"><path d="M105 330 l150 0 l-26 42 l-98 0 z" fill="#92400e"/><rect x="172" y="215" width="9" height="118" fill="#78350f"/><path d="M181 220 l78 92 l-78 0 z" fill="#fff"/><path d="M172 232 l-58 80 l58 0 z" fill="#fda4af"/></g>`;
+if(st.type==='kind')extra=`<circle cx="110" cy="85" r="44" fill="#fbbf24"/>${[0,1,2,3,4].map(i=>`<path d="M${140+i*130} ${120+(i%2)*46} c-14 -20 -44 -4 -32 16 c8 14 32 24 32 24 c0 0 24 -10 32 -24 c12 -20 -18 -36 -32 -16z" fill="#ec4899" opacity=".85"/>`).join('')}<circle cx="700" cy="215" r="52" fill="#16a34a"/><path d="M668 360 q10 -90 32 -115 q22 25 32 115 z" fill="#166534"/>`;
+if(st.type==='school')extra=`<circle cx="105" cy="82" r="42" fill="#fde047"/><rect x="520" y="170" width="220" height="190" rx="10" fill="#fca5a5"/><path d="M505 175 l125 -72 l125 72 z" fill="#b91c1c"/><rect x="605" y="268" width="52" height="92" rx="8" fill="#78350f"/><rect x="548" y="205" width="42" height="42" fill="#e0f2fe"/><rect x="672" y="205" width="42" height="42" fill="#e0f2fe"/><rect x="622" y="118" width="16" height="34" fill="#f8fafc"/>`;
+return `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g${st.id}${p}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="800" height="450" fill="url(#g${st.id}${p})"/><ellipse class="drift" cx="180" cy="80" rx="72" ry="24" fill="#ffffff" opacity=".75"/><ellipse class="drift" cx="520" cy="58" rx="58" ry="19" fill="#ffffff" opacity=".6"/>${extra}<path d="M0 360 q200 -42 400 0 t400 0 l0 90 l-800 0 z" fill="${ground}"/>${kidSVG(kx,ky,lang==='ar')}${friendSVG(st.type,fx,fy)}</svg>`}
+function renderShelf(){
+$('shelfTitle').textContent=UI[lang].shelf;$('shelfIntro').textContent=UI[lang].intro;
+$('heroLabel').textContent=UI[lang].hero;$('hero').placeholder=lang==='ar'?'نور':'Noor';
+$('books').innerHTML=STORIES.map((st,i)=>`<button class="book" onclick="openBook(${i})">${sceneSVG(st,0)}<h3>${esc(st.title[lang])}</h3><small>${st[lang].length} ${lang==='ar'?'صفحات':'pages'} · 🔊 ${lang==='ar'?'صوت وصور':'voice & pictures'}</small></button>`).join('');}
+function openBook(i){cur=STORIES[i];page=0;quizDone={};predictDone=false;
+let saved=lsJSON('aff-storybook-'+cur.id,null);
+if(saved&&Number.isInteger(saved.page)&&saved.page>0&&saved.page<cur[lang].length)page=saved.page;
+$('shelf').style.display='none';$('reader').style.display='block';renderPage();$('reader').scrollIntoView({behavior:'smooth'})}
+function closeBook(){stopVoice();cur=null;$('reader').style.display='none';$('shelf').style.display='block';renderShelf()}
+function pageText(){return fill(cur[lang][page],cur)}
+function renderPage(){if(!cur)return;let u=UI[lang],total=cur[lang].length;
+$('backBtn').textContent=u.back;$('rTitle').textContent=cur.title[lang];
+$('pic').innerHTML=sceneSVG(cur,page);$('pic').setAttribute('aria-label',cur.title[lang]+' — '+u.page+' '+(page+1));
+$('bar').style.width=((page+1)/total*100)+'%';
+$('dots').innerHTML=cur[lang].map((_,i)=>`<span class="${i===page?'on':''}">●</span>`).join('');
+let pt=$('pageText');pt.dir=lang==='ar'?'rtl':'ltr';pt.lang=lang;
+pt.innerHTML=pageText().trim().split(/\s+/).map(w=>`<span class="word" tabindex="0" role="button" onclick="speakWord(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();speakWord(this)}">${esc(w)}</span>`).join(' ');
+if(fontPx)pt.style.fontSize=fontPx+'px';
+$('prevBtn').textContent=u.prev;$('nextBtn').textContent=u.next;$('listenBtn').textContent=u.listen;
+$('pauseBtn').textContent=u.pause;$('stopBtn').textContent=u.stop;$('slowBtn').textContent=u.slow;
+$('normBtn').textContent=u.norm;$('fontBtn').textContent=u.font;$('autoLabel').textContent=u.auto;$('printBtn').textContent=u.print;
+$('prevBtn').disabled=page===0;$('nextBtn').disabled=page===total-1;
+$('voiceMsg').textContent=u.tapWord+' · '+u.page+' '+(page+1)+' '+u.of+' '+total;
+lsSet('aff-storybook-'+cur.id,JSON.stringify({page:page}));
+renderPredict();renderQuiz();
+if($('autoRead').checked)listenPage();}
+function turn(d){if(!cur)return;stopVoice();page=Math.min(cur[lang].length-1,Math.max(0,page+d));renderPage()}
+function renderPredict(){let box=$('predict');
+if(page!==2||predictDone){box.innerHTML='';return}
+box.innerHTML=`<div class="card"><h3>${UI[lang].predict}</h3>`+cur.predict[lang].map((o,i)=>`<button class="opt alt" onclick="answerPredict(${i},this)">${esc(fill(o,cur))}</button>`).join('')+`<p class="feedback" id="pfb"></p></div>`}
+function answerPredict(i,btn){predictDone=true;let ok=i===cur.predict.right;
+$('pfb').textContent=ok?t('correct'):t('wrong');if(ok)addStar(1);
+btn.style.outline='4px solid '+(ok?'#34d399':'#f59e0b')}
+function renderQuiz(){let box=$('quizBox');
+if(page!==cur[lang].length-1){box.innerHTML='';return}
+box.innerHTML=`<div class="card"><h3>${UI[lang].quiz}</h3>`+cur.quiz.map((q,qi)=>{
+let done=quizDone[qi];
+return `<p class="story"><b>${qi+1}.</b> ${esc(fill(q[lang][0],cur))}</p>`+q[lang].slice(1).map((o,oi)=>`<button class="opt alt" ${done!==undefined?'disabled':''} onclick="answerQuiz(${qi},${oi})">${esc(fill(o,cur))}</button>`).join('')+`<p class="feedback">${done===undefined?'':(done?t('correct'):t('wrong'))}</p>`}).join('')+
+`<p class="feedback">${UI[lang].finish} ⭐</p><button onclick="closeBook()">${UI[lang].again}</button></div>`}
+function answerQuiz(qi,oi){if(quizDone[qi]!==undefined)return;let ok=oi===cur.quiz[qi].right;quizDone[qi]=ok;if(ok)addStar(2);renderQuiz()}
+function pickVoice(){try{let vs=speechSynthesis.getVoices();let pref=lang==='ar'?'ar':'en';
+return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(pref))||null}catch(e){return null}}
+function speakText(text,onend){if(!('speechSynthesis' in window)){$('voiceMsg').textContent=UI[lang].noVoice;return false}
+speechSynthesis.cancel();clearInterval(hlTimer);
+let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';u.rate=rate;u.pitch=1.05;
+let v=pickVoice();if(v)u.voice=v;
+let words=[...document.querySelectorAll('#pageText .word')];
+let totalWords=text.trim().split(/\s+/).length,started=Date.now(),boundarySeen=false;
+let estMs=Math.max(2500,totalWords*(lang==='ar'?520:430)/rate);
+u.onboundary=e=>{if(e.charIndex==null)return;boundarySeen=true;
+let upto=text.slice(0,e.charIndex).trim().split(/\s+/).filter(Boolean).length-1;
+words.forEach((w,i)=>w.classList.toggle('hl',i===upto))};
+hlTimer=setInterval(()=>{if(boundarySeen||!speechSynthesis.speaking)return;
+let idx=Math.min(totalWords-1,Math.floor((Date.now()-started)/estMs*totalWords));
+words.forEach((w,i)=>w.classList.toggle('hl',i===idx))},180);
+u.onend=()=>{clearInterval(hlTimer);words.forEach(w=>w.classList.remove('hl'));if(onend)onend()};
+u.onerror=()=>{clearInterval(hlTimer);words.forEach(w=>w.classList.remove('hl'))};
+speechSynthesis.speak(u);return true}
+function listenPage(){if(!cur)return;speakText(pageText(),()=>{
+if($('autoRead').checked&&page<cur[lang].length-1){page++;renderPage()}})}
+function speakWord(el){let w=el.textContent.replace(/[«»".,!?؟،:;()]/g,'');if(w)speakText(w)}
+function pauseResume(){if(!('speechSynthesis' in window))return;
+if(speechSynthesis.paused){speechSynthesis.resume();$('pauseBtn').textContent=UI[lang].pause}
+else if(speechSynthesis.speaking){speechSynthesis.pause();$('pauseBtn').textContent=UI[lang].resume}}
+function stopVoice(){clearInterval(hlTimer);if('speechSynthesis' in window)speechSynthesis.cancel();
+document.querySelectorAll('#pageText .word.hl').forEach(w=>w.classList.remove('hl'))}
+function setRate(r){rate=r;if(cur&&'speechSynthesis' in window&&speechSynthesis.speaking)listenPage()}
+function biggerFont(){fontPx=fontPx>=30?0:(fontPx||21)+3;$('pageText').style.fontSize=fontPx?fontPx+'px':''}
+function printStory(){if(!cur)return;
+$('printArea').innerHTML=`<h1>${esc(cur.title[lang])}</h1>`+cur[lang].map(p=>`<p>${esc(fill(p,cur))}</p>`).join('')+`<p>AI Fable Forge — aifableforge.site/storybook.html</p>`;
+window.print()}
+function onLang(){document.title=lang==='ar'?'كتاب القصص المصوّر الصوتي | AI Fable Forge Kids':'Illustrated Audio Storybook | AI Fable Forge Kids';
+stopVoice();renderShelf();if(cur)renderPage()}
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+renderShelf();
+</script><script src="assets/kids-assistant.js?v=20261219" defer></script></body></html>
