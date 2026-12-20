@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تتبّع الحروف العربية بالإصبع | Trace Arabic Letters — AI Fable Forge</title><meta name="description" content="تعلّم الحروف العربية الـ28 مع فلفل الثعلب: تتبّع الحرف بإصبعك أو الفأرة، اسمع صوته وكلمة تبدأ به، واكسب النجوم — Trace all 28 Arabic letters free with Pepper the Fox, hear each letter and a word that starts with it.">
+<title>تتبّع الحروف العربية والإنجليزية | Trace Arabic & English Letters — AI Fable Forge</title><meta name="description" content="تعلّم الحروف العربية الـ28 مع فلفل: تتبّع واسمع واكسب النجوم — Learn the 26 English letters A-Z with Pepper: trace, hear each letter and word, earn stars.">
 <link rel="canonical" href="https://aifableforge.site/letters.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221"><script>window.AFF_DEFAULT_LANG="ar"</script><script src="assets/kids.js?v=20261221"></script><script>document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'</script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221b"><script>window.AFF_DEFAULT_LANG="ar"</script><script src="assets/kids.js?v=20261221b"></script><script>document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DWEYWYWTM3"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DWEYWYWTM3')</script>
 <style>
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:14px 0}
@@ -55,7 +55,7 @@ button{max-width:100%;white-space:normal}
 </div>
 </main><script>footer()</script>
 <script>
-const LETTERS=[
+const AR_LETTERS=[
 ["ا","ألف","Alif","أسد","lion","🦁"],["ب","باء","Baa","بطة","duck","🦆"],["ت","تاء","Taa","تفاح","apple","🍎"],["ث","ثاء","Thaa","ثعلب","fox","🦊"],
 ["ج","جيم","Jeem","جمل","camel","🐪"],["ح","حاء","Haa","حصان","horse","🐴"],["خ","خاء","Khaa","خبز","bread","🍞"],["د","دال","Daal","دجاجة","chicken","🐔"],
 ["ذ","ذال","Dhaal","ذئب","wolf","🐺"],["ر","راء","Raa","ريشة","feather","🪶"],["ز","زاي","Zay","زرافة","giraffe","🦒"],["س","سين","Seen","سمكة","fish","🐟"],
@@ -63,14 +63,28 @@ const LETTERS=[
 ["ظ","ظاء","Zaa (heavy)","ظرف","envelope","✉️"],["ع","عين","Ain","عنب","grapes","🍇"],["غ","غين","Ghayn","غيمة","cloud","☁️"],["ف","فاء","Faa","فراشة","butterfly","🦋"],
 ["ق","قاف","Qaaf","قمر","moon","🌙"],["ك","كاف","Kaaf","كتاب","book","📖"],["ل","لام","Laam","ليمون","lemon","🍋"],["م","ميم","Meem","موز","banana","🍌"],
 ["ن","نون","Noon","نجمة","star","⭐"],["ه","هاء","Haa (soft)","هدية","gift","🎁"],["و","واو","Waaw","وردة","rose","🌹"],["ي","ياء","Yaa","يد","hand","✋"]];
-const WORD_TR=["asad","batta","tuffah","tha'lab","jamal","hisan","khubz","dajaja","dhi'b","risha","zarafa","samaka","shams","sous","difda'","ta'ira","zarf","'inab","ghayma","farasha","qamar","kitab","laymun","mawz","najma","hadiya","warda","yad"];
-const SOUND=["a","b","t","th","j","h","kh","d","dh","r","z","s","sh","s (heavy)","d (heavy)","t (heavy)","z (heavy)","' (deep throat)","gh","f","q","k","l","m","n","h (soft)","w","y"];
+const AR_WORD_TR=["asad","batta","tuffah","tha'lab","jamal","hisan","khubz","dajaja","dhi'b","risha","zarafa","samaka","shams","sous","difda'","ta'ira","zarf","'inab","ghayma","farasha","qamar","kitab","laymun","mawz","najma","hadiya","warda","yad"];
+const AR_SOUND=["a","b","t","th","j","h","kh","d","dh","r","z","s","sh","s (heavy)","d (heavy)","t (heavy)","z (heavy)","' (deep throat)","gh","f","q","k","l","m","n","h (soft)","w","y"];
+const EN_LETTERS=[
+["A","A","A","Apple","Apple","🍎"],["B","B","B","Ball","Ball","⚽"],["C","C","C","Cat","Cat","🐱"],["D","D","D","Dog","Dog","🐶"],
+["E","E","E","Elephant","Elephant","🐘"],["F","F","F","Fish","Fish","🐟"],["G","G","G","Grapes","Grapes","🍇"],["H","H","H","Hat","Hat","🎩"],
+["I","I","I","Ice cream","Ice cream","🍦"],["J","J","J","Juice","Juice","🧃"],["K","K","K","Kite","Kite","🪁"],["L","L","L","Lion","Lion","🦁"],
+["M","M","M","Moon","Moon","🌙"],["N","N","N","Nose","Nose","👃"],["O","O","O","Orange","Orange","🍊"],["P","P","P","Penguin","Penguin","🐧"],
+["Q","Q","Q","Queen","Queen","👑"],["R","R","R","Rainbow","Rainbow","🌈"],["S","S","S","Sun","Sun","☀️"],["T","T","T","Tiger","Tiger","🐯"],
+["U","U","U","Umbrella","Umbrella","☂️"],["V","V","V","Violin","Violin","🎻"],["W","W","W","Whale","Whale","🐳"],["X","X","X","Xylophone","Xylophone","🎵"],
+["Y","Y","Y","Yo-yo","Yo-yo","🪀"],["Z","Z","Z","Zebra","Zebra","🦓"]];
+const EN_WORD_TR=EN_LETTERS.map(L=>L[4].toLowerCase());
+const EN_SOUND=["a","b","k","d","e","f","g","h","i","j","k","l","m","n","o","p","kw","r","s","t","u","v","w","ks","y","z"];
+let LETTERS=lang==='ar'?AR_LETTERS:EN_LETTERS;
+let WORD_TR=lang==='ar'?AR_WORD_TR:EN_WORD_TR;
+let SOUND=lang==='ar'?AR_SOUND:EN_SOUND;
+function doneKey(){return lang==='ar'?'aff-letters-done':'aff-letters-done-en'}
 const COLORS=["#7c3aed","#ec4899","#f59e0b","#059669","#0284c7","#dc2626"];
 let cur=0,color=COLORS[0],guideOn=true,drawing=false,last=null,samples=[],covered=0,celebrated=false,activePtr=null,kb={x:320,y:250},kbOn=false;
 const COLOR_NAMES={ar:['بنفسجي','وردي','برتقالي','أخضر','أزرق','أحمر'],en:['purple','pink','orange','green','blue','red']};
 const guide=document.getElementById('guide'),ink=document.getElementById('ink');
 const gtx=guide.getContext('2d'),itx=ink.getContext('2d');
-function doneList(){let d=lsJSON('aff-letters-done',[]);if(!Array.isArray(d))return[];const valid=new Set(LETTERS.map(L=>L[0]));return[...new Set(d.filter(x=>valid.has(x)))]}
+function doneList(){let d=lsJSON(doneKey(),[]);if(!Array.isArray(d))return[];const valid=new Set(LETTERS.map(L=>L[0]));return[...new Set(d.filter(x=>valid.has(x)))]}
 function drawGuide(){
   gtx.clearRect(0,0,640,480);
   // dotted writing lines, like a school notebook
@@ -83,7 +97,7 @@ function drawGuide(){
   gtx.strokeStyle='rgba(124,58,237,.45)';gtx.lineWidth=3;gtx.setLineDash([10,9]);
   gtx.strokeText(LETTERS[cur][0],320,250);gtx.setLineDash([]);
   if(lang!=='ar'){gtx.font='700 44px Arial, sans-serif';gtx.fillStyle='rgba(124,58,237,.75)';
-    gtx.fillText(LETTERS[cur][0]+' = '+LETTERS[cur][2]+'  ("'+SOUND[cur]+'")',320,448)}
+    gtx.fillText(LETTERS[cur][0]+' = '+LETTERS[cur][4]+'  ("'+SOUND[cur]+'")',320,448)}
   buildMask();drawKb();
 }
 function drawKb(){if(!kbOn)return;gtx.strokeStyle='#dc2626';gtx.lineWidth=5;gtx.beginPath();gtx.arc(kb.x,kb.y,18,0,7);gtx.stroke();gtx.fillStyle='#dc2626';gtx.beginPath();gtx.arc(kb.x,kb.y,5,0,7);gtx.fill()}
@@ -109,7 +123,7 @@ function updateBar(){
   const fb=document.getElementById('feedback'),L=LETTERS[cur];
   if(p>=50&&!celebrated){
     celebrated=true;const done=doneList();const first=!done.includes(L[0]);
-    if(first){done.push(L[0]);lsSet('aff-letters-done',JSON.stringify(done));addStar(2)}
+    if(first){done.push(L[0]);lsSet(doneKey(),JSON.stringify(done));addStar(2)}
     confetti(60);
     fb.textContent=lang==='ar'?`🎉 رائع يا بطل! تتبّعت حرف ${L[1]} (${p}٪)${first?' وكسبت نجمتين ⭐⭐':''}`:`🎉 Great job, hero! You traced ${L[2]} (${p}%)${first?' and earned 2 stars ⭐⭐':''}`;
     renderGrid();renderProgress();
@@ -145,34 +159,34 @@ function select(i,scroll){cur=(i+LETTERS.length)%LETTERS.length;celebrated=false
   if(scroll){const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.getElementById('curTitle').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}}
 function step(d){sfx('pop');select(cur+d)}
-function speakAr(text){
+function speakText(text,code){
   if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){
     document.getElementById('feedback').textContent=lang==='ar'?'🔇 الصوت غير متاح على هذا الجهاز':'🔇 Sound is not available on this device';return}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.82;u.pitch=1.05;
-    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));if(v)u.voice=v;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=code;u.rate=.82;u.pitch=1.05;
+    const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith(code.slice(0,2)));if(v)u.voice=v;
     speechSynthesis.speak(u)}catch(e){}}
 function setColor(c){color=c;sfx('pop');renderLabels()}
-function hearAr(){const L=LETTERS[cur];speakAr(`حرف ${L[1]}. ${L[1]} مثل ${L[3]}`);sfx('pop')}
+function hearAr(){const L=LETTERS[cur];if(lang==='ar')speakText(`حرف ${L[1]}. ${L[1]} مثل ${L[3]}`,'ar-SA');else speakText(`Letter ${L[0]}. ${L[0]} is for ${L[4]}`,'en-US');sfx('pop')}
 function renderGrid(){
   const done=doneList();
   document.getElementById('letterGrid').innerHTML=LETTERS.map((L,i)=>
-    `<button class="${i===cur?'cur':''} ${done.includes(L[0])?'done':''}" onclick="select(${i},true);sfx('pop')" aria-label="${lang==='ar'?L[1]:L[2]}">${L[0]}<small>${lang==='ar'?(done.includes(L[0])?'⭐':L[5]):L[2]+' '+(done.includes(L[0])?'⭐':L[5])}</small></button>`).join('');
+    `<button class="${i===cur?'cur':''} ${done.includes(L[0])?'done':''}" onclick="select(${i},true);sfx('pop')" aria-label="${lang==='ar'?L[1]:L[2]}">${L[0]}<small>${lang==='ar'?(done.includes(L[0])?'⭐':L[5]):L[4]+' '+(done.includes(L[0])?'⭐':L[5])}</small></button>`).join('');
 }
 function renderProgress(){
   const n=doneList().length;
   document.getElementById('progressLine').textContent=lang==='ar'
-    ?`🏅 حروف أكملتها: ${n} من 28 ${n===28?'👑 أنت بطل الحروف!':''}`
-    :`🏅 Letters you finished: ${n} of 28 ${n===28?'👑 You are a letter champion!':''}`;
+    ?`🏅 حروف أكملتها: ${n} من ${LETTERS.length} ${n===LETTERS.length?'👑 أنت بطل الحروف!':''}`
+    :`🏅 Letters you finished: ${n} of ${LETTERS.length} ${n===LETTERS.length?'👑 You are a letter champion!':''}`;
 }
 function renderLabels(){
   const L=LETTERS[cur],ar=lang==='ar';
-  document.title=ar?'تتبّع الحروف العربية بالإصبع | AI Fable Forge':'Trace Arabic Letters | AI Fable Forge';
-  document.getElementById('pageTitle').textContent=ar?'✏️ تتبّع الحروف العربية مع فلفل 🦊':'✏️ Trace Arabic Letters with Pepper 🦊';
+  document.title=ar?'تتبّع الحروف العربية بالإصبع | AI Fable Forge':'Trace English Letters A-Z | AI Fable Forge';
+  document.getElementById('pageTitle').textContent=ar?'✏️ تتبّع الحروف العربية مع فلفل 🦊':'✏️ Trace English Letters A-Z with Pepper 🦊';
   document.getElementById('pageIntro').textContent=ar
     ?'اختر حرفاً، ثم مرّر إصبعك أو الفأرة فوق الحرف الكبير حتى يمتلئ الشريط. اسمع صوت الحرف وكلمة تبدأ به، واكسب نجمتين عن كل حرف جديد!'
-    :'Pick a letter, then trace over the big letter with your finger or mouse until the bar fills. Hear the letter and a word that starts with it, and earn 2 stars for every new letter!';
-  document.getElementById('curTitle').textContent=ar?`حرف ${L[1]} — ${L[0]}`:`Letter ${L[2]} — ${L[0]} (sounds like "${SOUND[cur]}")`;
-  document.getElementById('curWord').textContent=ar?`${L[5]} ${L[0]} … ${L[3]}`:`${L[5]} ${L[0]} ${L[2]} … ${L[3]} (${WORD_TR[cur]} = ${L[4]})`;
+    :'Pick an English letter from A to Z, then trace over the big letter with your finger or mouse until the bar fills. Hear the letter and a word that starts with it, and earn 2 stars for every new letter!';
+  document.getElementById('curTitle').textContent=ar?`حرف ${L[1]} — ${L[0]}`:`Letter ${L[0]} — ${L[0]} is for ${L[4]} (sounds like "${SOUND[cur]}")`;
+  document.getElementById('curWord').textContent=ar?`${L[5]} ${L[0]} … ${L[3]}`:`${L[5]} ${L[0]} … ${L[4]}`;
   document.getElementById('hearBtn').textContent=ar?'🔊 اسمع الحرف':'🔊 Hear the letter';
   document.getElementById('clearBtn').textContent=ar?'🧽 امسح وحاول مجدداً':'🧽 Clear & retry';
   document.getElementById('guideBtn').textContent=guideOn?(ar?'🙈 أخفِ الحرف (تحدٍّ)':'🙈 Hide letter (challenge)'):(ar?'👀 أظهر الحرف':'👀 Show letter');
@@ -199,17 +213,17 @@ function newQuiz(){
 }
 function renderQuizOpts(){
   document.getElementById('quizOpts').innerHTML=quizArr.map(i=>
-    `<button class="quizOpt" onclick="answerQuiz(${i},this)" aria-label="${lang==='ar'?LETTERS[i][1]:LETTERS[i][2]}">${LETTERS[i][0]}${lang==='ar'?'':'<small style="display:block;font-size:.95rem;color:var(--gold)">'+LETTERS[i][2]+'</small>'}</button>`).join('');
+    `<button class="quizOpt" onclick="answerQuiz(${i},this)" aria-label="${lang==='ar'?LETTERS[i][1]:LETTERS[i][2]}">${LETTERS[i][0]}${lang==='ar'?'':'<small style="display:block;font-size:.95rem;color:var(--gold)">'+LETTERS[i][4]+'</small>'}</button>`).join('');
 }
 function renderQuizLabels(){
   const ar=lang==='ar',L=LETTERS[quizTarget];
   document.getElementById('quizTitle').textContent=ar?'🔎 لعبة: اعثر على الحرف':'🔎 Game: Find the letter';
-  document.getElementById('quizAsk').textContent=ar?`أين حرف ${L[1]}؟ اضغط عليه!`:`Where is the letter ${L[2]}? Tap it!`;
+  document.getElementById('quizAsk').textContent=ar?`أين حرف ${L[1]}؟ اضغط عليه!`:`Where is the letter ${L[0]}? Tap it!`;
   document.getElementById('quizHearBtn').textContent=ar?'🔊 اسمع اسم الحرف':'🔊 Hear its name';
   document.getElementById('quizNextBtn').textContent=ar?'🔄 حرف جديد':'🔄 New letter';
   document.getElementById('quizScore').textContent=ar?`⭐ نتيجتك: ${quizRight} صحيحة من ${quizTried}`:`⭐ Your score: ${quizRight} correct of ${quizTried}`;
 }
-function hearQuiz(){const L=LETTERS[quizTarget];speakAr(`حرف ${L[1]}`)}
+function hearQuiz(){const L=LETTERS[quizTarget];if(lang==='ar')speakText(`حرف ${L[1]}`,'ar-SA');else speakText(`Letter ${L[0]}`,'en-US')}
 function answerQuiz(i,btn){
   if(quizLock)return;const fb=document.getElementById('quizFeedback');
   if(i===quizTarget){
@@ -229,7 +243,7 @@ function answerQuiz(i,btn){
     renderQuizLabels();
   }
 }
-function onLang(){drawGuide();renderGrid();renderLabels();renderQuizOpts();if(pct()>0)updateBar()}
+function onLang(){LETTERS=lang==='ar'?AR_LETTERS:EN_LETTERS;WORD_TR=lang==='ar'?AR_WORD_TR:EN_WORD_TR;SOUND=lang==='ar'?AR_SOUND:EN_SOUND;cur=0;quizRight=0;quizTried=0;select(0);newQuiz()}
 drawGuide();renderGrid();renderLabels();newQuiz();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawGuide()).catch(()=>{});
 </script><script src="assets/kids-assistant.js?v=20261219" defer></script></body></html>
