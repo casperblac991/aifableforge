@@ -80,3 +80,15 @@ d.innerHTML=`<h2>${ar?'🌟 المزيد لاستكشافه':'🌟 More to explo
 main.appendChild(d)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(enrichPage,50));
 const _toggleLang=toggleLang;toggleLang=function(){_toggleLang();setTimeout(enrichPage,50)};
+
+// ===== Retention: continue where you left + next adventure (device only, no child data) =====
+function trackVisit(){let page=(location.pathname.split('/').pop()||'index.html');if(page==='404.html')return;
+ let v=lsJSON('aff-visited',[]);if(!Array.isArray(v))v=[];v=v.filter(x=>x!==page);v.unshift(page);lsSet('aff-visited',JSON.stringify(v.slice(0,8)))}
+function continueHTML(){let page=(location.pathname.split('/').pop()||'index.html');let v=lsJSON('aff-visited',[]);if(!Array.isArray(v))v=[];
+ let all=[['stories.html','📖','قصص فلفل','Pepper stories'],['games.html','🎮','الألعاب','Games'],['adventure.html','🗺️','مغامرة اختر طريقك','Choose your path'],['music.html','🎵','الأغاني','Songs'],['math.html','🔢','الحساب الذهني','Mental math'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['riddles.html','🧩','الأحاجي','Riddles'],['explore.html','🔭','المستكشف','Explorer']];
+ let last=v.find(x=>x!==page&&all.some(a=>a[0]===x));let next=all.find(a=>a[0]!==page&&!v.includes(a[0]))||all.find(a=>a[0]!==page);
+ let ar=lang==='ar';let h='';
+ if(last){let a=all.find(x=>x[0]===last);h+=`<p class="story">▶️ <b>${ar?'أكمل من حيث وقفت':'Continue where you left'}:</b> <a href="${a[0]}">${a[1]} ${ar?a[2]:a[3]}</a></p>`}
+ if(next)h+=`<p class="story">🚀 <b>${ar?'مغامرتك التالية':'Your next adventure'}:</b> <a href="${next[0]}">${next[1]} ${ar?next[2]:next[3]}</a> · ⭐ ${stars()} · 🔥 ${streak()} ${ar?'أيام متتالية':'day streak'}</p>`;
+ return h}
+document.addEventListener('DOMContentLoaded',()=>{trackVisit();setTimeout(()=>{let e=document.getElementById('enrich');if(e&&!document.getElementById('continueBox')){let d=document.createElement('div');d.id='continueBox';d.innerHTML=continueHTML();e.prepend(d)}},120)});
