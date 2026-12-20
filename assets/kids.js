@@ -92,3 +92,8 @@ function continueHTML(){let page=(location.pathname.split('/').pop()||'index.htm
  if(next)h+=`<p class="story">🚀 <b>${ar?'مغامرتك التالية':'Your next adventure'}:</b> <a href="${next[0]}">${next[1]} ${ar?next[2]:next[3]}</a> · ⭐ ${stars()} · 🔥 ${streak()} ${ar?'أيام متتالية':'day streak'}</p>`;
  return h}
 document.addEventListener('DOMContentLoaded',()=>{trackVisit();setTimeout(()=>{let e=document.getElementById('enrich');if(e&&!document.getElementById('continueBox')){let d=document.createElement('div');d.id='continueBox';d.innerHTML=continueHTML();e.prepend(d)}},120)});
+
+// Conversion tracking (parents' purchase / free-sample clicks only; no child data)
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.href||'';
+var ev=/gumroad\.com\//i.test(h)?'purchase_click':(/free-sample/i.test(h)?'free_sample_click':(/paypal\.com/i.test(h)?'checkout_click':null));
+if(ev)gtag('event',ev,{link_url:h.slice(0,120),page_type:(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),transport_type:'beacon'});});
