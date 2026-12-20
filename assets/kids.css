@@ -58,8 +58,10 @@ html{overflow-x:hidden}body{overflow-x:hidden}img,video,canvas,svg{max-width:100
 a,button,input,select,.tile,.quest{min-height:48px}
 :focus-visible{outline:4px solid var(--gold);outline-offset:3px;border-radius:12px}
 @media (max-width:600px){
- header,main,footer{padding:12px}h1{font-size:1.7rem;line-height:1.35}.tag{font-size:1rem}
- nav{gap:6px}nav a{padding:10px 12px;font-size:.95rem}
+ header{padding:8px 12px 2px}main,footer{padding:12px}h1{font-size:1.35rem;line-height:1.25;margin:.1em 0}.tag{font-size:.9rem;margin:.2em 0}
+ header .lang{padding:6px 12px;font-size:.9rem;min-height:40px}
+ nav{gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;margin:8px 0;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+ nav a{padding:8px 12px;font-size:.9rem;white-space:nowrap;flex:0 0 auto;min-height:40px}
  .card{padding:16px;margin:12px 0;border-radius:16px}.grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
  .bubble{margin:10px;max-width:92vw}.story{font-size:1.08rem}button,.btn{padding:12px 16px}
  .memgrid{grid-template-columns:repeat(3,1fr)}.memcard{font-size:36px;padding:16px 0}
