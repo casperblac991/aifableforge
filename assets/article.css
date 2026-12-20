@@ -1,0 +1,90 @@
+/* AI Fable Forge — unified story/article template (2026-12-21)
+   Shared by stories, storybook, library, explore, ai, facts, parents, free-sample.
+   Additive only: never hides or removes page content. */
+.aff-article{--aff-gold:#ffd166;--aff-purple:#7c3aed;--aff-pink:#ec4899;--aff-cyan:#00d4ff;
+  font-family:'Cairo',system-ui,'Segoe UI',Arial,sans-serif;line-height:1.8}
+.aff-article *{box-sizing:border-box;letter-spacing:0} /* letter-spacing breaks Arabic joining */
+.aff-progress{position:fixed;top:0;inset-inline-start:0;height:5px;width:0;z-index:9998;
+  background:linear-gradient(90deg,var(--aff-gold),var(--aff-pink),var(--aff-cyan))}
+.aff-hero{margin:0 0 14px;border-radius:20px;overflow:hidden;border:1px solid #3b3480;
+  background:linear-gradient(160deg,#1a1450,#0d1230)}
+.aff-hero img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover}
+.aff-hero figcaption{padding:8px 16px;font-size:.92rem;color:#b9c6e8;text-align:start}
+.aff-byline{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;
+  background:linear-gradient(160deg,#1a1450,#0d1230);border:1px solid #322b73;
+  border-radius:16px;padding:14px 18px;margin:0 0 16px;color:#eef6ff}
+.aff-byline .aff-author{font-weight:900;color:var(--aff-gold)}
+.aff-byline time{font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.aff-byline .aff-src{flex-basis:100%;color:#b9c6e8;font-size:.95rem}
+.aff-crumb{margin:0 0 10px;font-size:.98rem}
+.aff-crumb a{color:var(--aff-cyan);text-decoration:none;font-weight:700}
+.aff-toc{background:linear-gradient(160deg,#1a1450,#0d1230);border:1px solid #322b73;
+  border-radius:16px;padding:16px 20px;margin:0 0 16px}
+.aff-toc h2{margin:0 0 8px;font-size:1.25rem;color:var(--aff-gold)}
+.aff-toc ol{margin:0;padding-inline-start:1.4em}
+.aff-toc li{margin:4px 0}
+.aff-toc a{color:#eef6ff;text-decoration:none;font-weight:700;overflow-wrap:break-word}
+.aff-toc a:hover,.aff-toc a:focus-visible{color:var(--aff-cyan);text-decoration:underline}
+.aff-share,.aff-related,.aff-cta{background:linear-gradient(160deg,#1a1450,#0d1230);
+  border:1px solid #322b73;border-radius:20px;padding:20px;margin:18px 0;color:#eef6ff}
+.aff-share h2,.aff-related h2,.aff-cta h2{margin:0 0 10px;color:var(--aff-gold);font-size:1.35rem}
+.aff-share p,.aff-cta p{margin:0 0 12px;color:#dbe7ff}
+.aff-share .aff-btns{display:flex;flex-wrap:wrap;gap:10px}
+.aff-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border:0;
+  border-radius:12px;background:linear-gradient(90deg,var(--aff-purple),var(--aff-pink));
+  color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+.aff-btn.alt{background:linear-gradient(90deg,#0369a1,var(--aff-cyan));color:#02131c}
+.aff-btn.gold{background:linear-gradient(90deg,#f59e0b,var(--aff-gold));color:#2a1800}
+.aff-related .aff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.aff-related .aff-card{display:block;background:#0d1230;border:1px solid #3b3480;border-radius:16px;
+  padding:16px;color:#eef6ff;text-decoration:none;font-weight:800;min-height:48px}
+.aff-related .aff-card:hover,.aff-related .aff-card:focus-visible{border-color:var(--aff-gold)}
+.aff-related .aff-card .aff-ico{font-size:1.8rem;display:block;margin-bottom:6px}
+.aff-cta{border:2px dashed var(--aff-gold);text-align:center}
+.aff-article :focus-visible{outline:4px solid var(--aff-gold);outline-offset:3px;border-radius:12px}
+/* Language correctness: Arabic joins letters (no spacing/breaks), English wraps long words */
+[dir=rtl] .aff-article{text-align:right}
+[dir=ltr] .aff-article{text-align:left}
+.aff-article p,.aff-article li,.aff-article a{overflow-wrap:break-word;word-break:normal;hyphens:none}
+/* free-sample is a light page: keep the same template readable there */
+body.aff-light .aff-byline,body.aff-light .aff-toc,body.aff-light .aff-share,
+body.aff-light .aff-related,body.aff-light .aff-cta{background:#fff;color:#1d1445;border-color:#7c3aed}
+body.aff-light .aff-byline .aff-src,body.aff-light .aff-share p,body.aff-light .aff-cta p{color:#443a6e}
+body.aff-light .aff-byline .aff-author,body.aff-light .aff-toc h2,body.aff-light .aff-share h2,
+body.aff-light .aff-related h2,body.aff-light .aff-cta h2{color:#6d28d9}
+body.aff-light .aff-toc a,body.aff-light .aff-related .aff-card{color:#1d1445}
+body.aff-light .aff-related .aff-card{background:#fffaf0;border-color:#c4b5fd}
+body.aff-light .aff-crumb a{color:#6d28d9}
+body.aff-light .aff-hero figcaption{background:#fff;color:#443a6e}
+/* Phone */
+@media (max-width:600px){
+  .aff-hero img{aspect-ratio:16/10}
+  .aff-byline,.aff-toc{padding:12px 14px}
+  .aff-share,.aff-related,.aff-cta{padding:16px;margin:12px 0;border-radius:16px}
+  .aff-related .aff-grid{grid-template-columns:1fr 1fr}
+  .aff-btn{flex:1 1 auto;justify-content:center}
+}
+/* Tablet */
+@media (min-width:601px) and (max-width:1024px){
+  .aff-related .aff-grid{grid-template-columns:repeat(3,1fr)}
+  .aff-hero img{aspect-ratio:2/1}
+}
+/* Desktop */
+@media (min-width:1025px){
+  .aff-related .aff-grid{grid-template-columns:repeat(4,1fr)}
+}
+/* TV / large screen: bigger text, remote-friendly focus */
+@media (min-width:1600px){
+  .aff-article{font-size:1.2rem}
+  .aff-share h2,.aff-related h2,.aff-cta h2{font-size:1.7rem}
+  .aff-btn{padding:16px 28px;font-size:1.15rem}
+  .aff-article :focus-visible{outline-width:6px;transform:scale(1.03)}
+}
+@media (prefers-reduced-motion:reduce){
+  .aff-progress{transition:none}
+}
+@media print{
+  .aff-progress,.aff-share,.aff-cta,.aff-crumb{display:none!important}
+  .aff-byline,.aff-toc,.aff-related{background:#fff;color:#000;border-color:#999;box-shadow:none}
+  .aff-toc a,.aff-related .aff-card{color:#000}
+}
