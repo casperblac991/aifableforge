@@ -25,7 +25,25 @@ function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isA
 function syncStars(){let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();document.querySelectorAll('[data-stars]').forEach(x=>x.textContent=stars())}
 function addStar(n=1){lsSet('aff-stars',stars()+(isFinite(n)?n:1));let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();}
 function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()"></button><h1 data-t="brand"></h1><p class="tag" data-t="tag"></p><span class="stars" id="stars" aria-live="polite">⭐ ${stars()}</span> <span data-t="stars"></span><nav>
-<a href="index.html" data-t="home"></a><a href="stories.html" data-t="stories"></a><a href="storybook.html" data-t="storybook"></a><a href="riddles.html" data-t="riddles"></a><a href="math.html" data-t="math"></a><a href="facts.html" data-t="facts"></a><a href="music.html" data-t="music"></a><a href="videos.html" data-t="videos"></a><a href="games.html">🎮 <span data-t="games"></span></a><a href="explore.html" data-t="explore"></a><a href="ai.html" data-t="ai"></a><a href="draw.html" data-t="draw"></a><a href="adventure.html" data-t="adventure"></a><a href="letters.html" data-t="letters"></a><a href="library.html" data-t="library"></a><a href="printables.html" data-t="print"></a><a href="tshirts.html" data-t="tshirts"></a><a href="parents.html" data-t="parents"></a><a href="free-sample.html" data-t="sample"></a></nav></header>`)}
+<a href="index.html" data-t="home"></a>
+<a href="stories.html" data-t="stories"></a>
+<a href="storybook.html" data-t="storybook"></a>
+<a href="letters.html" data-t="letters"></a>
+<a href="games.html">🎮 <span data-t="games"></span></a>
+<a href="music.html" data-t="music"></a>
+<a href="free-sample.html" data-t="sample"></a>
+<a href="riddles.html" data-t="riddles"></a>
+<a href="math.html" data-t="math"></a>
+<a href="facts.html" data-t="facts"></a>
+<a href="videos.html" data-t="videos"></a>
+<a href="explore.html" data-t="explore"></a>
+<a href="ai.html" data-t="ai"></a>
+<a href="draw.html" data-t="draw"></a>
+<a href="adventure.html" data-t="adventure"></a>
+<a href="library.html" data-t="library"></a>
+<a href="printables.html" data-t="print"></a>
+<a href="tshirts.html" data-t="tshirts"></a>
+<a href="parents.html" data-t="parents"></a></nav></header>`)}
 function footer(){document.write(`<footer><p data-t="parent"></p><p><a href="printables.html" data-t="footPrint"></a> · <a href="adventure.html" data-t="footAdv"></a></p><p><a href="privacy.html" data-t="footPrivacy"></a></p><p><span data-t="footParents"></span>: <a href="https://aidreamweaver.store" rel="noopener">Weaver</a> · <a href="https://neo-pulse-hub.it.com" rel="noopener">NEO</a> · <a href="https://mindweave.store" rel="noopener">MindWeave</a></p></footer>`)}
 // Consistent illustrated scene (same characters/style, varied crops)
 function scene(seed){let s=seed||Math.floor(Math.random()*1e9);let pos=['50% 50%','20% 40%','80% 40%','35% 65%','65% 65%','50% 25%'][Math.abs(s)%6];
@@ -45,7 +63,7 @@ function streak(){let today=new Date().toDateString(),y=new Date(Date.now()-864e
 return (last===today||last===y)?st:0}
 function touchStreak(){let today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString(),last=lsGet('aff-last','');
 if(last===today)return;lsSet('aff-streak',last===y?lsNum('aff-streak')+1:1);lsSet('aff-last',today)}
-const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط عليّ!","اليوم عندنا قصة جديدة! 📖","العب واكسب النجوم ⭐","هل سمعت أغنية اليوم؟ 🎵","أنت بطل رائع! 🌟"],en:["Hi! I'm Pepper the Fox 🦊 Tap me!","A new story today! 📖","Play and earn stars ⭐","Heard today's song? 🎵","You're a great hero! 🌟"]};
+const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط عليّ!","اليوم عندنا قصة جديدة! 📖","العب واكسب النجوم ⭐","هل سمعت أغنية اليوم؟ 🎵","أنت بطل رائع! 🌟"],en:["Hi! I'm Felfel the Fox 🦊 Tap me!","A new story today! 📖","Play and earn stars ⭐","Heard today's song? 🎵","You're a great hero! 🌟"]};
 function mascotHTML(){return `<div style="text-align:center"><button type="button" class="mascotBtn" onclick="mascotTap()" aria-label="${lang==='ar'?'اضغط على فلفل الثعلب':'Tap Felfel the fox'}"><img class="mascot" id="mascot" src="images/hero.svg" alt="" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"></button><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
 <div class="progressbar" style="max-width:460px;margin:10px auto"><div style="width:${Math.min(100,stars()%50*2)}%"></div></div>
 <p>⭐ ${stars()} · ${lang==='ar'?'المستوى':'Level'} ${level()} · 🔥 ${streak()} ${lang==='ar'?'أيام متتالية':'day streak'}</p></div>`}
@@ -57,9 +75,9 @@ const VOICES={fox:{pitch:1.4,rate:.95},owl:{pitch:.8,rate:.8},bunny:{pitch:1.7,r
 function speakAs(text,who){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v0=pickVoice();if(v0)u.voice=v0;let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
 
 // ===== TOP-10 inspired: daily quest, badges, age path, PWA, theme =====
-const QUESTS={ar:[["📖 اقرأ قصة","stories.html"],["🎵 اسمع أغنية","music.html"],["🔢 العب حساباً","math.html"],["🧩 حل أحجية","riddles.html"],["🎮 العب لعبة","games.html"],["🌍 تعلّم معلومة","facts.html"]],
-en:[["📖 Read a story","stories.html"],["🎵 Hear a song","music.html"],["🔢 Play math","math.html"],["🧩 Solve a riddle","riddles.html"],["🎮 Play a game","games.html"],["🌍 Learn a fact","facts.html"]]};
-function questHTML(){let q=QUESTS[lang],d=daySeed(),items=[q[d%6],q[(d+2)%6],q[(d+4)%6]];
+const QUESTS={ar:[["📖 اقرأ قصة","stories.html"],["🎵 اسمع أغنية","music.html"],["🔢 العب حساباً","math.html"],["🧩 حل أحجية","riddles.html"],["🎮 العب لعبة","games.html"],["🌍 تعلّم معلومة","facts.html"],["✏️ تتبّع حرفاً","letters.html"]],
+en:[["📖 Read a story","stories.html"],["🎵 Hear a song","music.html"],["🔢 Play math","math.html"],["🧩 Solve a riddle","riddles.html"],["🎮 Play a game","games.html"],["🌍 Learn a fact","facts.html"],["✏️ Trace a letter","letters.html"]]};
+function questHTML(){let q=QUESTS[lang],d=daySeed(),items=[q[d%q.length],q[(d+2)%q.length],q[(d+4)%q.length]];
 let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];
 return `<h2>${t('quest')}</h2>`+items.map((it,i)=>`<label class="quest ${done.includes(i)?'done':''}"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="questDone(${i},this.checked)"> <a href="${it[1]}">${it[0]}</a></label>`).join('')+
 `<p>${done.length}/3 ${lang==='ar'?'أنجزت اليوم':'done today'} ${done.length===3?'🏆':''}</p>`}
@@ -72,13 +90,13 @@ return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
 return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221d',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221f',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
 // ===== ENRICH: every page gets multiple useful sections =====
 function enrichPage(){let old=document.getElementById('enrich');if(old)old.remove();let main=document.querySelector('main');if(!main)return;
 let ar=lang==='ar';let page=(location.pathname.split('/').pop()||'index.html');
-let feats=[['adventure.html','🗺️','مغامرة اختر طريقك','Choose-your-path adventure'],['tshirts.html','👕','لوّن تيشرتك','Color your t-shirt'],['printables.html','🖨️','أوراق طباعة مجانية','Free printables'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['games.html','🎮','ألعاب الذاكرة والبالونات','Memory & balloon games'],['riddles.html','🧩','أحاجي ذكية','Smart riddles'],['math.html','🔢','حساب ذهني','Mental math'],['facts.html','🌍','معلومة جديدة','New fact'],['ai.html','🤖','أكاديمية الذكاء الاصطناعي','AI Academy'],['stories.html','📖','قصص فلفل','Pepper stories'],['music.html','🎵','أغاني الأطفال','Kids songs']].filter(f=>f[0]!==page);
+let feats=[['letters.html','✏️','تتبّع الحروف العربية والإنجليزية','Trace Arabic & English letters'],['storybook.html','📚','كتاب قصص مصوّر صوتي','Audio storybook'],['adventure.html','🗺️','مغامرة اختر طريقك','Choose-your-path adventure'],['tshirts.html','👕','لوّن تيشرتك','Color your t-shirt'],['printables.html','🖨️','أوراق طباعة مجانية','Free printables'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['games.html','🎮','ألعاب الذاكرة والبالونات','Memory & balloon games'],['riddles.html','🧩','أحاجي ذكية','Smart riddles'],['math.html','🔢','حساب ذهني','Mental math'],['facts.html','🌍','معلومة جديدة','New fact'],['ai.html','🤖','أكاديمية الذكاء الاصطناعي','AI Academy'],['stories.html','📖','قصص فلفل','Felfel stories'],['music.html','🎵','أغاني الأطفال','Kids songs']].filter(f=>f[0]!==page);
 let seed=page.length+daySeed();let picks=[0,1,2,3].map(i=>feats[(seed+i*3)%feats.length]);
 let quests=ar?['اقرأ قصة وارسم بطلها','عدّ 10 أشياء حمراء حولك','اطبع ورقة متاهة وحلّها','قلّد صوت حيوان وخمنه مع عائلتك','تتبّع اسمك ثلاث مرات','ابحث عن شكل دائرة ومربع حولك']:['Read a story and draw its hero','Count 10 red things around you','Print a maze sheet and solve it','Imitate an animal sound for your family','Trace your name three times','Find a circle and a square around you'];
 let d=document.createElement('section');d.id='enrich';d.className='card';
@@ -94,7 +112,7 @@ const _toggleLang=toggleLang;toggleLang=function(){_toggleLang();setTimeout(enri
 function trackVisit(){let page=(location.pathname.split('/').pop()||'index.html');if(page==='404.html')return;
  let v=lsJSON('aff-visited',[]);if(!Array.isArray(v))v=[];v=v.filter(x=>x!==page);v.unshift(page);lsSet('aff-visited',JSON.stringify(v.slice(0,8)))}
 function continueHTML(){let page=(location.pathname.split('/').pop()||'index.html');let v=lsJSON('aff-visited',[]);if(!Array.isArray(v))v=[];
- let all=[['stories.html','📖','قصص فلفل','Pepper stories'],['games.html','🎮','الألعاب','Games'],['adventure.html','🗺️','مغامرة اختر طريقك','Choose your path'],['music.html','🎵','الأغاني','Songs'],['math.html','🔢','الحساب الذهني','Mental math'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['riddles.html','🧩','الأحاجي','Riddles'],['explore.html','🔭','المستكشف','Explorer']];
+ let all=[['letters.html','✏️','تتبّع الحروف','Trace letters'],['storybook.html','📚','كتاب القصص المصوّر','Audio storybook'],['stories.html','📖','قصص فلفل','Felfel stories'],['games.html','🎮','الألعاب','Games'],['adventure.html','🗺️','مغامرة اختر طريقك','Choose your path'],['music.html','🎵','الأغاني','Songs'],['math.html','🔢','الحساب الذهني','Mental math'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['riddles.html','🧩','الأحاجي','Riddles'],['explore.html','🔭','المستكشف','Explorer']];
  let last=v.find(x=>x!==page&&all.some(a=>a[0]===x));let next=all.find(a=>a[0]!==page&&!v.includes(a[0]))||all.find(a=>a[0]!==page);
  let ar=lang==='ar';let h='';
  if(last){let a=all.find(x=>x[0]===last);h+=`<p class="story">▶️ <b>${ar?'أكمل من حيث وقفت':'Continue where you left'}:</b> <a href="${a[0]}">${a[1]} ${ar?a[2]:a[3]}</a></p>`}
@@ -103,6 +121,6 @@ function continueHTML(){let page=(location.pathname.split('/').pop()||'index.htm
 document.addEventListener('DOMContentLoaded',()=>{trackVisit();setTimeout(()=>{let e=document.getElementById('enrich');if(e&&!document.getElementById('continueBox')){let d=document.createElement('div');d.id='continueBox';d.innerHTML=continueHTML();e.prepend(d)}},120)});
 
 // Conversion tracking (parents' purchase / free-sample clicks only; no child data)
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.href||'';
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||'';
 var ev=/gumroad\.com\//i.test(h)?'purchase_click':(/free-sample/i.test(h)?'free_sample_click':(/paypal\.com/i.test(h)?'checkout_click':null));
 if(ev)gtag('event',ev,{link_url:h.slice(0,120),page_type:(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),transport_type:'beacon'});});

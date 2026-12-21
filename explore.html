@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المستكشف الصغير | Little Explorer — AI Fable Forge</title><meta name="description" content="حروف تنطق، صور مخفية، حيوانات، مشاعر، تزيين فلفل وقصة+حقيقة — phonics, hidden pictures, animals, feelings, dress-up and story+fact pairs, free Arabic & English.">
 <link rel="canonical" href="https://aifableforge.site/explore.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221e"><script src="assets/kids.js?v=20261221e"></script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221f"><script src="assets/kids.js?v=20261221f"></script>
 <style>
 .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px}
 .letter{font-size:2.4rem;font-weight:900;padding:16px 0;border-radius:18px;text-align:center;cursor:pointer;color:#02131c;transition:.2s}
@@ -32,18 +32,18 @@
 <div class="card"><h2 id="hDress"></h2><p id="pDress"></p><div class="avatarStage" id="avatarStage">🦊</div><div class="grid" id="shop"></div><p class="feedback" id="shopFb"></p></div>
 </main><script>footer()</script><script>
 const PALETTE=['#6ee7b7','#fde68a','#f9a8d4','#93c5fd','#c4b5fd','#fca5a5','#67e8f9','#fcd34d'];
-const LETTERS={ar:[['أ','أسد','🦁'],['ب','بطة','🦆'],['ت','تفاح','🍎'],['ث','ثعلب','🦊'],['ج','جمل','🐪'],['ح','حصان','🐴'],['خ','خبز','🍞'],['د','دب','🐻'],['ذ','ذئب','🐺'],['ر','رمان','🍎'],['ز','زرافة','🦒'],['س','سمكة','🐟'],['ش','شمس','☀️'],['ص','صقر','🦅'],['ض','ضفدع','🐸'],['ط','طائرة','✈️'],['ظ','ظبي','🦌'],['ع','عنب','🍇'],['غ','غيمة','☁️'],['ف','فيل','🐘'],['ق','قمر','🌙'],['ك','كتاب','📖'],['ل','ليمون','🍋'],['م','موز','🍌'],['ن','نجمة','⭐'],['هـ','هلال','🌙'],['و','وردة','🌹'],['ي','يد','✋']],
+const LETTERS={ar:[['أ','أسد','🦁'],['ب','بطة','🦆'],['ت','تفاح','🍎'],['ث','ثعلب','🦊'],['ج','جمل','🐪'],['ح','حصان','🐴'],['خ','خبز','🍞'],['د','دب','🐻'],['ذ','ذئب','🐺'],['ر','ريشة','🪶'],['ز','زرافة','🦒'],['س','سمكة','🐟'],['ش','شمس','☀️'],['ص','صقر','🦅'],['ض','ضفدع','🐸'],['ط','طائرة','✈️'],['ظ','ظبي','🦌'],['ع','عنب','🍇'],['غ','غيمة','☁️'],['ف','فيل','🐘'],['ق','قمر','🌙'],['ك','كتاب','📖'],['ل','ليمون','🍋'],['م','موز','🍌'],['ن','نجمة','⭐'],['هـ','هلال','🌙'],['و','وردة','🌹'],['ي','يد','✋']],
 en:[['A','Apple','🍎'],['B','Bear','🐻'],['C','Cat','🐱'],['D','Duck','🦆'],['E','Elephant','🐘'],['F','Fox','🦊'],['G','Grapes','🍇'],['H','Horse','🐴'],['I','Ice cream','🍦'],['J','Juice','🧃'],['K','Kite','🪁'],['L','Lion','🦁'],['M','Moon','🌙'],['N','Nose','👃'],['O','Owl','🦉'],['P','Penguin','🐧'],['Q','Queen','👑'],['R','Rainbow','🌈'],['S','Sun','☀️'],['T','Tiger','🐯'],['U','Umbrella','☂️'],['V','Violin','🎻'],['W','Whale','🐳'],['X','Xylophone','🎵'],['Y','Yo-yo','🪀'],['Z','Zebra','🦓']]};
 
 const ANIMALS=[['🦁','الأسد','Lion','ملك الغابة وصوته قوي جداً.','King of the jungle with a very loud roar.'],['🐘','الفيل','Elephant','أكبر حيوان بري ويشرب بخرطومه.','The largest land animal; it drinks with its trunk.'],['🦒','الزرافة','Giraffe','أطول حيوان وتأكل أوراق الشجر العالية.','The tallest animal; it eats high leaves.'],['🐧','البطريق','Penguin','طائر لا يطير لكنه سبّاح ماهر.','A bird that cannot fly but swims very well.'],['🦉','البومة','Owl','ترى جيداً في الليل وتدير رأسها كثيراً.','It sees well at night and turns its head far.'],['🐢','السلحفاة','Turtle','تحمل بيتها على ظهرها وتعيش طويلاً.','It carries its home on its back and lives long.']];
 const FEELINGS=[['😀','سعيد','Happy','ابتسم وشارك فرحك مع صديق!','Smile and share your joy with a friend!'],['😢','حزين','Sad','لا بأس، تحدث مع شخص تحبه.','It is okay, talk to someone you love.'],['😴','نعسان','Sleepy','وقت الراحة يساعد جسمك يكبر.','Rest helps your body grow.'],['😡','غاضب','Angry','تنفس ببطء وعدّ حتى عشرة.','Breathe slowly and count to ten.'],['🤩','متحمس','Excited','طاقة جميلة! استعملها في التعلم.','Great energy! Use it for learning.'],['😌','هادئ','Calm','أحسنت، الهدوء قوة.','Well done, calm is strength.']];
-const PAIRS=[['🦊','فلفل وجد نجمة صغيرة وساعدها ترجع للسماء.','Pepper found a little star and helped it back to the sky.','النجوم شموس بعيدة جداً.','Stars are very distant suns.'],['🐢','السلحفاة وصلت ببطء لكنها لم تستسلم.','The turtle was slow but never gave up.','بعض السلاحف تعيش أكثر من مئة سنة.','Some turtles live over one hundred years.'],['🌱','زرع البطل بذرة وسقاها كل يوم حتى كبرت.','The hero planted a seed and watered it daily.','النبات يحتاج ماء وشمس وهواء.','Plants need water, sun and air.']];
+const PAIRS=[['🦊','فلفل وجد نجمة صغيرة وساعدها ترجع للسماء.','Felfel found a little star and helped it back to the sky.','النجوم شموس بعيدة جداً.','Stars are very distant suns.'],['🐢','السلحفاة وصلت ببطء لكنها لم تستسلم.','The turtle was slow but never gave up.','بعض السلاحف تعيش أكثر من مئة سنة.','Some turtles live over one hundred years.'],['🌱','زرع البطل بذرة وسقاها كل يوم حتى كبرت.','The hero planted a seed and watered it daily.','النبات يحتاج ماء وشمس وهواء.','Plants need water, sun and air.']];
 const LESSON={ar:{txt:'اليوم نتعلم كلمات الطبيعة: شمس، قمر، نجمة، شجرة.',words:['شمس','قمر','نجمة','شجرة'],q:'ما الذي يلمع في السماء ليلاً؟',opts:['النجمة','الشجرة','الباب'],ans:0},en:{txt:'Today we learn nature words: sun, moon, star, tree.',words:['sun','moon','star','tree'],q:'What shines in the night sky?',opts:['Star','Tree','Door'],ans:0}};
 let pairIdx=0,hiddenTarget='🦊';
 function renderLetters(){document.getElementById('letters').innerHTML=LETTERS[lang].map((l,i)=>`<button type="button" class="letter" style="background:${PALETTE[i%PALETTE.length]}" onclick="tapLetter(${i})" aria-label="${l[0]} ${l[1]}">${l[0]}<div style="font-size:1.6rem" aria-hidden="true">${l[2]}</div></button>`).join('')}
 function tapLetter(i){let l=LETTERS[lang][i];document.getElementById('letterFb').textContent=`${l[0]} — ${l[1]} ${l[2]}`;speak(l[0]+'. '+l[1]);sfx('pop')}
 function newHidden(){let scene=['🌳','🌸','🦋','☁️','🌈','🍄','🐝','🌻','🍎','⭐','🦊','🌙'].sort(()=>Math.random()-.5);hiddenTarget='🦊';
-document.getElementById('pHidden').textContent=lang==='ar'?'ابحث عن الثعلب فلفل واضغط عليه:':'Find Pepper the fox and tap him:';
+document.getElementById('pHidden').textContent=lang==='ar'?'ابحث عن الثعلب فلفل واضغط عليه:':'Find Felfel the fox and tap him:';
 document.getElementById('hiddenFb').textContent='';
 document.getElementById('hiddenScene').innerHTML=scene.map(e=>`<button type="button" onclick="tapHidden(this,'${e}')" aria-label="${lang==='ar'?'صورة مخفية':'Hidden picture'}">${e}</button>`).join(' ')}
 function tapHidden(el,e){let fb=document.getElementById('hiddenFb');if(e===hiddenTarget){el.classList.add('found');fb.textContent=t('correct');awardOnce('explore-hidden-'+hiddenTarget,1);confetti(40)}else{fb.textContent=lang==='ar'?'حاول مرة أخرى 👀':'Try again 👀';sfx('pop')}}
@@ -77,7 +77,7 @@ w[s[1]]=w[s[1]]===s[0]?'':s[0];lsSet('aff-wear',JSON.stringify(w));renderShop();
 
 function onLang(){
 document.getElementById('hTitle').textContent=lang==='ar'?'🔭 المستكشف الصغير':'🔭 Little Explorer';
-document.getElementById('hIntro').textContent=lang==='ar'?'أفضل ما في منصات الأطفال العالمية، بالعربية: حروف تنطق، صور مخفية، حيوانات، مشاعر، قصة+حقيقة، درس مصور وتزيين فلفل بنجومك!':'The best of global kids platforms, in Arabic & English: talking letters, hidden pictures, animals, feelings, story+fact pairs, a mini lesson and dressing Pepper with your stars!';
+document.getElementById('hIntro').textContent=lang==='ar'?'أفضل ما في منصات الأطفال العالمية، بالعربية: حروف تنطق، صور مخفية، حيوانات، مشاعر، قصة+حقيقة، درس مصور وتزيين فلفل بنجومك!':'The best of global kids platforms, in Arabic & English: talking letters, hidden pictures, animals, feelings, story+fact pairs, a mini lesson and dressing Felfel with your stars!';
 document.getElementById('hLetters').textContent=lang==='ar'?'🔤 الحروف تتكلم':'🔤 Talking letters';
 document.getElementById('pLetters').textContent=lang==='ar'?'اضغط أي حرف لتسمعه مع كلمة وصورة:':'Tap any letter to hear it with a word and picture:';
 document.getElementById('hHidden').textContent=lang==='ar'?'🖼️ الصور المخفية':'🖼️ Hidden pictures';
@@ -88,7 +88,7 @@ document.getElementById('pFeel').textContent=lang==='ar'?'اضغط شعورك و
 document.getElementById('hPair').textContent=lang==='ar'?'📚 قصة + حقيقة':'📚 Story + fact';
 document.getElementById('btnPair').textContent=lang==='ar'?'🔄 زوج جديد':'🔄 New pair';
 document.getElementById('hLesson').textContent=lang==='ar'?'🎬 درس مصوّر قصير':'🎬 Short picture lesson';
-document.getElementById('hDress').textContent=lang==='ar'?'👗 زيّن فلفل بنجومك':'👗 Dress Pepper with your stars';
-document.getElementById('pDress').textContent=lang==='ar'?'اكسب النجوم من الأنشطة واشترِ بها قبعات ونظارات لفلفل:':'Earn stars in activities and buy hats and glasses for Pepper:';
+document.getElementById('hDress').textContent=lang==='ar'?'👗 زيّن فلفل بنجومك':'👗 Dress Felfel with your stars';
+document.getElementById('pDress').textContent=lang==='ar'?'اكسب النجوم من الأنشطة واشترِ بها قبعات ونظارات لفلفل:':'Earn stars in activities and buy hats and glasses for Felfel:';
 renderLetters();newHidden();renderAnimals();renderFeelings();renderPair();renderLesson();renderShop()}
-</script><script src="assets/kids-assistant.js?v=20261221e" defer></script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261221f" defer></script></body></html>

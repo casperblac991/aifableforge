@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أوراق للطباعة | Free Printables — AI Fable Forge Kids</title><meta name="description" content="Free Arabic English kids printables: tracing, maze, coloring, counting, cut and paste, emotions, routines — AI Fable Forge">
 <link rel="canonical" href="https://aifableforge.site/printables.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221e"><script src="assets/kids.js?v=20261221e"></script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221f"><script src="assets/kids.js?v=20261221f"></script>
 <script src="assets/consent.js"></script>
 <meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Fable Forge"><meta property="og:title" content="أوراق للطباعة | Free Printables — AI Fable Forge Kids"><meta property="og:description" content="Free Arabic English kids printables: tracing, maze, coloring, counting, cut and paste, emotions, routines — AI Fable Forge"><meta property="og:url" content="https://aifableforge.site/printables.html"><meta property="og:image" content="https://aifableforge.site/og-image.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="أوراق للطباعة | Free Printables — AI Fable Forge Kids"><meta name="twitter:description" content="Free Arabic English kids printables: tracing, maze, coloring, counting, cut and paste, emotions, routines — AI Fable Forge"><meta name="twitter:image" content="https://aifableforge.site/og-image.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "أوراق للطباعة | Free Printables — AI Fable Forge Kids", "description": "Free Arabic English kids printables: tracing, maze, coloring, counting, cut and paste, emotions, routines — AI Fable Forge", "url": "https://aifableforge.site/printables.html", "inLanguage": ["ar", "en"], "isPartOf": {"@type": "WebSite", "name": "AI Fable Forge", "url": "https://aifableforge.site/"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 2, "suggestedMaxAge": 10}}</script><style>
 .types{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
@@ -48,7 +48,7 @@
 <div id="sheet" class="story"></div></div>
 </main><script>footer()</script><script>
 let cur='trace', packMode=false;
-const TYPES=[['trace','✏️','تتبّع الحروف والاسم','Letter & name tracing'],['maze','🌀','متاهة فلفل','Pepper maze'],['color','🎨','تلوين','Coloring'],['count','🔢','عدّ واكتب','Count & write'],['cut','✂️','قصّ والصق','Cut & paste'],['feel','😊','المشاعر','Emotions'],['routine','🌅','روتيني اليومي','My daily routine'],['shapes','🔷','الأشكال والأنماط','Shapes & patterns']];
+const TYPES=[['trace','✏️','تتبّع الحروف والاسم','Letter & name tracing'],['maze','🌀','متاهة فلفل','Felfel maze'],['color','🎨','تلوين','Coloring'],['count','🔢','عدّ واكتب','Count & write'],['cut','✂️','قصّ والصق','Cut & paste'],['feel','😊','المشاعر','Emotions'],['routine','🌅','روتيني اليومي','My daily routine'],['shapes','🔷','الأشكال والأنماط','Shapes & patterns']];
 const UI={
  ar:{intro:'8 أنواع أوراق مجانية للطباعة بلا شاشة: تتبّع، متاهة، تلوين، عدّ، قصّ ولصق، مشاعر، روتين وأشكال — أو اطبع حزمة اليوم كاملة!',name:'اسم الطفل (اختياري)',ph:'اسم الطفل (اختياري)',print:'🖨️ اطبع هذه الورقة',newSheet:'ورقة جديدة',pack:'📦 حزمة اليوم (4 أوراق)',finish:'✅ أنهيت الورقة!',note:'للطباعة: اضغط زر الطباعة — ستُطبع الورقة فقط بدون القوائم. اختر «حفظ كـ PDF» لحفظها، واستخدم ورق A4 أو Letter.',finished:'🎉 أحسنت! نجمة لك ⭐',already:'⭐ أخذت نجمة هذه الورقة اليوم — جرّب ورقة أخرى!',nameLine:'الاسم',start:'البداية',goal:'النجمة'},
  en:{intro:'8 free screen-free printable types: tracing, maze, coloring, counting, cut & paste, emotions, routines and shapes — or print the whole daily pack!',name:'Child name (optional)',ph:'Child name (optional)',print:'🖨️ Print this sheet',newSheet:'New sheet',pack:'📦 Daily pack (4 sheets)',finish:'✅ I finished this sheet!',note:'To print: press the print button — only the sheet prints, without menus. Choose “Save as PDF” to keep it; A4 or Letter paper works.',finished:'🎉 Well done! A star for you ⭐',already:'⭐ You already earned this sheet’s star today — try another sheet!',nameLine:'Name',start:'START',goal:'STAR'}
@@ -113,7 +113,7 @@ function sheetHTML(type){
  const ar=lang==='ar';let h='';
  if(type==='trace'){
    const L=ar?'أ ب ت ث ج ح خ د ذ ر':'A B C D E F G H I J';
-   const n=document.getElementById('kidName').value.trim()||(ar?'فلفل':'Pepper');
+   const n=document.getElementById('kidName').value.trim()||(ar?'فلفل':'Felfel');
    h=head(ar?'تتبّع الحروف':'Trace the letters')
      +`<p>${ar?'تتبّع الحروف المنقّطة بالقلم، ثم اكتبها بنفسك على السطر الفارغ':'Trace the dotted letters, then write them yourself on the empty line'}:</p>`
      +traceRow(L,ar)+traceRow('',ar)
@@ -121,12 +121,12 @@ function sheetHTML(type){
      +`<p>${ar?'تتبّع الأرقام':'Trace the numbers'}:</p>`+traceRow('1 2 3 4 5 6 7 8 9 10',false);
  }
  else if(type==='maze'){
-   h=head(ar?'ساعد فلفل يصل إلى النجمة':'Help Pepper reach the star')+mazeSVG()
+   h=head(ar?'ساعد فلفل يصل إلى النجمة':'Help Felfel reach the star')+mazeSVG()
      +`<p>${ar?'ارسم الطريق بالقلم من البداية إلى النجمة دون عبور الجدران السوداء. يوجد طريق صحيح واحد على الأقل!':'Draw the path with a pencil from START to the STAR without crossing the black walls. There is a correct path!'}</p>`;
  }
  else if(type==='color'){
    const items=ar?[[svgFox(),'فلفل الثعلب'],[svgRabbit(),'الأرنب'],[svgOwl(),'البومة'],[svgDuck(),'البطة'],[svgTree(),'الشجرة'],[svgSun(),'الشمس']]
-                 :[[svgFox(),'Pepper the Fox'],[svgRabbit(),'Rabbit'],[svgOwl(),'Owl'],[svgDuck(),'Duck'],[svgTree(),'Tree'],[svgSun(),'Sun']];
+                 :[[svgFox(),'Felfel the Fox'],[svgRabbit(),'Rabbit'],[svgOwl(),'Owl'],[svgDuck(),'Duck'],[svgTree(),'Tree'],[svgSun(),'Sun']];
    h=head(ar?'لوّن الأصدقاء':'Color the friends')
      +`<div class="color-grid">${items.map(x=>`<figure>${x[0]}<figcaption>${x[1]}</figcaption></figure>`).join('')}</div>`
      +`<p>${ar?'لوّن كل صديق بلون مختلف، ثم عدّهم واكتب العدد':'Color each friend a different color, then count them and write the number'}: ___</p>`;
@@ -220,4 +220,4 @@ function onLang(){
    `<button type="button" data-type="${t[0]}" aria-pressed="false" onclick="sheet('${t[0]}')">${t[1]} ${ar?t[2]:t[3]}</button>`).join('');
  if(packMode)pack();else sheet(cur);
 }
-</script><script src="assets/kids-assistant.js?v=20261221e" defer></script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261221f" defer></script></body></html>
