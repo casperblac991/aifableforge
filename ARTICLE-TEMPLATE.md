@@ -27,7 +27,9 @@ Pages using it today: `stories.html`, `storybook.html`, `library.html`,
 
 1. Create the page at its final URL with `<html lang="ar" dir="rtl">`
    (Arabic default), a unique `<title>`/description/canonical, the shared
-   `assets/kids.css` + `assets/kids.js` + `assets/consent.js`, real `<h2>`/`<h3>`
+   `assets/kids.css` + `assets/kids.js` + `assets/consent.js`, the favicon
+   `<link rel="icon" href="og-image.svg" type="image/svg+xml">` (without it
+   browsers request `/favicon.ico`, which 404s), real `<h2>`/`<h3>`
    headings (3+ headings automatically get a table of contents), and the full
    original content — never a stub or excerpt.
 2. Add the template metadata in `<head>` (copy from an existing page):
