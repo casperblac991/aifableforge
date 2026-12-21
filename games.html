@@ -1,32 +1,215 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ألعاب متحركة | AI Fable Forge Kids Games</title>
 <link rel="canonical" href="https://aifableforge.site/games.html"><meta name="description" content="Balloon pop and memory games for kids, free Arabic and English.">
-<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script><script src="assets/consent.js"></script><meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Fable Forge"><meta property="og:title" content="ألعاب متحركة | AI Fable Forge Kids Games"><meta property="og:description" content="Balloon pop and memory games for kids, free Arabic and English."><meta property="og:url" content="https://aifableforge.site/games.html"><meta property="og:image" content="https://aifableforge.site/og-image.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ألعاب متحركة | AI Fable Forge Kids Games"><meta name="twitter:description" content="Balloon pop and memory games for kids, free Arabic and English."><meta name="twitter:image" content="https://aifableforge.site/og-image.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ألعاب متحركة | AI Fable Forge Kids Games", "description": "Balloon pop and memory games for kids, free Arabic and English.", "url": "https://aifableforge.site/games.html", "inLanguage": ["ar", "en"], "isPartOf": {"@type": "WebSite", "name": "AI Fable Forge", "url": "https://aifableforge.site/"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 2, "suggestedMaxAge": 10}}</script></head><body>
+<link rel="stylesheet" href="assets/kids.css?v=20261221d"><script src="assets/kids.js?v=20261221d"></script><script src="assets/consent.js"></script><meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json"><meta property="og:type" content="website"><meta property="og:site_name" content="AI Fable Forge"><meta property="og:title" content="ألعاب متحركة | AI Fable Forge Kids Games"><meta property="og:description" content="Balloon pop and memory games for kids, free Arabic and English."><meta property="og:url" content="https://aifableforge.site/games.html"><meta property="og:image" content="https://aifableforge.site/og-image.svg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="ألعاب متحركة | AI Fable Forge Kids Games"><meta name="twitter:description" content="Balloon pop and memory games for kids, free Arabic and English."><meta name="twitter:image" content="https://aifableforge.site/og-image.svg"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "ألعاب متحركة | AI Fable Forge Kids Games", "description": "Balloon pop and memory games for kids, free Arabic and English.", "url": "https://aifableforge.site/games.html", "inLanguage": ["ar", "en"], "isPartOf": {"@type": "WebSite", "name": "AI Fable Forge", "url": "https://aifableforge.site/"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 2, "suggestedMaxAge": 10}}</script></head><body>
+<style>
+/* Decorations must never look like, cover, or receive clicks meant for game targets. */
+.floaters,.confetti{pointer-events:none!important}
+.floaters{z-index:0!important;opacity:.25}
+.confetti{z-index:1!important}
+main{position:relative;z-index:2}
+#gameArea{position:relative;z-index:2;isolation:isolate}
+#gameArea .balloon-target{position:absolute;z-index:3;width:76px;height:76px;min-width:64px;min-height:64px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;font-size:62px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:balloonBob 1.8s ease-in-out infinite}
+#gameArea .balloon-target:focus-visible{outline:5px solid var(--gold);outline-offset:2px;background:rgba(255,209,102,.25)}
+#gameArea .balloon-target:active{transform:scale(.92)}
+@keyframes balloonBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.game-status{min-height:1.8em;text-align:center;font-weight:900;font-size:1.15rem}
+.game-help{text-align:center;color:var(--muted)}
+.memgrid button.memcard{margin:0;width:100%;min-height:88px;border:3px solid #4c3d99;color:var(--text);font-family:inherit;touch-action:manipulation}
+.memgrid button.memcard:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
+.memgrid button.memcard[aria-pressed="true"]{background:#14532d;border-color:var(--green)}
+.memgrid button.memcard:disabled{opacity:1;cursor:default}
+@media(max-width:600px){#gameArea .balloon-target{width:68px;height:68px;font-size:54px}.memgrid button.memcard{min-height:72px}}
+@media(prefers-reduced-motion:reduce){#gameArea .balloon-target{animation:none}}
+</style>
 <script>header()</script><main>
-<div class="card"><div id="mascotBox"></div><h2 id="g1"></h2><p class="big" id="bscore"></p><div id="gameArea"></div>
+<div class="card"><div id="mascotBox"></div><h2 id="g1"></h2>
+<p class="game-help" id="balloonHelp"></p>
+<p class="big" id="bscore" aria-live="polite"></p>
+<p class="game-status" id="bstatus" role="status" aria-live="polite"></p>
+<div id="gameArea" role="group" aria-labelledby="g1" aria-describedby="balloonHelp"></div>
 <button class="gold" onclick="startBalloons()" id="startBtn"></button></div>
-<div class="card"><h2 id="g2"></h2><p class="feedback" id="mfeed"></p><div class="memgrid" id="mem"></div>
-<button onclick="startMemory()" id="memBtn"></button></div>
+<div class="card"><h2 id="g2"></h2>
+<p class="game-help" id="memoryHelp"></p>
+<p class="feedback" id="mfeed" role="status" aria-live="polite"></p>
+<div class="memgrid" id="mem" role="group" aria-labelledby="g2" aria-describedby="memoryHelp"></div>
+<button onclick="startMemory(true)" id="memBtn"></button></div>
 </main><script>footer()</script><script>
-let popped=0,timer;
-function startBalloons(){popped=0;upd();let a=document.getElementById('gameArea');a.innerHTML='';clearInterval(timer);let n=0;
-timer=setInterval(()=>{if(n++>24){clearInterval(timer);if(popped>=15){confetti(90);addStar(3)}return}
-let b=document.createElement('span');b.className='balloon';b.textContent=['🎈','🫧','⭐','🦋'][n%4];
-b.style.left=(5+Math.random()*85)+'%';b.style.top=(55+Math.random()*30)+'%';
-b.onclick=()=>{popped++;sfx('pop');b.textContent='💥';setTimeout(()=>b.remove(),180);upd();if(popped%5===0)confetti(25)};
-a.appendChild(b);setTimeout(()=>b.remove(),3800)},750)}
-function upd(){document.getElementById('bscore').textContent='💥 '+popped+' / 15'}
-let first=null,matched=0;
-function startMemory(){matched=0;first=null;let em=['🦊','🐰','🦁','🐼','🦄','🐸','🦉','🐢'];let deck=[...em,...em].sort(()=>Math.random()-.5);
-document.getElementById('mem').innerHTML=deck.map(e=>`<div class="memcard" data-e="${e}" onclick="flip(this)">❓</div>`).join('');document.getElementById('mfeed').textContent=''}
-function flip(c){if(c.textContent!=='❓')return;c.textContent=c.dataset.e;sfx('pop');
-if(!first){first=c;return}
-if(first.dataset.e===c.dataset.e){matched++;first=null;sfx('win');confetti(20);
-if(matched===8){document.getElementById('mfeed').textContent=t('correct');confetti(100);addStar(3)}}
-else{let f=first;first=null;setTimeout(()=>{f.textContent='❓';c.textContent='❓'},750)}}
-function onLang(){document.getElementById('mascotBox').innerHTML=mascotHTML();
-document.getElementById('g1').textContent=lang==='ar'?'🎈 فرقع 15 بالونة!':'🎈 Pop 15 balloons!';
-document.getElementById('g2').textContent=lang==='ar'?'🧠 لعبة الذاكرة: طابق الحيوانات':'🧠 Memory: match the animals';
-document.getElementById('startBtn').textContent=lang==='ar'?'▶ ابدأ اللعب':'▶ Start playing';
-document.getElementById('memBtn').textContent=lang==='ar'?'🔄 لعبة جديدة':'🔄 New game';upd();startMemory()}
-</script><script src="assets/kids-assistant.js?v=20261219" defer></script></body></html>
+const GAME_UI={
+ar:{balloonTitle:'🎈 فرقع 15 بالونة!',memoryTitle:'🧠 لعبة الذاكرة: طابق الحيوانات',
+balloonHelp:'اضغط البالونات الحمراء الكبيرة داخل منطقة اللعب فقط. الزينة المتحركة خارج المنطقة ليست أهدافاً. يمكنك أيضاً استخدام زر Tab ثم Enter أو مسافة.',
+memoryHelp:'اختر بطاقتين متشابهتين. يمكنك التنقل بزر Tab أو الأسهم، والاختيار بزر Enter أو مسافة.',
+start:'▶ ابدأ اللعب',restart:'🔄 العب مرة أخرى',newMemory:'🔄 لعبة ذاكرة جديدة',
+ready:'اضغط «ابدأ اللعب» وستظهر البالونات هنا.',playing:'العب الآن! فرقع البالونات قبل أن تختفي.',
+score:function(n){return '💥 '+n+' / 15'},balloon:function(n){return 'بالونة رقم '+n+'، اضغط لفرقعتها'},
+popped:function(n){return 'أحسنت! فرقعت '+n+' من 15'},won:'🎉 فزت! فرقعت 15 بالونة.',
+wonStars:'🎉 فزت! فرقعت 15 بالونة وكسبت 3 نجوم ⭐',
+wonAgain:'🎉 فزت مرة أخرى! نجوم هذه اللعبة كُسبت من قبل، فلا تُضاف مرة ثانية.',
+lost:function(n){return 'انتهت الجولة. فرقعت '+n+' من 15. حاول مرة أخرى!'},
+cardDown:function(n){return 'بطاقة '+n+'، مقلوبة'},cardUp:function(n,name){return 'بطاقة '+n+'، '+name},
+cardMatched:function(n,name){return 'بطاقة '+n+'، '+name+'، تمت مطابقتها'},
+match:function(name){return '🎉 تطابق صحيح: '+name},noMatch:'ليستا متشابهتين. تذكّر مكانيهما وحاول مرة أخرى.',
+memoryReady:'اختر أول بطاقة.',memoryWon:'🎉 أحسنت! طابقت كل الحيوانات.',
+memoryWonStars:'🎉 أحسنت! طابقت كل الحيوانات وكسبت 3 نجوم ⭐',
+memoryWonAgain:'🎉 أحسنت! طابقت كل الحيوانات. نجوم هذه اللعبة كُسبت من قبل، فلا تُضاف مرة ثانية.',
+mascotAlt:'فلفل الثعلب'},
+en:{balloonTitle:'🎈 Pop 15 balloons!',memoryTitle:'🧠 Memory: match the animals',
+balloonHelp:'Tap only the big balloons inside the play area. Moving decorations outside it are not targets. You can also use Tab, then Enter or Space.',
+memoryHelp:'Choose two matching cards. Move with Tab or the arrow keys, and choose with Enter or Space.',
+start:'▶ Start playing',restart:'🔄 Play again',newMemory:'🔄 New memory game',
+ready:'Press “Start playing” and balloons will appear here.',playing:'Play now! Pop the balloons before they disappear.',
+score:function(n){return '💥 '+n+' / 15'},balloon:function(n){return 'Balloon '+n+', press to pop it'},
+popped:function(n){return 'Well done! You popped '+n+' of 15'},won:'🎉 You won! You popped 15 balloons.',
+wonStars:'🎉 You won! You popped 15 balloons and earned 3 stars ⭐',
+wonAgain:'🎉 You won again! This game’s stars were already earned, so they are not added again.',
+lost:function(n){return 'Round over. You popped '+n+' of 15. Try again!'},
+cardDown:function(n){return 'Card '+n+', face down'},cardUp:function(n,name){return 'Card '+n+', '+name},
+cardMatched:function(n,name){return 'Card '+n+', '+name+', matched'},
+match:function(name){return '🎉 Correct match: '+name},noMatch:'Those do not match. Remember where they are and try again.',
+memoryReady:'Choose your first card.',memoryWon:'🎉 Well done! You matched every animal.',
+memoryWonStars:'🎉 Well done! You matched every animal and earned 3 stars ⭐',
+memoryWonAgain:'🎉 Well done! You matched every animal. This game’s stars were already earned, so they are not added again.',
+mascotAlt:'Pepper the Fox'}};
+const ANIMALS=[{e:'🦊',ar:'ثعلب',en:'fox'},{e:'🐰',ar:'أرنب',en:'rabbit'},{e:'🦁',ar:'أسد',en:'lion'},{e:'🐼',ar:'باندا',en:'panda'},{e:'🦄',ar:'وحيد قرن',en:'unicorn'},{e:'🐸',ar:'ضفدع',en:'frog'},{e:'🦉',ar:'بومة',en:'owl'},{e:'🐢',ar:'سلحفاة',en:'turtle'}];
+let popped=0,balloonTimer=null,spawned=0,balloonPlaying=false,balloonSeq=0;
+const BALLOON_GOAL=15,BALLOON_TOTAL=30;
+function gameUI(){return GAME_UI[lang]||GAME_UI.ar}
+function upd(){document.getElementById('bscore').textContent=gameUI().score(popped)}
+function setBalloonStatus(text){document.getElementById('bstatus').textContent=text}
+function clearBalloons(){let a=document.getElementById('gameArea');a.querySelectorAll('.balloon-target').forEach(b=>b.remove())}
+function endBalloons(won){
+ balloonPlaying=false;clearInterval(balloonTimer);balloonTimer=null;clearBalloons();
+ document.getElementById('startBtn').textContent=gameUI().restart;
+ if(won){
+   let earned=awardOnce('games-balloon-complete',3);
+   setBalloonStatus(earned?gameUI().wonStars:gameUI().wonAgain);
+   confetti(70);
+ }else setBalloonStatus(gameUI().lost(popped));
+ document.getElementById('startBtn').focus();
+}
+function spawnBalloon(){
+ if(!balloonPlaying||spawned>=BALLOON_TOTAL)return;
+ spawned++;balloonSeq++;
+ let area=document.getElementById('gameArea');
+ let b=document.createElement('button');
+ b.type='button';b.className='balloon-target';b.textContent='🎈';
+ b.dataset.seq=balloonSeq;
+ b.setAttribute('aria-label',gameUI().balloon(balloonSeq));
+ /* Keep the whole 76px target inside the play area on phones and desktops. */
+ let maxX=Math.max(0,area.clientWidth-84),maxY=Math.max(0,area.clientHeight-92);
+ b.style.left=(4+Math.random()*Math.max(1,maxX-4))+'px';
+ b.style.top=(4+Math.random()*Math.max(1,maxY-4))+'px';
+ b.addEventListener('click',function(){
+   if(!balloonPlaying||b.disabled)return;
+   b.disabled=true;popped++;upd();sfx('pop');
+   b.textContent='💥';b.setAttribute('aria-hidden','true');
+   setBalloonStatus(gameUI().popped(popped));
+   setTimeout(()=>b.remove(),180);
+   if(popped>=BALLOON_GOAL)endBalloons(true);
+   else if(popped%5===0)confetti(18);
+ });
+ area.appendChild(b);
+ setTimeout(()=>{if(!b.isConnected)return;let hadFocus=document.activeElement===b;b.remove();
+ if(hadFocus&&balloonPlaying){let next=document.querySelector('#gameArea .balloon-target');(next||document.getElementById('startBtn')).focus()}},4600);
+}
+function startBalloons(){
+ clearInterval(balloonTimer);clearBalloons();
+ popped=0;spawned=0;balloonSeq=0;balloonPlaying=true;upd();
+ document.getElementById('startBtn').textContent=gameUI().restart;
+ setBalloonStatus(gameUI().playing);
+ /* Spawn several immediately so the play area is never empty after Start. */
+ spawnBalloon();spawnBalloon();spawnBalloon();
+ balloonTimer=setInterval(function(){
+   if(!balloonPlaying){clearInterval(balloonTimer);return}
+   if(spawned<BALLOON_TOTAL)spawnBalloon();
+   else if(!document.querySelector('#gameArea .balloon-target'))endBalloons(popped>=BALLOON_GOAL);
+ },850);
+}
+let first=null,matched=0,memoryLock=false,memoryDeck=[];
+function animalName(a){return a[lang]||a.ar}
+function labelMemoryCard(btn){
+ let n=Number(btn.dataset.index)+1,a=ANIMALS[Number(btn.dataset.animal)];
+ if(btn.dataset.state==='matched')btn.setAttribute('aria-label',gameUI().cardMatched(n,animalName(a)));
+ else if(btn.dataset.state==='up')btn.setAttribute('aria-label',gameUI().cardUp(n,animalName(a)));
+ else btn.setAttribute('aria-label',gameUI().cardDown(n));
+ btn.setAttribute('aria-pressed',btn.dataset.state==='down'?'false':'true');
+}
+function startMemory(focusFirst){
+ matched=0;first=null;memoryLock=false;
+ memoryDeck=ANIMALS.flatMap((a,i)=>[i,i]).sort(()=>Math.random()-.5);
+ let grid=document.getElementById('mem');grid.innerHTML='';
+ memoryDeck.forEach(function(animalIndex,index){
+   let btn=document.createElement('button');
+   btn.type='button';btn.className='memcard';btn.textContent='❓';
+   btn.dataset.index=index;btn.dataset.animal=animalIndex;btn.dataset.state='down';
+   labelMemoryCard(btn);
+   btn.addEventListener('click',function(){flip(btn)});
+   btn.addEventListener('keydown',function(ev){
+     let cols=window.innerWidth<=600?3:4,delta=0;
+     if(ev.key==='ArrowRight')delta=lang==='ar'?-1:1;
+     else if(ev.key==='ArrowLeft')delta=lang==='ar'?1:-1;
+     else if(ev.key==='ArrowDown')delta=cols;
+     else if(ev.key==='ArrowUp')delta=-cols;
+     else return;
+     ev.preventDefault();
+     let cards=[...grid.querySelectorAll('.memcard')];
+     let next=cards[index+delta];if(next)next.focus();
+   });
+   grid.appendChild(btn);
+ });
+ document.getElementById('mfeed').textContent=gameUI().memoryReady;
+ if(focusFirst){let firstCard=grid.querySelector('.memcard');if(firstCard)firstCard.focus()}
+}
+function flip(card){
+ if(memoryLock||card.dataset.state!=='down')return;
+ let animal=ANIMALS[Number(card.dataset.animal)];
+ card.dataset.state='up';card.textContent=animal.e;labelMemoryCard(card);sfx('pop');
+ if(!first){first=card;return}
+ let firstCard=first;first=null;
+ if(firstCard.dataset.animal===card.dataset.animal){
+   matched++;firstCard.dataset.state='matched';card.dataset.state='matched';
+   firstCard.disabled=true;card.disabled=true;
+   labelMemoryCard(firstCard);labelMemoryCard(card);sfx('win');
+   if(matched===ANIMALS.length){
+     let earned=awardOnce('games-memory-complete',3);
+     document.getElementById('mfeed').textContent=earned?gameUI().memoryWonStars:gameUI().memoryWonAgain;
+     confetti(80);document.getElementById('memBtn').focus();
+   }else{
+     document.getElementById('mfeed').textContent=gameUI().match(animalName(animal));
+     confetti(14);
+   }
+ }else{
+   memoryLock=true;
+   document.getElementById('mfeed').textContent=gameUI().noMatch;
+   setTimeout(function(){
+     [firstCard,card].forEach(function(c){c.dataset.state='down';c.textContent='❓';labelMemoryCard(c)});
+     memoryLock=false;card.focus();
+   },900);
+ }
+}
+function onLang(){
+ let u=gameUI();
+ document.title=lang==='ar'?'ألعاب متحركة | AI Fable Forge Kids Games':'Kids Games | AI Fable Forge';
+ document.getElementById('mascotBox').innerHTML=mascotHTML();
+ let mascot=document.getElementById('mascot');if(mascot)mascot.alt=u.mascotAlt;
+ document.getElementById('g1').textContent=u.balloonTitle;
+ document.getElementById('g2').textContent=u.memoryTitle;
+ document.getElementById('balloonHelp').textContent=u.balloonHelp;
+ document.getElementById('memoryHelp').textContent=u.memoryHelp;
+ document.getElementById('startBtn').textContent=balloonPlaying||spawned?u.restart:u.start;
+ document.getElementById('memBtn').textContent=u.newMemory;
+ upd();
+ if(!balloonPlaying&&!spawned)setBalloonStatus(u.ready);
+ else if(balloonPlaying)setBalloonStatus(u.playing);
+ document.querySelectorAll('#gameArea .balloon-target').forEach(function(b){
+   b.setAttribute('aria-label',u.balloon(b.dataset.seq||''));
+ });
+ /* Preserve an in-progress memory board across a language switch; only relabel it. */
+ if(!document.querySelector('#mem .memcard'))startMemory(false);
+ else{
+   document.querySelectorAll('#mem .memcard').forEach(labelMemoryCard);
+   if(matched===ANIMALS.length)document.getElementById('mfeed').textContent=u.memoryWon;
+   else if(matched===0&&!first)document.getElementById('mfeed').textContent=u.memoryReady;
+ }
+}
+</script><script src="assets/kids-assistant.js?v=20261221d" defer></script></body></html>

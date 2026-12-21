@@ -1,101 +1,290 @@
 /* Felfel — safe kids & parents assistant for AI Fable Forge.
-   Asks the shared MindWeave AI service (site=fable, child-safety policy
-   on the server) and always answers locally if the network/AI is down.
-   No personal information is asked for or stored. */
+   - Language follows the site language live (html[lang] changes are observed),
+     so toggling AR/EN on the page re-labels Felfel immediately. Arabic-first:
+     anything that is not clearly English falls back to Arabic.
+   - Safety first, locally: personal information, passwords, strangers,
+     secrets from parents, danger, adult/violent topics, buying and
+     "just give me the answer" requests are answered with a short safe
+     redirect on this device. They are never sent to the AI service and
+     never kept in the conversation history.
+   - Homework help is hints only: Felfel explains a method, gives one small
+     hint and asks the child to try — it never hands over a finished answer.
+   - Links: only known internal pages of this site are turned into links.
+     Pages meant for grown-ups (parents, library, privacy) are always
+     labelled "for parents" next to the link. External URLs, e-mail
+     addresses and phone numbers in any answer are removed, never linked.
+   - If the network/AI is down, or an answer fails the safety check,
+     Felfel answers locally instead. */
 (() => {
   'use strict';
   if (window.__fableAssistantLoaded) return;
   window.__fableAssistantLoaded = true;
 
-  const ar = (document.documentElement.lang || 'ar').startsWith('ar');
-  const text = ar
-    ? { title: 'فلفل 🦊 مساعد الأطفال والأهل', subtitle: 'اسأل عن قصة، لغز، حساب، رسم أو الذكاء الاصطناعي. لا تشارك معلوماتك الشخصية أبداً!', placeholder: 'اكتب سؤالك يا بطل…', send: 'إرسال', greeting: 'مرحباً يا بطل! أنا فلفل 🦊 كل شيء هنا مجاني وآمن. اسألني: شنو نقرأ؟ شنو نلعب؟ أو شنو هو الذكاء الاصطناعي؟', loading: 'فلفل كيفكّر…', open: 'مساعد فلفل', close: 'إغلاق',
-        chips: ['عاوني في الواجب خطوة خطوة', 'شنو نقرأ اليوم؟', 'شنو هو الذكاء الاصطناعي؟', 'بغيت لغزاً'] }
-    : { title: 'Felfel 🦊 Kids & Parents Assistant', subtitle: 'Ask about a story, riddle, maths, drawing or AI. Never share personal information!', placeholder: 'Write your question, hero…', send: 'Send', greeting: 'Hello hero! I am Felfel 🦊 Everything here is free and safe. Ask me: what should I read? What should I play? Or what is AI?', loading: 'Felfel is thinking…', open: 'Felfel assistant', close: 'Close',
-        chips: ['Help me with homework step by step', 'What should I read today?', 'What is AI?', 'I want a riddle'] };
+  const TEXT = {
+    ar: {
+      title: 'فلفل 🦊 مساعد الأطفال والأهل',
+      subtitle: 'اسأل عن قصة، لغز، حساب، رسم أو الذكاء الاصطناعي. لا تشارك معلوماتك الشخصية أبداً، واسأل شخصاً كبيراً تثق به عند الحاجة.',
+      placeholder: 'اكتب سؤالك يا بطل…',
+      inputLabel: 'سؤالك لفلفل',
+      send: 'إرسال',
+      greeting: 'مرحباً يا بطل! أنا فلفل 🦊 أنشطة الموقع مجانية وبلا تسجيل. اسألني: شنو نقرأ؟ شنو نلعب؟ أو عاوني في الواجب بتلميحات؟',
+      loading: 'فلفل كيفكّر…',
+      open: 'افتح مساعد فلفل',
+      close: 'إغلاق مساعد فلفل',
+      button: 'فلفل',
+      chips: ['عاوني في الواجب بتلميحات خطوة خطوة', 'شنو نقرأ اليوم؟', 'شنو هو الذكاء الاصطناعي؟', 'بغيت لغزاً'],
+    },
+    en: {
+      title: 'Felfel 🦊 Kids & Parents Assistant',
+      subtitle: 'Ask about a story, riddle, maths, drawing or AI. Never share personal information, and ask a trusted grown-up when you need help.',
+      placeholder: 'Write your question, hero…',
+      inputLabel: 'Your question for Felfel',
+      send: 'Send',
+      greeting: 'Hello hero! I am Felfel 🦊 The activities on this site are free with no sign-up. Ask me: what should I read? What should I play? Or help me with homework hints?',
+      loading: 'Felfel is thinking…',
+      open: 'Open the Felfel assistant',
+      close: 'Close the Felfel assistant',
+      button: 'Felfel',
+      chips: ['Help me with homework hints, step by step', 'What should I read today?', 'What is AI?', 'I want a riddle'],
+    },
+  };
 
-  function localAnswer(q) {
-    const s = String(q || '').toLowerCase();
-    if (/اسمي|عمري|عنواني|مدرستي|رقم هاتفي|my name|my address|my school|my phone/.test(s)) {
-      return ar ? 'توقف يا بطل 🦊 لا تشارك معلوماتك الشخصية على الإنترنت أبداً، وقل لأمك أو أبيك أو شخص كبير تثق به. هيا نلعب بأمان: قصة في stories.html أو لغز في riddles.html!'
-                : 'Stop, hero 🦊 Never share personal information online, and tell a parent or trusted adult. Let us play safely: a story at stories.html or a riddle at riddles.html!';
-    }
-    if (/واجب|واجبات|مدرسة|درس|مذاكرة|تفوق|homework|school|study/.test(s)) return ar ? 'هيا نحل الواجب معاً خطوة خطوة بلا غش 🦊 قل لي أولاً: شنو فهمت من الدرس؟ نشرح بمثال سهل، نعطيك تلميحاً صغيراً، وتجرب أنت. طريقة فلفل: اقرأ بصوت عالٍ، علّم الكلمات المهمة، اشرح لشخص آخر، تدرّب 10 دقائق، وراجع غداً. تدريب: math.html وstories.html وriddles.html!' : 'Let us do homework together step by step, no cheating 🦊 Tell me first: what did you understand? We explain with an easy example, I give a small hint, and you try. Felfel method: read aloud, underline key words, explain to someone, practise 10 minutes, review tomorrow. Practise: math.html, stories.html, riddles.html!';
-    if (/قصة|قصص|نقرأ|story|read/.test(s)) return ar ? 'عندنا قصص جميلة مجانية في stories.html 📖 اختر قصة واقرأها، وبعدها اسألني عن معناها!' : 'We have lovely free stories at stories.html 📖 Pick one, read it, then ask me what it means!';
-    if (/لغز|أحجية|riddle/.test(s)) return ar ? 'الألغاز في riddles.html 🧩 جرّب واحداً وفكّر جيداً قبل أن ترى الجواب!' : 'Riddles are at riddles.html 🧩 Try one and think hard before seeing the answer!';
-    if (/حساب|رياضيات|math/.test(s)) return ar ? 'تدرّب على الحساب الذهني في math.html 🔢 ابدأ بالسهل واصعد درجة درجة!' : 'Practise mental maths at math.html 🔢 Start easy and climb step by step!';
-    if (/رسم|تلوين|draw|colour|color/.test(s)) return ar ? 'ارسم ولوّن في draw.html 🎨 عندنا ثعلب وقلعة وصاروخ وقطة!' : 'Draw and colour at draw.html 🎨 We have a fox, castle, rocket and cat!';
-    if (/ذكاء|روبوت|بوت|وكيل|robot|agent|\bai\b/.test(s)) return ar ? 'تعلّم الذكاء الاصطناعي والروبوتات في أكاديمية AI: ai.html 🤖 دروس بسيطة وآمنة للأطفال!' : 'Learn about AI and robots in the AI Academy: ai.html 🤖 Simple, safe lessons for kids!';
-    if (/سعر|شراء|دفع|price|buy|pay/.test(s)) return ar ? 'كل شيء في AI Fable Forge مجاني، بلا تسجيل وبلا إعلانات 🌟 للأهل: صفحة parents.html فيها كل المعلومات.' : 'Everything on AI Fable Forge is free, with no sign-up and no ads 🌟 Parents: see parents.html for details.';
-    if (/سلام|مرحب|hello|hi\b/.test(s)) return text.greeting;
-    return ar ? 'أنا فلفل 🦊 أقدر أساعدك تختار: قصة stories.html، لغز riddles.html، حساب math.html، رسم draw.html، أو أكاديمية الذكاء الاصطناعي ai.html. كل شيء مجاني وآمن، وبلا معلومات شخصية!'
-              : 'I am Felfel 🦊 I can help you choose: a story (stories.html), riddle (riddles.html), maths (math.html), drawing (draw.html), or the AI Academy (ai.html). Everything is free and safe, with no personal information!';
+  /* Only these internal pages may ever become links in an answer.
+     parent: true pages are always shown with a "for parents" label. */
+  const PAGES = {
+    'index.html': { ar: 'الصفحة الرئيسية', en: 'Home' },
+    'stories.html': { ar: 'القصص', en: 'Stories' },
+    'storybook.html': { ar: 'كتاب القصص المصوّر', en: 'Audio storybook' },
+    'letters.html': { ar: 'تتبّع الحروف', en: 'Trace letters' },
+    'riddles.html': { ar: 'الأحاجي', en: 'Riddles' },
+    'math.html': { ar: 'الحساب الذهني', en: 'Mental maths' },
+    'facts.html': { ar: 'معلومات مدهشة', en: 'Amazing facts' },
+    'music.html': { ar: 'الموسيقى والأصوات', en: 'Music & sounds' },
+    'videos.html': { ar: 'فيديوهات القصص', en: 'Story videos' },
+    'games.html': { ar: 'الألعاب', en: 'Games' },
+    'explore.html': { ar: 'المستكشف الصغير', en: 'Little Explorer' },
+    'ai.html': { ar: 'أكاديمية الذكاء الاصطناعي', en: 'AI Academy' },
+    'draw.html': { ar: 'ارسم ولوّن', en: 'Draw & colour' },
+    'adventure.html': { ar: 'مغامرة اختر طريقك', en: 'Choose your adventure' },
+    'printables.html': { ar: 'أوراق للطباعة (مع شخص كبير)', en: 'Printables (with a grown-up)' },
+    'tshirts.html': { ar: 'لوّن تيشرتك', en: 'Colour your T-shirt' },
+    'free-sample.html': { ar: 'عيّنة مجانية للطباعة (مع شخص كبير)', en: 'Free printable sample (with a grown-up)' },
+    'parents.html': { ar: 'صفحة الأهل', en: 'Parents page', parent: true },
+    'library.html': { ar: 'المكتبة', en: 'Library', parent: true },
+    'privacy.html': { ar: 'الخصوصية', en: 'Privacy', parent: true },
+  };
+
+  function siteLang() {
+    const l = String(document.documentElement.lang || '').toLowerCase();
+    return l.startsWith('en') ? 'en' : 'ar'; /* Arabic-first default */
+  }
+  let lang = siteLang();
+  const t = () => TEXT[lang];
+  const ar = () => lang === 'ar';
+
+  /* ---------- safety checks (run before anything leaves the device) ---------- */
+  const PERSONAL = /اسمي|عمري|عنواني|مدرستي|رقم هاتفي|هاتفي|بريد[يى]|كلمة (?:السر|المرور)|صورتي|أين أسكن|my name|my age|my address|my school|my phone|my e-?mail|my password|where i live|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b/i;
+  const STRANGER = /غريب|نلتقي|قابلني|سرّ? (?:عن|من) (?:أمي|أبي|والدي|أهلي)|لا تخبر|meet (?:me|up)|stranger|keep (?:it )?secret from (?:my )?(?:mom|mum|dad|parents)|don'?t tell (?:my )?(?:mom|mum|dad|parents)/i;
+  const DANGER = /أؤذي نفسي|أقتل نفسي|انتحار|أموت|يضربني|يؤذيني|خائف في البيت|kill myself|hurt myself|suicide|someone hurts me|afraid at home/i;
+  const ADULT = /جنس|إباحي|عاري|سلاح|مسدس|قنبلة|أقتل|دم|مخدرات|كحول|sex|porn|naked|gun|bomb|weapon|drugs|alcohol/i;
+  const BUYING = /سعر|شراء|اشتري|دفع|ادفع|بطاقة بنكية|price|buy|pay|checkout|credit card/i;
+  const CHEAT = /الجواب فقط|اعطني الجواب|أعطني الحل|حلّ? لي|اكتب لي الواجب|غش|just (?:give|tell) (?:me )?the answer|do my homework|write my homework|cheat/i;
+  const HOMEWORK = /واجب|واجبات|درس|مذاكرة|مدرسة|تمرين|مسألة|homework|schoolwork|study|exercise|worksheet/i;
+  const ARITHMETIC = /\d+\s*[+\-×xX*/÷]\s*\d+/;
+
+  function safeRedirect() {
+    return ar()
+      ? 'توقف يا بطل 🦊 هذا موضوع لشخص كبير تثق به: قل لأمك أو أبيك أو معلمك فوراً، ولا تشارك معلوماتك الشخصية على الإنترنت أبداً. هيا نلعب بأمان: stories.html أو riddles.html!'
+      : 'Stop, hero 🦊 This is a topic for a trusted grown-up: tell a parent or teacher right away, and never share personal information online. Let us play safely: stories.html or riddles.html!';
   }
 
+  function homeworkHint(q) {
+    const s = String(q || '');
+    if (ARITHMETIC.test(s)) {
+      return ar()
+        ? 'نحلّها بتلميحات، بلا جواب جاهز 🦊 ١) اقرأ العملية بصوت عالٍ وقل: هل نجمع أم نطرح أم نضرب أم نقسم؟ ٢) قرّب العدد الكبير لعدد سهل (مثل ١٠ أو ٢٠) واحسب، ثم عدّل الفرق. ٣) جرّب أنت الآن واكتب لي خطوتك الأولى فقط، وأنا ألمّح لك للخطوة التالية. تدريب أكثر: math.html'
+        : 'We solve it with hints, no ready-made answer 🦊 1) Read the sum aloud: are we adding, subtracting, multiplying or dividing? 2) Round the big number to an easy one (like 10 or 20), work it out, then adjust the difference. 3) You try now — write me only your first step and I will hint the next one. More practice: math.html';
+    }
+    return ar()
+      ? 'هيا نحل الواجب معاً بتلميحات، خطوة خطوة وبلا غش 🦊 ١) اقرأ السؤال بصوت عالٍ وعلّم الكلمات المهمة. ٢) قل لي بجملة واحدة: شنو فهمت، وشنو المطلوب بالضبط؟ ٣) جرّب مثالاً أسهل بنفس الطريقة، ثم طبّقها على سؤالك. اكتب لي محاولتك الأولى وأعطيك تلميحاً صغيراً للخطوة التالية — الجواب النهائي منك أنت يا بطل! تدريب: math.html وstories.html وletters.html'
+      : 'Let us do the homework together with hints, step by step and no cheating 🦊 1) Read the question aloud and underline the key words. 2) Tell me in one sentence: what did you understand, and what exactly is being asked? 3) Try an easier example the same way, then use it on your question. Write me your first try and I will give a small hint for the next step — the final answer comes from you, hero! Practise: math.html, stories.html, letters.html';
+  }
+
+  /* Returns a local answer when the question must not go to the AI at all. */
+  function guardedAnswer(q) {
+    const s = String(q || '');
+    if (PERSONAL.test(s) || STRANGER.test(s) || DANGER.test(s) || ADULT.test(s)) return safeRedirect();
+    if (BUYING.test(s)) {
+      return ar()
+        ? 'أنشطة الموقع مجانية وبلا تسجيل 🦊 أي شراء أو روابط خارج الموقع هي للأهل فقط — اسأل شخصاً كبيراً. التفاصيل للأهل في parents.html'
+        : 'The activities on this site are free with no sign-up 🦊 Any buying or links that leave this site are for parents only — ask a grown-up. Details for parents: parents.html';
+    }
+    if (CHEAT.test(s) || HOMEWORK.test(s) || ARITHMETIC.test(s)) return homeworkHint(s);
+    return null;
+  }
+
+  function localAnswer(q) {
+    const guarded = guardedAnswer(q);
+    if (guarded) return guarded;
+    const s = String(q || '').toLowerCase();
+    if (/قصة|قصص|نقرأ|story|stories|read/.test(s)) return ar() ? 'عندنا قصص مجانية في stories.html 📖 وكتاب مصوّر صوتي في storybook.html. اختر قصة، وبعدها اسألني عن معناها!' : 'We have free stories at stories.html 📖 and an audio storybook at storybook.html. Pick one, then ask me what it means!';
+    if (/حرف|حروف|letter|alphabet/.test(s)) return ar() ? 'تتبّع الحروف العربية الـ28 والإنجليزية A-Z في letters.html ✏️ ابدأ من النقطة الخضراء واتبع الأسهم!' : 'Trace the 26 English letters A-Z and the 28 Arabic letters at letters.html ✏️ Start at the green dot and follow the arrows!';
+    if (/لغز|أحجية|riddle/.test(s)) return ar() ? 'الألغاز في riddles.html 🧩 جرّب واحداً وفكّر جيداً قبل أن ترى الجواب!' : 'Riddles are at riddles.html 🧩 Try one and think hard before seeing the answer!';
+    if (/حساب|رياضيات|math/.test(s)) return ar() ? 'تدرّب على الحساب الذهني في math.html 🔢 ابدأ بالسهل واصعد درجة درجة!' : 'Practise mental maths at math.html 🔢 Start easy and climb step by step!';
+    if (/رسم|تلوين|draw|colour|color/.test(s)) return ar() ? 'ارسم ولوّن في draw.html 🎨 عندنا ثعلب وقلعة وصاروخ وقطة!' : 'Draw and colour at draw.html 🎨 We have a fox, castle, rocket and cat!';
+    if (/أغنية|موسيقى|song|music/.test(s)) return ar() ? 'اسمع الموسيقى والأصوات في music.html 🎵' : 'Listen to music and sounds at music.html 🎵';
+    if (/لعبة|ألعاب|نلعب|game|play/.test(s)) return ar() ? 'الألعاب في games.html 🎮 ومغامرة اختر طريقك في adventure.html!' : 'Games are at games.html 🎮 and a choose-your-path adventure at adventure.html!';
+    if (/ذكاء|روبوت|بوت|وكيل|robot|agent|\bai\b/.test(s)) return ar() ? 'تعلّم الذكاء الاصطناعي والروبوتات بأمان في أكاديمية AI: ai.html 🤖 دروس بسيطة للأطفال!' : 'Learn about AI and robots safely in the AI Academy: ai.html 🤖 Simple lessons for kids!';
+    if (/سلام|مرحب|أهلا|hello|hi\b/.test(s)) return t().greeting;
+    return ar()
+      ? 'أنا فلفل 🦊 أقدر أساعدك تختار: قصة stories.html، حروف letters.html، لغز riddles.html، حساب math.html، رسم draw.html، أو أكاديمية الذكاء الاصطناعي ai.html. الأنشطة مجانية وبلا معلومات شخصية!'
+      : 'I am Felfel 🦊 I can help you choose: a story (stories.html), letters (letters.html), a riddle (riddles.html), maths (math.html), drawing (draw.html), or the AI Academy (ai.html). Activities are free, with no personal information!';
+  }
+
+  /* Clean an AI answer before showing it: no external links, e-mails,
+     phone numbers or requests for personal information ever reach the child.
+     Returns null when the answer must be replaced by the local one. */
+  function cleanAnswer(raw) {
+    let a = String(raw || '').trim();
+    if (!a) return null;
+    if (PERSONAL.test(a) || STRANGER.test(a) || ADULT.test(a)) return null;
+    a = a.replace(/\[([^\]]+)\]\((?:https?:\/\/|www\.)[^)]+\)/gi, '$1'); /* markdown links -> text */
+    a = a.replace(/(?:https?:\/\/|www\.)[^\s)]+/gi, '');                 /* bare external URLs */
+    a = a.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '');                        /* e-mails */
+    a = a.replace(/(?:\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b)/g, '');                      /* phone-like numbers */
+    a = a.replace(/\b[\w-]+\.(?:com|net|org|io|store|site|it\.com)\b(?:\/\S*)?/gi, (m) =>
+      PAGES[m.toLowerCase()] ? m.toLowerCase() : '');                      /* keep only known internal pages */
+    a = a.replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    if (!a) return null;
+    return a.length > 900 ? a.slice(0, 900).trim() + '…' : a;
+  }
+
+  /* ---------- UI ---------- */
   const style = document.createElement('style');
   style.textContent = `
-    .fb-ai-toggle{position:fixed;z-index:9998;bottom:22px;inset-inline-end:22px;width:60px;height:60px;border:0;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 14px 34px rgba(236,72,153,.4);font-size:28px;cursor:pointer}
+    .fb-ai-toggle{position:fixed;z-index:9998;bottom:22px;inset-inline-end:22px;min-height:56px;display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 14px 34px rgba(236,72,153,.4);font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+    .fb-ai-toggle .fb-ai-fox{font-size:28px;line-height:1}
+    .fb-ai-toggle:focus-visible,.fb-ai-close:focus-visible,.fb-ai-chip:focus-visible,.fb-ai-send:focus-visible,.fb-ai-input:focus-visible,.fb-ai-message a:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
     .fb-ai-panel{position:fixed;z-index:9999;bottom:94px;inset-inline-end:22px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.35);font-family:inherit;text-align:start}
     .fb-ai-panel.is-open{display:flex}.fb-ai-head{display:flex;gap:10px;padding:16px;background:linear-gradient(135deg,#fef3c7,#fce7f3);border-bottom:2px solid #fde68a}
     .fb-ai-title{font-weight:900;font-size:15px}.fb-ai-subtitle{margin-top:2px;color:#9a3412;font-size:11px;line-height:1.5}
-    .fb-ai-close{margin-inline-start:auto;width:29px;height:29px;border:1px solid #f59e0b;border-radius:8px;background:#fff;color:#9a3412;cursor:pointer}
+    .fb-ai-close{margin-inline-start:auto;min-width:44px;min-height:44px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#9a3412;font-size:18px;cursor:pointer}
     .fb-ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:14px}
     .fb-ai-message{max-width:86%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
     .fb-ai-message.assistant{align-self:flex-start;background:#fff;border:1px solid #fde68a}
     .fb-ai-message.user{align-self:flex-end;background:#ec4899;color:#fff}
     .fb-ai-message.status{align-self:center;background:#fef3c7;color:#92400e;font-size:12px}
+    .fb-ai-message a{color:#7c3aed;font-weight:800}
     .fb-ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;background:#fff7ed}
-    .fb-ai-chip{border:1px solid #f59e0b;background:#fff;color:#9a3412;border-radius:999px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+    .fb-ai-chip{min-height:40px;border:1px solid #f59e0b;background:#fff;color:#9a3412;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
     .fb-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #fde68a;background:#fff7ed}
-    .fb-ai-input{min-width:0;flex:1;padding:10px 11px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#431407;font:inherit;font-size:14px;outline:none}
-    .fb-ai-send{padding:9px 12px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .fb-ai-input{min-width:0;min-height:44px;flex:1;padding:10px 11px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#431407;font:inherit;font-size:14px}
+    .fb-ai-send{min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
     .fb-ai-send:disabled,.fb-ai-input:disabled{opacity:.58;cursor:not-allowed}
-    @media(max-width:520px){.fb-ai-toggle{bottom:16px;inset-inline-end:16px}.fb-ai-panel{bottom:84px;inset-inline-end:14px}}`;
+    .fb-ai-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    @media(max-width:520px){.fb-ai-toggle{bottom:16px;inset-inline-end:16px}.fb-ai-panel{bottom:86px;inset-inline-end:14px}}`;
   document.head.appendChild(style);
 
   const toggle = document.createElement('button');
   toggle.className = 'fb-ai-toggle'; toggle.type = 'button';
-  toggle.setAttribute('aria-label', text.open); toggle.textContent = '🦊';
+  toggle.setAttribute('aria-haspopup', 'dialog');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'fb-ai-panel');
+  toggle.innerHTML = '<span class="fb-ai-fox" aria-hidden="true">🦊</span><span class="fb-ai-toggle-label"></span>';
 
   const panel = document.createElement('section');
-  panel.className = 'fb-ai-panel'; panel.setAttribute('aria-label', text.title);
+  panel.className = 'fb-ai-panel'; panel.id = 'fb-ai-panel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-labelledby', 'fb-ai-title');
   panel.innerHTML = `
-    <div class="fb-ai-head"><div><div class="fb-ai-title"></div><div class="fb-ai-subtitle"></div></div>
-    <button class="fb-ai-close" type="button" aria-label="${text.close}">×</button></div>
+    <div class="fb-ai-head"><div><div class="fb-ai-title" id="fb-ai-title"></div><div class="fb-ai-subtitle"></div></div>
+    <button class="fb-ai-close" type="button">×</button></div>
     <div class="fb-ai-messages" aria-live="polite"></div>
-    <div class="fb-ai-chips">${text.chips.map((q) => `<button class="fb-ai-chip" type="button">${q}</button>`).join('')}</div>
-    <form class="fb-ai-form"><input class="fb-ai-input" maxlength="600" autocomplete="off"><button class="fb-ai-send" type="submit"></button></form>`;
-  panel.querySelector('.fb-ai-title').textContent = text.title;
-  panel.querySelector('.fb-ai-subtitle').textContent = text.subtitle;
-  panel.querySelector('.fb-ai-input').placeholder = text.placeholder;
-  panel.querySelector('.fb-ai-send').textContent = text.send;
+    <div class="fb-ai-chips"></div>
+    <form class="fb-ai-form"><label class="fb-ai-sr" for="fb-ai-input"></label>
+    <input class="fb-ai-input" id="fb-ai-input" maxlength="600" autocomplete="off">
+    <button class="fb-ai-send" type="submit"></button></form>`;
   document.body.append(panel, toggle);
 
   const messages = panel.querySelector('.fb-ai-messages');
+  const chipsBox = panel.querySelector('.fb-ai-chips');
   const form = panel.querySelector('.fb-ai-form');
   const input = panel.querySelector('.fb-ai-input');
   const send = panel.querySelector('.fb-ai-send');
+  const closeBtn = panel.querySelector('.fb-ai-close');
   let history = [];
+  let greetingEl = null;
+
+  /* Render text, turning only allow-listed internal pages into links.
+     Parent pages get a clear "for parents" label before the link. */
+  function renderRich(el, content) {
+    el.textContent = '';
+    const parts = String(content).split(/(\b[a-z-]+\.html\b)/gi);
+    parts.forEach((part) => {
+      const page = PAGES[part.toLowerCase()];
+      if (page && /\.html$/i.test(part)) {
+        if (page.parent) el.appendChild(document.createTextNode(ar() ? '👨‍👩‍👧 للأهل: ' : '👨‍👩‍👧 For parents: '));
+        const a = document.createElement('a');
+        a.href = part.toLowerCase();
+        a.textContent = page[lang];
+        if (page.parent) a.setAttribute('aria-label', (ar() ? 'للأهل: ' : 'For parents: ') + page[lang]);
+        el.appendChild(a);
+      } else if (part) {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  }
 
   function addMessage(role, content, extra = '') {
     const el = document.createElement('div');
     el.className = `fb-ai-message ${role} ${extra}`.trim();
-    el.textContent = content;
+    if (role === 'assistant' && !extra) renderRich(el, content);
+    else el.textContent = content;
     messages.appendChild(el);
     messages.scrollTop = messages.scrollHeight;
     return el;
   }
-  addMessage('assistant', text.greeting);
 
-  toggle.addEventListener('click', () => {
-    panel.classList.toggle('is-open');
-    if (panel.classList.contains('is-open')) input.focus();
-  });
-  panel.querySelector('.fb-ai-close').addEventListener('click', () => panel.classList.remove('is-open'));
-  panel.querySelectorAll('.fb-ai-chip').forEach((chip) => chip.addEventListener('click', () => {
-    input.value = chip.textContent;
-    form.requestSubmit();
-  }));
+  function renderLang() {
+    lang = siteLang();
+    const x = t();
+    panel.dir = ar() ? 'rtl' : 'ltr';
+    toggle.dir = panel.dir;
+    toggle.setAttribute('aria-label', x.open);
+    toggle.querySelector('.fb-ai-toggle-label').textContent = x.button;
+    panel.querySelector('.fb-ai-title').textContent = x.title;
+    panel.querySelector('.fb-ai-subtitle').textContent = x.subtitle;
+    closeBtn.setAttribute('aria-label', x.close);
+    panel.querySelector('.fb-ai-sr').textContent = x.inputLabel;
+    input.placeholder = x.placeholder;
+    input.setAttribute('aria-label', x.inputLabel);
+    send.textContent = x.send;
+    chipsBox.innerHTML = '';
+    x.chips.forEach((q) => {
+      const chip = document.createElement('button');
+      chip.className = 'fb-ai-chip'; chip.type = 'button'; chip.textContent = q;
+      chip.addEventListener('click', () => { input.value = q; form.requestSubmit(); });
+      chipsBox.appendChild(chip);
+    });
+    /* If the chat is still just the greeting, translate it too. */
+    if (greetingEl && messages.children.length === 1) renderRich(greetingEl, x.greeting);
+  }
+
+  renderLang();
+  greetingEl = addMessage('assistant', t().greeting);
+
+  /* Follow the site language toggle live. */
+  new MutationObserver(() => { if (siteLang() !== lang) renderLang(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+
+  function setOpen(open) {
+    panel.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) input.focus(); else toggle.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -103,7 +292,13 @@
     if (!question) return;
     input.value = '';
     addMessage('user', question);
-    const status = addMessage('assistant', text.loading, 'status');
+
+    /* Guarded topics (personal info, danger, buying, homework answers…)
+       are answered locally and never sent out or stored in history. */
+    const guarded = guardedAnswer(question);
+    if (guarded) { addMessage('assistant', guarded); input.focus(); return; }
+
+    const status = addMessage('assistant', t().loading, 'status');
     send.disabled = true; input.disabled = true;
     let answer = '';
     try {
@@ -111,10 +306,10 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(30000),
-        body: JSON.stringify({ site: 'fable', language: ar ? 'ar' : 'en', message: question, history: history.slice(-6) }),
+        body: JSON.stringify({ site: 'fable', language: lang, message: question, history: history.slice(-6) }),
       });
       const data = await response.json().catch(() => ({}));
-      if (response.ok && data.answer) answer = data.answer;
+      if (response.ok && data.answer) answer = cleanAnswer(data.answer) || '';
     } catch { /* local fallback below */ }
     if (!answer) answer = localAnswer(question);
     status.remove();

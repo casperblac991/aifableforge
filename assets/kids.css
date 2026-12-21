@@ -90,3 +90,15 @@ a,button,input,select,.tile,.quest{min-height:48px}
  main{padding:10px 12px}main .card:first-child{margin-top:6px}
 }
 @media (min-width:821px) and (max-width:1100px){header,main,footer{max-width:900px}h1{font-size:2rem}}
+
+/* Live-fix 2026-12-21: compact header all sizes, decorations never overlap targets */
+header{padding:12px 18px 4px}header h1{font-size:1.7rem;max-width:78%}header .tag{font-size:.95rem;margin:.2em 0}
+header nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}header nav::-webkit-scrollbar{display:none}
+header nav a{flex:0 0 auto;white-space:nowrap}
+.floaters{z-index:0;opacity:.35}.floaters span{font-size:22px}
+main,header,footer{z-index:2}
+[dir=rtl] .ltr,[dir=ltr] .rtl{unicode-bidi:isolate}
+button:disabled{opacity:.55;cursor:default}
+.memcard[aria-pressed=true]{outline:4px solid var(--gold)}
+.balloon{background:none;border:0;padding:0;line-height:1;z-index:3}
+@media(max-width:820px){header h1{font-size:1.05rem}.floaters{display:none}}

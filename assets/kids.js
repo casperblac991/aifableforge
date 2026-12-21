@@ -14,11 +14,13 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 document.querySelectorAll('[data-tph]').forEach(e=>e.placeholder=t(e.dataset.tph));
 let b=document.getElementById('langBtn');if(b)b.textContent=lang==='ar'?'🇬🇧 English':'🇸🇦 العربية';
-if(window.onLang)onLang();}
+syncStars();if(window.onLang)onLang();}
 function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);applyLang();}
 function stars(){return lsNum('aff-stars')}
+function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key))return false;a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);return true}
+function syncStars(){let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();document.querySelectorAll('[data-stars]').forEach(x=>x.textContent=stars())}
 function addStar(n=1){lsSet('aff-stars',stars()+(isFinite(n)?n:1));let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();}
-function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()"></button><h1 data-t="brand"></h1><p class="tag" data-t="tag"></p><span class="stars" id="stars">⭐ ${stars()}</span> <span data-t="stars"></span><nav>
+function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()"></button><h1 data-t="brand"></h1><p class="tag" data-t="tag"></p><span class="stars" id="stars" aria-live="polite">⭐ ${stars()}</span> <span data-t="stars"></span><nav>
 <a href="index.html" data-t="home"></a><a href="stories.html" data-t="stories"></a><a href="storybook.html" data-t="storybook"></a><a href="riddles.html" data-t="riddles"></a><a href="math.html" data-t="math"></a><a href="facts.html" data-t="facts"></a><a href="music.html" data-t="music"></a><a href="videos.html" data-t="videos"></a><a href="games.html">🎮 <span data-t="games"></span></a><a href="explore.html" data-t="explore"></a><a href="ai.html" data-t="ai"></a><a href="draw.html" data-t="draw"></a><a href="adventure.html" data-t="adventure"></a><a href="letters.html" data-t="letters"></a><a href="library.html" data-t="library"></a><a href="printables.html" data-t="print"></a><a href="tshirts.html" data-t="tshirts"></a><a href="parents.html" data-t="parents"></a><a href="free-sample.html" data-t="sample"></a></nav></header>`)}
 function footer(){document.write(`<footer><p data-t="parent"></p><p><a href="printables.html" data-t="footPrint"></a> · <a href="adventure.html" data-t="footAdv"></a></p><p><span data-t="footParents"></span>: <a href="https://aidreamweaver.store" rel="noopener">Weaver</a> · <a href="https://neo-pulse-hub.it.com" rel="noopener">NEO</a> · <a href="https://mindweave.store" rel="noopener">MindWeave</a></p></footer>`)}
 // Consistent illustrated scene (same characters/style, varied crops)
@@ -30,7 +32,7 @@ document.addEventListener('DOMContentLoaded',applyLang);
 let AC;function tone(f,d=.15,type='sine',v=.18){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function sfx(n){if(n==='pop'){tone(520,.12,'square');setTimeout(()=>tone(880,.15),70)}else if(n==='win'){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*130))}else if(n==='star'){tone(1318,.3,'triangle')}else tone(440,.1)}
 function confetti(n=70){const em=['🎉','⭐','🎈','🌟','🎊','💫'];for(let i=0;i<n;i++){let s=document.createElement('span');s.className='confetti';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*26)+'px';s.style.animationDuration=(2+Math.random()*2.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4800)}sfx('win')}
-const _addStar=addStar;addStar=function(n=1){_addStar(n);touchStreak();lsSet('aff-acts',lsNum('aff-acts')+1);lsSet('aff-lastact',new Date().toLocaleString());sfx('star');if(stars()>0&&stars()%5===0)confetti(50)};
+const _addStar=addStar;addStar=function(n=1){_addStar(n);touchStreak();lsSet('aff-acts',lsNum('aff-acts')+1);lsSet('aff-lastact',new Date().toLocaleString());sfx('star');syncStars();if(stars()>0&&stars()%10===0)confetti(50)};
 function level(){let s=stars();return s>=50?5:s>=30?4:s>=15?3:s>=5?2:1}
 function daySeed(){let d=new Date();return d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate()}
 function dailyPick(arr){return arr[daySeed()%arr.length]}
@@ -42,8 +44,8 @@ const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط ع
 function mascotHTML(){return `<div style="text-align:center"><img class="mascot" id="mascot" src="images/hero.svg" alt="Pepper the Fox" onclick="mascotTap()" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
 <div class="progressbar" style="max-width:460px;margin:10px auto"><div style="width:${Math.min(100,stars()%50*2)}%"></div></div>
 <p>⭐ ${stars()} · ${lang==='ar'?'المستوى':'Level'} ${level()} · 🔥 ${streak()} ${lang==='ar'?'أيام متتالية':'day streak'}</p></div>`}
-function mascotTap(){sfx('pop');let b=document.getElementById('bubble');b.textContent=MASCOT_SAY[lang][Math.floor(Math.random()*MASCOT_SAY[lang].length)];b.style.animation='none';void b.offsetWidth;b.style.animation='popIn .5s';confetti(18)}
-function floaters(){let d=document.createElement('div');d.className='floaters';const em=['🎈','⭐','🦋','🌈','☁️','🫧','🎵'];for(let i=0;i<16;i++){let s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*96+'vw';s.style.animationDuration=(11+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*14)+'s';d.appendChild(s)}document.body.appendChild(d)}
+function mascotTap(){sfx('pop');let b=document.getElementById('bubble');b.textContent=MASCOT_SAY[lang][Math.floor(Math.random()*MASCOT_SAY[lang].length)];b.style.animation='none';void b.offsetWidth;b.style.animation='popIn .5s'}
+function floaters(){let d=document.createElement('div');d.className='floaters';d.setAttribute('aria-hidden','true');const em=['🎈','⭐','🦋','🌈','☁️','🫧','🎵'];for(let i=0;i<6;i++){let s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*96+'vw';s.style.animationDuration=(11+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*14)+'s';d.appendChild(s)}document.body.appendChild(d)}
 document.addEventListener('DOMContentLoaded',floaters);
 // character voices
 const VOICES={fox:{pitch:1.4,rate:.95},owl:{pitch:.8,rate:.8},bunny:{pitch:1.7,rate:1.05},bear:{pitch:.55,rate:.78}};
@@ -57,7 +59,7 @@ let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isA
 return `<h2>${t('quest')}</h2>`+items.map((it,i)=>`<label class="quest ${done.includes(i)?'done':''}"><input type="checkbox" ${done.includes(i)?'checked':''} onchange="questDone(${i},this.checked)"> <a href="${it[1]}">${it[0]}</a></label>`).join('')+
 `<p>${done.length}/3 ${lang==='ar'?'أنجزت اليوم':'done today'} ${done.length===3?'🏆':''}</p>`}
 function questDone(i,on){let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];
-if(on&&!done.includes(i)){done.push(i);addStar(2);if(done.length===3)confetti(90)}if(!on)done=done.filter(x=>x!==i);
+if(on&&!done.includes(i)){done.push(i);awardOnce(key+'-'+i,2);if(done.length===3)confetti(90)}if(!on)done=done.filter(x=>x!==i);
 lsSet(key,JSON.stringify(done));let e=document.getElementById('quest');if(e)e.innerHTML=questHTML()}
 const BADGES=[[5,"🌱","البداية","First steps"],[15,"⭐","نجم صاعد","Rising star"],[30,"🏅","بطل القصص","Story hero"],[50,"👑","ملك المغامرات","Adventure king"],[100,"🚀","أسطورة","Legend"]];
 function badgesHTML(){return `<h2>${t('badges')}</h2><div class="grid">`+BADGES.map(b=>{let ok=stars()>=b[0];
@@ -65,7 +67,7 @@ return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
 return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221b',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221d',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
 // ===== ENRICH: every page gets multiple useful sections =====
@@ -77,7 +79,7 @@ let quests=ar?['اقرأ قصة وارسم بطلها','عدّ 10 أشياء ح�
 let d=document.createElement('section');d.id='enrich';d.className='card';
 d.innerHTML=`<h2>${ar?'🌟 المزيد لاستكشافه':'🌟 More to explore'}</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${picks.map(f=>`<a href="${f[0]}" style="text-decoration:none"><button style="width:100%;height:100%">${f[1]} ${ar?f[2]:f[3]}</button></a>`).join('')}</div>
-<p class="story">🎯 <b>${ar?'تحدي اليوم':'Today challenge'}:</b> ${dailyPick(quests)} <button onclick="addStar(2);confetti(40)">${ar?'أنجزته ⭐':'Done ⭐'}</button></p>
+<p class="story">🎯 <b>${ar?'تحدي اليوم':'Today challenge'}:</b> ${dailyPick(quests)} <button onclick="if(awardOnce('challenge-'+new Date().toDateString(),2))confetti(40);this.disabled=true">${ar?'أنجزته ⭐':'Done ⭐'}</button></p>
 <p class="story">🖨️ ${ar?'ورقة طباعة اليوم جاهزة بلا شاشة':'Today printable is ready, screen-free'}: <a href="printables.html">${ar?'اطبع الآن':'Print now'}</a> · 🗺️ <a href="adventure.html">${ar?'ابدأ مغامرة جديدة':'Start a new adventure'}</a></p>`;
 main.appendChild(d)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(enrichPage,50));

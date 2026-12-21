@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوّن تيشرتك | Color Your T-Shirt — AI Fable Forge Kids</title><meta name="description" content="Original AI-generated designs: color kids t-shirts for boys and girls free Arabic English — AI Fable Forge. Preview, customize, print your design.">
 <link rel="canonical" href="https://aifableforge.site/tshirts.html">
-<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221d"><script src="assets/kids.js?v=20261221d"></script>
 <script src="assets/consent.js"></script>
 <style>.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.row button{font-size:1.05rem}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0004;cursor:pointer;padding:0}
@@ -48,8 +48,8 @@ ${ART[KEYS[who][di]]}
 ${name?`<text x="200" y="300" font-size="28" font-weight="bold" fill="${ink}" text-anchor="middle">⭐ ${name} ⭐</text>`:''}
 </svg><p style="color:#111;font-size:1.2rem">${ar?'المقاس':'Size'}: <b>${document.getElementById('size').value}</b> · ${who==='boys'?(ar?'أولاد':'Boys'):(ar?'بنات':'Girls')}</p>`}
 function pickWho(w){who=w;di=0;onLang()}
-function randomize(){di=Math.floor(Math.random()*6);shirt=SHIRTS[Math.floor(Math.random()*SHIRTS.length)];ink=INKS[Math.floor(Math.random()*INKS.length)];onLang();addStar()}
-function saveDesign(){addStar(2);confetti(50);alert(lang==='ar'?'🎉 تصميمك جاهز! اطبعه أو صوّره. الإنتاج الحقيقي قريباً للأهل.':'🎉 Your design is ready! Print or screenshot it. Real production coming soon for parents.')}
+function randomize(){di=Math.floor(Math.random()*6);shirt=SHIRTS[Math.floor(Math.random()*SHIRTS.length)];ink=INKS[Math.floor(Math.random()*INKS.length)];onLang()}
+function saveDesign(){awardOnce('tshirt-'+di+'-'+shirt+'-'+ink,2);confetti(50);alert(lang==='ar'?'🎉 تصميمك جاهز! اطبعه أو صوّره. الإنتاج الحقيقي قريباً للأهل.':'🎉 Your design is ready! Print or screenshot it. Real production coming soon for parents.')}
 function onLang(){let ar=lang==='ar';
 document.getElementById('title').textContent=ar?'👕 لوّن تيشرتك':'👕 Color Your T-Shirt';
 document.getElementById('intro').textContent=ar?'اختر أولاد أو بنات، اختر التصميم ولون التيشرت والحبر، واكتب اسمك — وشاهد تيشرتك فوراً!':'Choose boys or girls, pick a design, shirt and ink colors, add your name — and see your t-shirt instantly!';
@@ -69,4 +69,4 @@ document.getElementById('note').textContent=ar?'👨‍👩‍👧 للأهل: �
 render()}
 document.getElementById('kidName').addEventListener('input',render);
 document.getElementById('size').addEventListener('change',render);
-</script><script src="assets/kids-assistant.js?v=20261219" defer></script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261221d" defer></script></body></html>

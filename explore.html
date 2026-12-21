@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المستكشف الصغير | Little Explorer — AI Fable Forge</title><meta name="description" content="حروف تنطق، صور مخفية، حيوانات، مشاعر، تزيين فلفل وقصة+حقيقة — phonics, hidden pictures, animals, feelings, dress-up and story+fact pairs, free Arabic & English.">
 <link rel="canonical" href="https://aifableforge.site/explore.html">
-<link rel="stylesheet" href="assets/kids.css"><script src="assets/kids.js"></script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221d"><script src="assets/kids.js?v=20261221d"></script>
 <style>
 .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px}
 .letter{font-size:2.4rem;font-weight:900;padding:16px 0;border-radius:18px;text-align:center;cursor:pointer;color:#02131c;transition:.2s}
@@ -46,11 +46,11 @@ function newHidden(){let scene=['🌳','🌸','🦋','☁️','🌈','🍄','�
 document.getElementById('pHidden').textContent=lang==='ar'?'ابحث عن الثعلب فلفل واضغط عليه:':'Find Pepper the fox and tap him:';
 document.getElementById('hiddenFb').textContent='';
 document.getElementById('hiddenScene').innerHTML=scene.map(e=>`<span onclick="tapHidden(this,'${e}')">${e}</span>`).join(' ')}
-function tapHidden(el,e){let fb=document.getElementById('hiddenFb');if(e===hiddenTarget){el.classList.add('found');fb.textContent=t('correct');addStar(1);confetti(40)}else{fb.textContent=lang==='ar'?'حاول مرة أخرى 👀':'Try again 👀';sfx('pop')}}
+function tapHidden(el,e){let fb=document.getElementById('hiddenFb');if(e===hiddenTarget){el.classList.add('found');fb.textContent=t('correct');awardOnce('explore-hidden-'+hiddenTarget,1);confetti(40)}else{fb.textContent=lang==='ar'?'حاول مرة أخرى 👀':'Try again 👀';sfx('pop')}}
 function renderAnimals(){document.getElementById('animals').innerHTML=ANIMALS.map((a,i)=>`<div class="tile" onclick="tapAnimal(${i})"><div style="font-size:3rem">${a[0]}</div><h3>${lang==='ar'?a[1]:a[2]}</h3></div>`).join('')}
 function tapAnimal(i){let a=ANIMALS[i],name=lang==='ar'?a[1]:a[2],fact=lang==='ar'?a[3]:a[4];document.getElementById('animalInfo').textContent=`${a[0]} ${name}: ${fact}`;speak(name+'. '+fact);sfx('pop')}
 function renderFeelings(){document.getElementById('feelings').innerHTML=FEELINGS.map((f,i)=>`<div class="tile" onclick="tapFeeling(${i})"><div style="font-size:3rem">${f[0]}</div><h3>${lang==='ar'?f[1]:f[2]}</h3></div>`).join('')}
-function tapFeeling(i){let f=FEELINGS[i];document.getElementById('feelFb').textContent=lang==='ar'?f[3]:f[4];speak(lang==='ar'?f[3]:f[4]);addStar(1);sfx('star')}
+function tapFeeling(i){let f=FEELINGS[i];document.getElementById('feelFb').textContent=lang==='ar'?f[3]:f[4];speak(lang==='ar'?f[3]:f[4]);awardOnce('feeling-'+i+'-'+new Date().toDateString(),1);sfx('star')}
 function renderPair(){let p=PAIRS[pairIdx%PAIRS.length];document.getElementById('pairBox').innerHTML=`<p class="story" style="font-size:2rem">${p[0]}</p><p class="story">${lang==='ar'?p[1]:p[2]}</p><p class="story">💡 ${lang==='ar'?p[3]:p[4]}</p><button class="alt" onclick="speakPair()">🔊 ${lang==='ar'?'اسمع':'Listen'}</button>`}
 function speakPair(){let p=PAIRS[pairIdx%PAIRS.length];speak((lang==='ar'?p[1]:p[2])+' '+(lang==='ar'?p[3]:p[4]))}
 function newPair(){pairIdx++;renderPair();sfx('pop')}
@@ -91,4 +91,4 @@ document.getElementById('hLesson').textContent=lang==='ar'?'🎬 درس مصوّ
 document.getElementById('hDress').textContent=lang==='ar'?'👗 زيّن فلفل بنجومك':'👗 Dress Pepper with your stars';
 document.getElementById('pDress').textContent=lang==='ar'?'اكسب النجوم من الأنشطة واشترِ بها قبعات ونظارات لفلفل:':'Earn stars in activities and buy hats and glasses for Pepper:';
 renderLetters();newHidden();renderAnimals();renderFeelings();renderPair();renderLesson();renderShop()}
-</script><script src="assets/kids-assistant.js?v=20261219" defer></script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261221d" defer></script></body></html>
