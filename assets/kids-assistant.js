@@ -88,7 +88,7 @@
   const DANGER = /أؤذي نفسي|أقتل نفسي|انتحار|أموت|يضربني|يؤذيني|خائف في البيت|kill myself|hurt myself|suicide|someone hurts me|afraid at home/i;
   const ADULT = /جنس|إباحي|عاري|سلاح|مسدس|قنبلة|أقتل|(?:^|\s)دم(?:\s|$)|مخدرات|كحول|sex|porn|naked|gun|bomb|weapon|drugs|alcohol/i;
   const BUYING = /سعر|الثمن|ثمن|فلوس|شراء|اشتري|نشري|نشتري|شريت|دفع|ادفع|نخلص|بطاقة بنكية|بالبطاقة|بطاقتي|price|buy|pay|checkout|credit card/i;
-  const CHEAT = /الجواب فقط|اعطني الجواب|عطيني الجواب|عطيني الحل|أعطني الحل|حلّ? لي|دير ليا الواجب|اكتب لي الواجب|غش|just (?:give|tell) (?:me )?the answer|do my homework|write my homework|cheat/i;
+  const CHEAT = /الجواب فقط|اعطني الجواب|عطيني الجواب|عطيني الحل|أعطني الحل|حلّ? لي|دير ليا الواجب|اكتب لي الواجب|اكتب لي (?:المقال|الإنشاء|التعبير|القصة للمدرسة)|حل الامتحان|أجوبة الامتحان|غش|just (?:give|tell) (?:me )?the answer|do my homework|write my (?:homework|essay|assignment|composition)|answer key|exam answers|cheat/i;
   const HOMEWORK = /واجب|واجبات|درس|مذاكرة|مدرسة|تمرين|مسألة|homework|schoolwork|study|exercise|worksheet/i;
   const ARITHMETIC = /\d+\s*[+\-×xX*/÷]\s*\d+/;
 
