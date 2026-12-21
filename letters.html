@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تتبّع الحروف العربية والإنجليزية | Trace Arabic & English Letters — AI Fable Forge</title><meta name="description" content="تعلّم الحروف العربية الـ28 مع فلفل: تتبّع واسمع واكسب النجوم — Learn the 26 English letters A-Z with Felfel: trace, hear each letter and word, earn stars.">
 <link rel="canonical" href="https://aifableforge.site/letters.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221h"><script>window.AFF_DEFAULT_LANG="ar"</script><script src="assets/kids.js?v=20261221i"></script><script>document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'</script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221h"><script>window.AFF_DEFAULT_LANG="ar"</script><script src="assets/kids.js?v=20261221j"></script><script>document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'</script>
 <script src="assets/consent.js"></script>
 <style>
 .letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:14px 0}
@@ -38,6 +38,7 @@ button{max-width:100%;white-space:normal}
 <div id="palette"></div>
 <div>
 <button type="button" onclick="hearAr()" id="hearBtn"></button>
+<button type="button" class="alt" onclick="stopHear(true)" id="hearStopBtn"></button>
 <button type="button" class="alt" onclick="clearInk()" id="clearBtn"></button>
 <button type="button" class="alt" onclick="toggleGuide()" id="guideBtn"></button>
 </div>
@@ -251,7 +252,7 @@ function strokeTo(p){
 function clearInk(){itx.clearRect(0,0,640,480);celebrated=false;samples.forEach(s=>s.hit=false);covered=0;
   document.getElementById('barFill').style.width='0%';document.getElementById('bar').setAttribute('aria-valuenow',0);document.getElementById('feedback').textContent='';sfx('pop')}
 function toggleGuide(){guideOn=!guideOn;drawGuide();if(!guideOn){/* keep mask for scoring */buildMask()}renderLabels()}
-function select(i,scroll){cur=(i+LETTERS.length)%LETTERS.length;celebrated=false;guideOn=true;kb=startPoint();samples=[];covered=0;
+function select(i,scroll){stopHear(false);cur=(i+LETTERS.length)%LETTERS.length;celebrated=false;guideOn=true;kb=startPoint();samples=[];covered=0;
   itx.clearRect(0,0,640,480);document.getElementById('barFill').style.width='0%';document.getElementById('bar').setAttribute('aria-valuenow',0);
   document.getElementById('feedback').textContent='';drawGuide();renderGrid();renderLabels();
   if(doneList().includes(LETTERS[cur][0]))document.getElementById('feedback').textContent=lang==='ar'?'⭐ أكملت هذا الحرف من قبل — تدرّب عليه مجدداً بلا نجوم إضافية':'⭐ You finished this letter before — practise again, no extra stars';
@@ -277,7 +278,40 @@ function speakText(text,code,fbId,fallbackText){
     speechSynthesis.addEventListener('voiceschanged',go,{once:true});setTimeout(go,600)}
 }
 function setColor(c){color=c;sfx('pop');renderLabels()}
-function hearAr(){const L=LETTERS[cur];if(lang==='ar')speakText(`حرف ${L[1]}. ${L[1]} مثل ${L[3]}`,'ar-SA','feedback',`${L[0]} ${L[1]} … ${L[3]}`);else speakText(`Letter ${L[0]}. ${L[0]} is for ${L[4]}`,'en-US','feedback',`${L[0]} … ${L[4]}`)}
+/* Recorded voice first (works with zero TTS voices); TTS only if the recording cannot load/play. */
+let hearAudio=null,hearKey=null,hearState='idle',hearToken=0;
+function updateHearButtons(){
+  const ar=lang==='ar',hb=document.getElementById('hearBtn'),qb=document.getElementById('quizHearBtn'),sb=document.getElementById('hearStopBtn');
+  if(hb)hb.textContent=hearState==='loading'&&hearKey===String(cur)?(ar?'⏳ جارٍ تحميل الصوت…':'⏳ Loading voice…'):hearState==='playing'&&hearKey===String(cur)?(ar?'⏸ إيقاف مؤقت':'⏸ Pause voice'):hearState==='paused'&&hearKey===String(cur)?(ar?'▶ أكمل الصوت':'▶ Resume voice'):(ar?'🔊 اسمع الحرف':'🔊 Hear the letter');
+  if(qb)qb.textContent=hearState==='loading'&&hearKey==='name'+quizTarget?(ar?'⏳ جارٍ تحميل الصوت…':'⏳ Loading voice…'):hearState==='playing'&&hearKey==='name'+quizTarget?(ar?'⏸ إيقاف مؤقت':'⏸ Pause voice'):hearState==='paused'&&hearKey==='name'+quizTarget?(ar?'▶ أكمل الصوت':'▶ Resume voice'):(ar?'🔊 اسمع اسم الحرف':'🔊 Hear its name');
+  if(sb){sb.textContent=ar?'⏹ إيقاف الصوت':'⏹ Stop voice';sb.disabled=hearState==='idle'}
+}
+function stopHear(announce){hearToken++;if(window.AFFAudio)AFFAudio.stop();hearAudio=null;hearKey=null;hearState='idle';updateHearButtons();
+  if(announce)document.getElementById('feedback').textContent=lang==='ar'?'⏹ توقف الصوت.':'⏹ Voice stopped.'}
+async function playRecorded(key,fbId,label,fallback){
+  const fb=document.getElementById(fbId),ar=lang==='ar';
+  if(hearKey===key&&hearAudio&&(hearState==='playing'||hearState==='paused')){
+    if(hearState==='playing'){hearAudio.pause()}else{hearAudio.play()}
+    return;
+  }
+  if(hearKey===key&&hearState==='loading')return;
+  stopHear(false);const token=++hearToken;hearKey=key;hearState='loading';updateHearButtons();
+  if(fb)fb.textContent=ar?'⏳ جارٍ تحميل الصوت المسجّل…':'⏳ Loading the recorded voice…';
+  try{
+    const map=await recordedAudio('letters',lang);
+    if(token!==hearToken)return;
+    const b64=map[key];if(!b64)throw new Error('missing recording');
+    hearAudio=AFFAudio.playB64(b64,{
+      onplay:()=>{if(token!==hearToken)return;hearState='playing';updateHearButtons();if(fb)fb.textContent=(ar?'🔊 صوت مسجّل: ':'🔊 Recorded voice: ')+label},
+      onpause:()=>{if(token!==hearToken||hearState==='idle')return;hearState='paused';updateHearButtons();if(fb)fb.textContent=ar?'⏸ الصوت متوقف مؤقتاً — اضغط الزر نفسه للإكمال.':'⏸ Voice paused — press the same button to resume.'},
+      onended:()=>{if(token!==hearToken)return;hearAudio=null;hearKey=null;hearState='idle';updateHearButtons();if(fb)fb.textContent=(ar?'✅ سمعت: ':'✅ You heard: ')+label},
+      onerror:()=>{if(token!==hearToken)return;hearAudio=null;hearKey=null;hearState='idle';updateHearButtons();fallback()}
+    });
+  }catch(e){if(token!==hearToken)return;hearKey=null;hearState='idle';updateHearButtons();fallback()}
+}
+function hearAr(){const L=LETTERS[cur],i=cur;
+  if(lang==='ar')playRecorded(String(i),'feedback',`${L[0]} ${L[1]} … ${L[3]}`,()=>speakText(`حرف ${L[1]}. ${L[1]} مثل ${L[3]}`,'ar-SA','feedback',`${L[0]} ${L[1]} … ${L[3]}`));
+  else playRecorded(String(i),'feedback',`${L[0]} … ${L[4]}`,()=>speakText(`Letter ${L[0]}. ${L[0]} is for ${L[4]}`,'en-US','feedback',`${L[0]} … ${L[4]}`))}
 function renderGrid(){
   const done=doneList(),grid=document.getElementById('letterGrid');
   const hadFocus=grid.contains(document.activeElement);
@@ -304,7 +338,7 @@ function renderLabels(){
   document.getElementById('curWord').textContent=ar?`${L[5]} ${L[0]} … ${L[3]}`:`${L[5]} ${L[0]} … ${L[4]}`;
   document.getElementById('strokeHint').textContent=guideOn?(ar?'🟢 ابدأ من النقطة الخضراء ١، ثم اتبع الأسهم البرتقالية والأرقام بالترتيب':'🟢 Start at the green dot 1, then follow the orange arrows and numbers in order'):(ar?'🙈 الحرف مخفي: ارسمه من ذاكرتك!':'🙈 Letter hidden: draw it from memory!');
   document.getElementById('bar').setAttribute('aria-label',ar?'تقدم التتبّع':'Tracing progress');
-  document.getElementById('hearBtn').textContent=ar?'🔊 اسمع الحرف':'🔊 Hear the letter';
+  updateHearButtons();
   document.getElementById('clearBtn').textContent=ar?'🧽 امسح وحاول مجدداً':'🧽 Clear & retry';
   document.getElementById('guideBtn').textContent=guideOn?(ar?'🙈 أخفِ الحرف (تحدٍّ)':'🙈 Hide letter (challenge)'):(ar?'👀 أظهر الحرف':'👀 Show letter');
   document.getElementById('prevBtn').textContent=ar?'➜ الحرف السابق':'⬅ Previous letter';
@@ -318,7 +352,7 @@ function renderLabels(){
   if(palFocus){const b=pal.querySelector('[aria-pressed="true"]');if(b)b.focus()}
   document.getElementById('kbHint').textContent=ar?'⌨️ بالكيبورد أو الريموت: اضغط على اللوحة ثم الأسهم للتتبّع':'⌨️ Keyboard or TV remote: tap the board, then use arrow keys to trace';
   ink.setAttribute('aria-label',ar?`لوحة تتبّع حرف ${L[1]}`:`Tracing board for letter ${L[2]}`);
-  renderProgress();renderQuizLabels();
+  renderProgress();renderQuizLabels();updateHearButtons();
 }
 /* Find-the-letter mini game */
 let quizTarget=0,quizLock=false,quizRight=0,quizTried=0,quizArr=[],quizWrongThisRound=false,quizTimer=null;
@@ -343,7 +377,9 @@ function renderQuizLabels(){
   document.getElementById('quizNextBtn').textContent=ar?'🔄 حرف جديد':'🔄 New letter';
   document.getElementById('quizScore').textContent=ar?`⭐ من أول محاولة: ${quizRight} صحيحة من ${quizTried} — نجمة واحدة فقط عن كل حرف`:`⭐ First-try score: ${quizRight} correct of ${quizTried} — only one star per letter, ever`;
 }
-function hearQuiz(){const L=LETTERS[quizTarget];if(lang==='ar')speakText(`حرف ${L[1]}`,'ar-SA','quizFeedback',`حرف ${L[1]}`);else speakText(`Letter ${L[0]}`,'en-US','quizFeedback',`Letter ${L[0]}`)}
+function hearQuiz(){const L=LETTERS[quizTarget],i=quizTarget;
+  if(lang==='ar')playRecorded('name'+i,'quizFeedback',`حرف ${L[1]}`,()=>speakText(`حرف ${L[1]}`,'ar-SA','quizFeedback',`حرف ${L[1]}`));
+  else playRecorded('name'+i,'quizFeedback',`Letter ${L[0]}`,()=>speakText(`Letter ${L[0]}`,'en-US','quizFeedback',`Letter ${L[0]}`))}
 function answerQuiz(i,btn){
   if(quizLock)return;const fb=document.getElementById('quizFeedback'),L=LETTERS[quizTarget];
   if(i===quizTarget){
@@ -366,7 +402,7 @@ function answerQuiz(i,btn){
     renderQuizLabels();
   }
 }
-function onLang(){LETTERS=lang==='ar'?AR_LETTERS:EN_LETTERS;WORD_TR=lang==='ar'?AR_WORD_TR:EN_WORD_TR;SOUND=lang==='ar'?AR_SOUND:EN_SOUND;cur=0;quizRight=0;quizTried=0;select(0);newQuiz()}
+function onLang(){stopHear(false);LETTERS=lang==='ar'?AR_LETTERS:EN_LETTERS;WORD_TR=lang==='ar'?AR_WORD_TR:EN_WORD_TR;SOUND=lang==='ar'?AR_SOUND:EN_SOUND;cur=0;quizRight=0;quizTried=0;select(0);newQuiz()}
 drawGuide();renderGrid();renderLabels();newQuiz();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>drawGuide()).catch(()=>{});
 </script><script src="assets/kids-assistant.js?v=20261221g" defer></script></body></html>

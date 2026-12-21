@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المستكشف الصغير | Little Explorer — AI Fable Forge</title><meta name="description" content="حروف تنطق، صور مخفية، حيوانات، مشاعر، تزيين فلفل وقصة+حقيقة — phonics, hidden pictures, animals, feelings, dress-up and story+fact pairs, free Arabic & English.">
 <link rel="canonical" href="https://aifableforge.site/explore.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221h"><script src="assets/kids.js?v=20261221i"></script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221h"><script src="assets/kids.js?v=20261221j"></script>
 <style>
 .letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px}
 .letter{font-size:2.4rem;font-weight:900;padding:16px 0;border-radius:18px;text-align:center;cursor:pointer;color:#02131c;transition:.2s}
@@ -72,7 +72,7 @@ return `<button type="button" class="tile" onclick="buyItem(${i})"><div class="s
 function buyItem(i){let s=SHOP[i],ow=owned(),w=wearing(),fb=document.getElementById('shopFb');
 if(!ow.includes(i)){if(stars()<s[2]){fb.textContent=lang==='ar'?`تحتاج ${s[2]} نجوم، عندك ${stars()} — العب واكسب المزيد! ⭐`:`You need ${s[2]} stars, you have ${stars()} — play to earn more! ⭐`;sfx('pop');return}
 lsSet('aff-stars',Math.max(0,stars()-s[2]));ow.push(i);lsSet('aff-shop',JSON.stringify(ow));
-let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();confetti(50)}
+syncStars();confetti(50)}
 w[s[1]]=w[s[1]]===s[0]?'':s[0];lsSet('aff-wear',JSON.stringify(w));renderShop();sfx('win')}
 
 function onLang(){

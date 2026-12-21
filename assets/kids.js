@@ -21,9 +21,21 @@ document.querySelectorAll('header nav a').forEach(a=>{let cur=a.getAttribute('hr
 if(cur){a.setAttribute('aria-current','page');try{let nav=a.parentElement;nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.clientWidth)/2}catch(e){}}else a.removeAttribute('aria-current')})}
 function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);applyLang();}
 function stars(){return lsNum('aff-stars')}
-function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key))return false;a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);return true}
-function syncStars(){let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();document.querySelectorAll('[data-stars]').forEach(x=>x.textContent=stars())}
-function addStar(n=1){lsSet('aff-stars',stars()+(isFinite(n)?n:1));let e=document.getElementById('stars');if(e)e.textContent='⭐ '+stars();}
+function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key)){syncStars();return false}a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);syncStars();return true}
+function syncStars(){try{let s=stars();let e=document.getElementById('stars');if(e)e.textContent='⭐ '+s;
+document.querySelectorAll('[data-stars]').forEach(x=>x.textContent=s);
+document.querySelectorAll('[data-stars-full]').forEach(x=>x.textContent='⭐ '+s);
+if(typeof level==='function')document.querySelectorAll('[data-level]').forEach(x=>x.textContent=level());
+if(typeof streak==='function')document.querySelectorAll('[data-streak]').forEach(x=>x.textContent=streak());
+if(typeof level==='function'){let lv=level(),bounds=[0,5,15,30,50,100],lo=bounds[lv-1],hi=bounds[lv]||100,pct=Math.min(100,Math.round((s-lo)/Math.max(1,hi-lo)*100));
+document.querySelectorAll('[data-level-progress]').forEach(bar=>{bar.setAttribute('aria-valuenow',pct);bar.setAttribute('aria-label',(lang==='ar'?'تقدم المستوى':'Level progress')+' '+pct+'%');let fill=bar.firstElementChild;if(fill)fill.style.width=pct+'%'});
+document.querySelectorAll('[data-level-pct]').forEach(x=>x.textContent=pct+'%');
+document.querySelectorAll('[data-next-level]').forEach(x=>x.textContent=hi)}
+let q=document.getElementById('quest');if(q&&q.innerHTML.trim()&&typeof questHTML==='function')q.innerHTML=questHTML();
+let b=document.getElementById('badges');if(b&&b.innerHTML.trim()&&typeof badgesHTML==='function')b.innerHTML=badgesHTML();
+let c=document.getElementById('continueBox');if(c&&c.innerHTML.trim()&&typeof continueHTML==='function')c.innerHTML=continueHTML();
+}catch(err){}}
+function addStar(n=1){lsSet('aff-stars',stars()+(isFinite(n)?n:1));syncStars();}
 function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()"></button><h1 data-t="brand"></h1><p class="tag" data-t="tag"></p><span class="stars" id="stars" aria-live="polite">⭐ ${stars()}</span> <span data-t="stars"></span><nav>
 <a href="index.html" data-t="home"></a>
 <a href="stories.html" data-t="stories"></a>
@@ -69,8 +81,8 @@ function touchStreak(){let today=new Date().toDateString(),y=new Date(Date.now()
 if(last===today)return;lsSet('aff-streak',last===y?lsNum('aff-streak')+1:1);lsSet('aff-last',today)}
 const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط عليّ!","اليوم عندنا قصة جديدة! 📖","العب واكسب النجوم ⭐","هل سمعت أغنية اليوم؟ 🎵","أنت بطل رائع! 🌟"],en:["Hi! I'm Felfel the Fox 🦊 Tap me!","A new story today! 📖","Play and earn stars ⭐","Heard today's song? 🎵","You're a great hero! 🌟"]};
 function mascotHTML(){return `<div style="text-align:center"><button type="button" class="mascotBtn" onclick="mascotTap()" aria-label="${lang==='ar'?'اضغط على فلفل الثعلب':'Tap Felfel the fox'}"><img class="mascot" id="mascot" src="images/hero.svg" alt="" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"></button><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
-${(()=>{let lv=level(),bounds=[0,5,15,30,50,100],lo=bounds[lv-1],hi=bounds[lv]||100,pct=Math.min(100,Math.round((stars()-lo)/Math.max(1,hi-lo)*100));return `<div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${lang==='ar'?'تقدم المستوى':'Level progress'} ${pct}%" style="max-width:460px;margin:10px auto"><div style="width:${pct}%"></div></div><p>${pct}% · ${lang==='ar'?'التالي عند':'Next level at'} ${hi} ⭐</p>`})()}
-<p>⭐ ${stars()} · ${lang==='ar'?'المستوى':'Level'} ${level()} · 🔥 ${streak()} ${lang==='ar'?'أيام متتالية':'day streak'}</p></div>`}
+${(()=>{let lv=level(),bounds=[0,5,15,30,50,100],lo=bounds[lv-1],hi=bounds[lv]||100,pct=Math.min(100,Math.round((stars()-lo)/Math.max(1,hi-lo)*100));return `<div class="progressbar" data-level-progress role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${lang==='ar'?'تقدم المستوى':'Level progress'} ${pct}%" style="max-width:460px;margin:10px auto"><div style="width:${pct}%"></div></div><p><span data-level-pct>${pct}%</span> · ${lang==='ar'?'التالي عند':'Next level at'} <span data-next-level>${hi}</span> ⭐</p>`})()}
+<p>⭐ <span data-stars>${stars()}</span> · ${lang==='ar'?'المستوى':'Level'} <span data-level>${level()}</span> · 🔥 <span data-streak>${streak()}</span> ${lang==='ar'?'أيام متتالية':'day streak'}</p></div>`}
 function mascotTap(){sfx('pop');let b=document.getElementById('bubble');b.textContent=MASCOT_SAY[lang][Math.floor(Math.random()*MASCOT_SAY[lang].length)];b.style.animation='none';void b.offsetWidth;b.style.animation='popIn .5s'}
 function floaters(){let d=document.createElement('div');d.className='floaters';d.setAttribute('aria-hidden','true');const em=['🎈','⭐','🦋','🌈','☁️','🫧','🎵'];for(let i=0;i<6;i++){let s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*96+'vw';s.style.animationDuration=(11+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*14)+'s';d.appendChild(s)}document.body.appendChild(d)}
 document.addEventListener('DOMContentLoaded',floaters);
@@ -87,7 +99,7 @@ return `<h2>${t('quest')}</h2>`+items.map((it,i)=>`<label class="quest ${done.in
 `<p>${done.length}/3 ${lang==='ar'?'أنجزت اليوم':'done today'} ${done.length===3?'🏆':''}</p>`}
 function questDone(i,on){let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];
 if(on&&!done.includes(i)){done.push(i);awardOnce(key+'-'+i,2);if(done.length===3)confetti(90)}if(!on)done=done.filter(x=>x!==i);
-lsSet(key,JSON.stringify(done));let e=document.getElementById('quest');if(e)e.innerHTML=questHTML()}
+lsSet(key,JSON.stringify(done));let e=document.getElementById('quest');if(e)e.innerHTML=questHTML();syncStars()}
 function creditQuestForPage(){try{let page=(location.pathname.split('/').pop()||'index.html');let q=QUESTS[lang],d=daySeed(),items=[q[d%q.length],q[(d+2)%q.length],q[(d+4)%q.length]];let i=items.findIndex(it=>it[1]===page);if(i<0)return false;let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];if(done.includes(i))return false;done.push(i);lsSet(key,JSON.stringify(done));awardOnce(key+'-'+i,2);if(done.length===3)confetti(90);let e=document.getElementById('quest');if(e)e.innerHTML=questHTML();syncStars();return true}catch(e){return false}}
 const BADGES=[[5,"🌱","البداية","First steps"],[15,"⭐","نجم صاعد","Rising star"],[30,"🏅","بطل القصص","Story hero"],[50,"👑","ملك المغامرات","Adventure king"],[100,"🚀","أسطورة","Legend"]];
 function badgesHTML(){return `<h2>${t('badges')}</h2><div class="grid">`+BADGES.map(b=>{let ok=stars()>=b[0];
@@ -95,7 +107,7 @@ return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
 return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221h',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221j',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
 // ===== ENRICH: every page gets multiple useful sections =====
@@ -121,9 +133,31 @@ function continueHTML(){let page=(location.pathname.split('/').pop()||'index.htm
  let last=v.find(x=>x!==page&&all.some(a=>a[0]===x));let next=all.find(a=>a[0]!==page&&!v.includes(a[0]))||all.find(a=>a[0]!==page);
  let ar=lang==='ar';let h='';
  if(last){let a=all.find(x=>x[0]===last);h+=`<p class="story">▶️ <b>${ar?'أكمل من حيث وقفت':'Continue where you left'}:</b> <a href="${a[0]}">${a[1]} ${ar?a[2]:a[3]}</a></p>`}
- if(next)h+=`<p class="story">🚀 <b>${ar?'مغامرتك التالية':'Your next adventure'}:</b> <a href="${next[0]}">${next[1]} ${ar?next[2]:next[3]}</a> · ⭐ ${stars()} · 🔥 ${streak()} ${ar?'أيام متتالية':'day streak'}</p>`;
+ if(next)h+=`<p class="story">🚀 <b>${ar?'مغامرتك التالية':'Your next adventure'}:</b> <a href="${next[0]}">${next[1]} ${ar?next[2]:next[3]}</a> · ⭐ <span data-stars>${stars()}</span> · 🔥 <span data-streak>${streak()}</span> ${ar?'أيام متتالية':'day streak'}</p>`;
  return h}
 document.addEventListener('DOMContentLoaded',()=>{trackVisit();setTimeout(()=>{let e=document.getElementById('enrich');if(e&&!document.getElementById('continueBox')){let d=document.createElement('div');d.id='continueBox';d.innerHTML=continueHTML();e.prepend(d)}},120)});
+
+
+// ===== Recorded audio (base64 mp3 in lazy JS assets; works with zero TTS voices) =====
+window.AFFAudio=(function(){let cache={},cur=null,curUrl=null,seq=0;
+function load(src){if(cache[src])return cache[src];cache[src]=new Promise(function(res,rej){let s=document.createElement('script');s.src=src;s.onload=function(){res(true)};s.onerror=function(){delete cache[src];rej(new Error('audio asset failed to load'))};document.head.appendChild(s)});return cache[src]}
+function stop(){seq++;if(cur){try{cur.pause();cur.removeAttribute('src');cur.load()}catch(e){}cur=null}if(curUrl){try{URL.revokeObjectURL(curUrl)}catch(e){}curUrl=null}if('speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}}
+function playB64(b64,opts){opts=opts||{};stop();let my=++seq;
+let bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+curUrl=URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'}));
+let a=new Audio(curUrl);cur=a;a.preload='auto';try{a.playbackRate=opts.rate||1}catch(e){}
+a.onplay=function(){if(my===seq&&opts.onplay)opts.onplay(a)};
+a.onpause=function(){if(my===seq&&opts.onpause)opts.onpause(a)};
+a.onended=function(){if(my===seq&&opts.onended)opts.onended(a)};
+a.onerror=function(){if(my===seq&&opts.onerror)opts.onerror(a)};
+a.ontimeupdate=function(){if(my===seq&&opts.ontimeupdate)opts.ontimeupdate(a)};
+let pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(my===seq&&opts.onerror)opts.onerror(a)});
+return a}
+return{load:load,stop:stop,playB64:playB64,current:function(){return cur}}})();
+function recordedAudio(kind,lg){let map={'letters-ar':['assets/audio-letters-ar.js?v=20261221j','AFF_AUDIO_LETTERS_AR'],'letters-en':['assets/audio-letters-en.js?v=20261221j','AFF_AUDIO_LETTERS_EN'],'storybook-ar':['assets/audio-storybook-ar.js?v=20261221j','AFF_AUDIO_STORYBOOK_AR'],'storybook-en':['assets/audio-storybook-en.js?v=20261221j','AFF_AUDIO_STORYBOOK_EN']};
+let m=map[kind+'-'+lg];if(!m)return Promise.reject(new Error('unknown audio asset'));
+if(window[m[1]])return Promise.resolve(window[m[1]]);
+return AFFAudio.load(m[0]).then(function(){if(!window[m[1]])throw new Error('audio asset empty');return window[m[1]]})}
 
 // Conversion tracking (parents' purchase / free-sample clicks only; no child data)
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||'';
