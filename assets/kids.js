@@ -15,10 +15,10 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 document.querySelectorAll('[data-tph]').forEach(e=>e.placeholder=t(e.dataset.tph));
 let b=document.getElementById('langBtn');if(b)b.textContent=lang==='ar'?'🇬🇧 English':'🇸🇦 العربية';
-syncStars();markCurrentNav();if(window.onLang)onLang();}
+syncStars();markCurrentNav();document.querySelectorAll('.nav-hint').forEach(e=>e.textContent=lang==='ar'?'↔ مرّر لترى كل الأنشطة':'↔ Swipe to see every activity');if(window.onLang)onLang();}
 function markCurrentNav(){let page=(location.pathname.split('/').pop()||'index.html');if(page==='')page='index.html';
 document.querySelectorAll('header nav a').forEach(a=>{let cur=a.getAttribute('href')===page;
-if(cur){a.setAttribute('aria-current','page');try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}}else a.removeAttribute('aria-current')})}
+if(cur){a.setAttribute('aria-current','page');try{let nav=a.parentElement;nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.clientWidth)/2}catch(e){}}else a.removeAttribute('aria-current')})}
 function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);applyLang();}
 function stars(){return lsNum('aff-stars')}
 function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key))return false;a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);return true}
@@ -43,13 +43,17 @@ function header(){document.write(`<header><button class="lang gold" id="langBtn"
 <a href="library.html" data-t="library"></a>
 <a href="printables.html" data-t="print"></a>
 <a href="tshirts.html" data-t="tshirts"></a>
-<a href="parents.html" data-t="parents"></a></nav></header>`)}
+<a href="parents.html" data-t="parents"></a></nav><p class="nav-hint" aria-hidden="true">${lang==='ar'?'↔ مرّر لترى كل الأنشطة':'↔ Swipe to see every activity'}</p></header>`)}
 function footer(){document.write(`<footer><p data-t="parent"></p><p><a href="printables.html" data-t="footPrint"></a> · <a href="adventure.html" data-t="footAdv"></a></p><p><a href="privacy.html" data-t="footPrivacy"></a></p><p><span data-t="footParents"></span>: <a href="https://aidreamweaver.store" rel="noopener">Weaver</a> · <a href="https://neo-pulse-hub.it.com" rel="noopener">NEO</a> · <a href="https://mindweave.store" rel="noopener">MindWeave</a></p></footer>`)}
 // Consistent illustrated scene (same characters/style, varied crops)
 function scene(seed){let s=seed||Math.floor(Math.random()*1e9);let pos=['50% 50%','20% 40%','80% 40%','35% 65%','65% 65%','50% 25%'][Math.abs(s)%6];
 return `<img src="images/hero.svg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:${pos};border-radius:16px;display:block">`}
 function pickVoice(){try{let vs=speechSynthesis.getVoices()||[];let pref=lang==='ar'?'ar':'en';return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(pref))||null}catch(e){return null}}
-function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=pickVoice();if(v)u.voice=v;u.rate=.88;u.pitch=1.05;speechSynthesis.speak(u)}
+function speechFallback(text){let id='speech-fallback';let box=document.getElementById(id);if(!box){box=document.createElement('p');box.id=id;box.className='feedback';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.style.cssText='position:fixed;inset-inline:14px;bottom:96px;z-index:10003;max-width:560px;margin:auto;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.35)';document.body.appendChild(box)}
+box.textContent=(lang==='ar'?'🔇 الصوت غير متاح على هذا الجهاز. اقرأ مع شخص كبير: ':'🔇 Voice is not available on this device. Read together: ')+text;clearTimeout(box._t);box._t=setTimeout(()=>box.remove(),7000)}
+function speak(text){if(!('speechSynthesis' in window)){speechFallback(text);return}
+let run=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=pickVoice();if(v)u.voice=v;else speechFallback(text);u.rate=.88;u.pitch=1.05;u.onerror=e=>{if(!e||(e.error!=='interrupted'&&e.error!=='canceled'))speechFallback(text)};speechSynthesis.speak(u)};
+if(speechSynthesis.getVoices().length)run();else{let done=false;let go=()=>{if(!done){done=true;run()}};speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',go,{once:true});setTimeout(go,700)}}
 document.addEventListener('DOMContentLoaded',applyLang);
 // ===== ALIVE: sounds, confetti, mascot, daily, progress =====
 let AC;function tone(f,d=.15,type='sine',v=.18){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
@@ -65,14 +69,14 @@ function touchStreak(){let today=new Date().toDateString(),y=new Date(Date.now()
 if(last===today)return;lsSet('aff-streak',last===y?lsNum('aff-streak')+1:1);lsSet('aff-last',today)}
 const MASCOT_SAY={ar:["أهلاً! أنا فلفل الثعلب 🦊 اضغط عليّ!","اليوم عندنا قصة جديدة! 📖","العب واكسب النجوم ⭐","هل سمعت أغنية اليوم؟ 🎵","أنت بطل رائع! 🌟"],en:["Hi! I'm Felfel the Fox 🦊 Tap me!","A new story today! 📖","Play and earn stars ⭐","Heard today's song? 🎵","You're a great hero! 🌟"]};
 function mascotHTML(){return `<div style="text-align:center"><button type="button" class="mascotBtn" onclick="mascotTap()" aria-label="${lang==='ar'?'اضغط على فلفل الثعلب':'Tap Felfel the fox'}"><img class="mascot" id="mascot" src="images/hero.svg" alt="" style="width:170px;height:170px;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--gold)"></button><span class="bubble" id="bubble">${dailyPick(MASCOT_SAY[lang])}</span>
-<div class="progressbar" style="max-width:460px;margin:10px auto"><div style="width:${Math.min(100,stars()%50*2)}%"></div></div>
+${(()=>{let lv=level(),bounds=[0,5,15,30,50,100],lo=bounds[lv-1],hi=bounds[lv]||100,pct=Math.min(100,Math.round((stars()-lo)/Math.max(1,hi-lo)*100));return `<div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${lang==='ar'?'تقدم المستوى':'Level progress'} ${pct}%" style="max-width:460px;margin:10px auto"><div style="width:${pct}%"></div></div><p>${pct}% · ${lang==='ar'?'التالي عند':'Next level at'} ${hi} ⭐</p>`})()}
 <p>⭐ ${stars()} · ${lang==='ar'?'المستوى':'Level'} ${level()} · 🔥 ${streak()} ${lang==='ar'?'أيام متتالية':'day streak'}</p></div>`}
 function mascotTap(){sfx('pop');let b=document.getElementById('bubble');b.textContent=MASCOT_SAY[lang][Math.floor(Math.random()*MASCOT_SAY[lang].length)];b.style.animation='none';void b.offsetWidth;b.style.animation='popIn .5s'}
 function floaters(){let d=document.createElement('div');d.className='floaters';d.setAttribute('aria-hidden','true');const em=['🎈','⭐','🦋','🌈','☁️','🫧','🎵'];for(let i=0;i<6;i++){let s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=Math.random()*96+'vw';s.style.animationDuration=(11+Math.random()*14)+'s';s.style.animationDelay=(-Math.random()*14)+'s';d.appendChild(s)}document.body.appendChild(d)}
 document.addEventListener('DOMContentLoaded',floaters);
 // character voices
 const VOICES={fox:{pitch:1.4,rate:.95},owl:{pitch:.8,rate:.8},bunny:{pitch:1.7,rate:1.05},bear:{pitch:.55,rate:.78}};
-function speakAs(text,who){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v0=pickVoice();if(v0)u.voice=v0;let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
+function speakAs(text,who){if(!('speechSynthesis' in window)){speechFallback(text);return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v0=pickVoice();if(v0)u.voice=v0;let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
 
 // ===== TOP-10 inspired: daily quest, badges, age path, PWA, theme =====
 const QUESTS={ar:[["📖 اقرأ قصة","stories.html"],["🎵 اسمع أغنية","music.html"],["🔢 العب حساباً","math.html"],["🧩 حل أحجية","riddles.html"],["🎮 العب لعبة","games.html"],["🌍 تعلّم معلومة","facts.html"],["✏️ تتبّع حرفاً","letters.html"]],
@@ -90,7 +94,7 @@ return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
 return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221f',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221h',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
 // ===== ENRICH: every page gets multiple useful sections =====

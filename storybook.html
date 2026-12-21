@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كتاب القصص المصوّر الصوتي | AI Fable Forge Kids</title><meta name="description" content="قصص أطفال مصوّرة تفاعلية بالصوت، صفحة بصفحة، بالعربية والإنجليزية مجاناً — Interactive illustrated audio storybook for kids, page by page, free in Arabic & English.">
 <link rel="canonical" href="https://aifableforge.site/storybook.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221g"><script src="assets/kids.js?v=20261221g"></script><script src="assets/consent.js"></script><meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="16x16" type="image/x-icon"><meta property="og:site_name" content="AI Fable Forge"><meta property="og:title" content="كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook"><meta property="og:description" content="6 قصص مصوّرة تفاعلية بالصوت صفحة بصفحة، عربي وإنجليزي، مجاناً وبلا إعلانات."><meta property="og:url" content="https://aifableforge.site/storybook.html"><meta property="og:image" content="https://aifableforge.site/og-image.svg"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI Fable Forge — Free Arabic and English kids stories"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook"><meta name="twitter:description" content="Interactive illustrated audio stories for kids, page by page, free Arabic & English."><meta name="twitter:image" content="https://aifableforge.site/og-image.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook","description":"Interactive illustrated audio stories for kids, page by page, free in Arabic and English.","url":"https://aifableforge.site/storybook.html","inLanguage":["ar","en"],"isPartOf":{"@type":"WebSite","name":"AI Fable Forge","url":"https://aifableforge.site/"},"audience":{"@type":"PeopleAudience","suggestedMinAge":2,"suggestedMaxAge":10}}</script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221h"><script src="assets/kids.js?v=20261221h"></script><script src="assets/consent.js"></script><meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="16x16" type="image/x-icon"><meta property="og:site_name" content="AI Fable Forge"><meta property="og:title" content="كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook"><meta property="og:description" content="6 قصص مصوّرة تفاعلية بالصوت صفحة بصفحة، عربي وإنجليزي، مجاناً وبلا إعلانات."><meta property="og:url" content="https://aifableforge.site/storybook.html"><meta property="og:image" content="https://aifableforge.site/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AI Fable Forge — Free Arabic and English kids stories"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook"><meta name="twitter:description" content="Interactive illustrated audio stories for kids, page by page, free Arabic & English."><meta name="twitter:image" content="https://aifableforge.site/og-image.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"كتاب القصص المصوّر الصوتي | Illustrated Audio Storybook","description":"Interactive illustrated audio stories for kids, page by page, free in Arabic and English.","url":"https://aifableforge.site/storybook.html","inLanguage":["ar","en"],"isPartOf":{"@type":"WebSite","name":"AI Fable Forge","url":"https://aifableforge.site/"},"audience":{"@type":"PeopleAudience","suggestedMinAge":2,"suggestedMaxAge":10}}</script>
 <style>
 .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .book{background:#0d1230;border:2px solid #322b73;border-radius:18px;padding:12px;cursor:pointer;text-align:center;transition:transform .2s,border-color .2s;color:var(--text);font-family:inherit}
@@ -48,7 +48,7 @@
 <button class="alt" id="backBtn" onclick="closeBook()"></button>
 <h2 id="rTitle" style="text-align:center"></h2>
 <div id="pic" role="img" aria-label=""></div>
-<div class="progressbar2"><div id="bar" style="width:0%"></div></div>
+<div class="progressbar2" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Story progress" id="barWrap"><div id="bar" style="width:0%"></div></div>
 <p class="dots" id="dots" aria-hidden="true"></p>
 <p class="page-text" id="pageText"></p>
 <p id="pageInfo"></p>
@@ -235,7 +235,7 @@ function renderPage(auto){
  if(!cur)return;let u=UI[lang],total=cur[lang].length;
  $('backBtn').textContent=u.back;$('rTitle').textContent=cur.title[lang];
  $('pic').innerHTML=sceneSVG(cur,page);$('pic').setAttribute('aria-label',illustrationAlt(cur,page));
- $('bar').style.width=((page+1)/total*100)+'%';
+ let pct=Math.round((page+1)/total*100);$('bar').style.width=pct+'%';$('barWrap').setAttribute('aria-valuenow',pct);$('barWrap').setAttribute('aria-label',(lang==='ar'?'تقدم القصة ':'Story progress ')+pct+'%');
  $('dots').innerHTML=cur[lang].map((_,i)=>`<span class="${i===page?'on':''}">●</span>`).join('');
  let pt=$('pageText');pt.dir=lang==='ar'?'rtl':'ltr';pt.lang=lang;
  pt.innerHTML=pageText().trim().split(/\s+/).map(w=>`<span class="word" tabindex="0" role="button" aria-label="${esc(u.hearWord+': '+w)}" onclick="speakWord(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();speakWord(this)}">${esc(w)}</span>`).join(' ');
@@ -244,7 +244,7 @@ function renderPage(auto){
  $('stopBtn').textContent=u.stop;$('slowBtn').textContent=u.slow;$('fastBtn').textContent=u.fast;
  $('normBtn').textContent=u.norm;$('fontBtn').textContent=u.font;$('autoLabel').textContent=u.auto;$('printBtn').textContent=u.print;
  $('prevBtn').disabled=page===0;$('nextBtn').disabled=page===total-1;
- $('pageInfo').textContent=u.tapWord+' · '+u.page+' '+(page+1)+' '+u.of+' '+total;
+ $('pageInfo').textContent=u.tapWord+' · '+u.page+' '+(page+1)+' '+u.of+' '+total+' · '+pct+'%';
  if(!voicePlaying)setVoiceMsg('speechSynthesis' in window?u.ready:u.noVoice);
  syncVoiceButtons();
  lsSet('aff-storybook-'+cur.id,JSON.stringify({page:page}));
@@ -294,6 +294,7 @@ function highlightWord(idx,total){
 /* opts: {onend, highlight (bool), startWord} — startWord lets rate changes resume mid-page. */
 function speakText(text,opts){
  opts=opts||{};
+ if('speechSynthesis' in window&&!speechSynthesis.getVoices().length&&!opts._waited){opts._waited=true;let done=false;let go=()=>{if(!done){done=true;speakText(text,opts)}};if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',go,{once:true});setTimeout(go,700);setVoiceMsg(UI[lang].ready);return true}
  if(!('speechSynthesis' in window)){setVoiceMsg(UI[lang].noVoice);voicePlaying=false;voicePaused=false;syncVoiceButtons();return false}
  utterSeq++;let seq=utterSeq;
  speechSynthesis.cancel();clearInterval(hlTimer);clearHighlight();
