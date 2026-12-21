@@ -44,6 +44,8 @@
       '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
       '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>';
     document.body.appendChild(d);
+    d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') d.remove(); });
+    var yesBtn = document.getElementById('analytics-consent-yes'); if (yesBtn) yesBtn.focus();
     document.getElementById('analytics-consent-yes').onclick = function () {
       try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
       d.remove(); loadGA();

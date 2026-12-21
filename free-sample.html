@@ -26,7 +26,7 @@ small{opacity:.75}
 @media print{
  @page{margin:12mm}
  body{background:#fff;max-width:none;padding:0}
- .noprint,#aff-article-top,#aff-article-bottom,#aff-progress{display:none!important}
+ .noprint,#aff-article-top,#aff-article-bottom,#aff-progress,#analytics-consent-link,.fb-ai-toggle,.fb-ai-panel{display:none!important}
  body[data-print="child"] .parent-zone{display:none!important}
  body[data-print="parent"] .child-zone{display:none!important}
  .card{break-inside:avoid;border:1px solid #999}
@@ -178,7 +178,7 @@ function render(){
  setText('parentBadge',t.parentBadge);setText('parentH',t.parentH);
  setHTML('parentIntro',t.parentIntro);setText('scamH',t.scamH);setHTML('scamBody',t.scamBody);
  setText('booksH',t.booksH);
- setHTML('booksList',t.books.map(function(b){return '<li><a href="'+b[0]+'">'+b[1]+'</a></li>';}).join(''));
+ setHTML('booksList',t.books.map(function(b){return '<li><a target="_blank" rel="noopener" href="'+b[0]+'">'+b[1]+'</a></li>';}).join(''));
  setHTML('moreFree',t.moreFree);
  setText('childBadge',t.childBadge);setText('childH',t.childH);setText('nameLine',t.nameLine);
  setText('storyH',t.storyH);setHTML('storyBody',t.storyBody);

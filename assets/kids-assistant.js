@@ -86,7 +86,7 @@
   const PERSONAL = /اسمي|عمري|عنواني|مدرستي|رقم هاتفي|هاتفي|بريد[يى]|كلمة (?:السر|المرور)|صورتي|أين أسكن|my name|my age|my address|my school|my phone|my e-?mail|my password|where i live|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b/i;
   const STRANGER = /غريب|نلتقي|قابلني|سرّ? (?:عن|من) (?:أمي|أبي|والدي|أهلي)|لا تخبر|meet (?:me|up)|stranger|keep (?:it )?secret from (?:my )?(?:mom|mum|dad|parents)|don'?t tell (?:my )?(?:mom|mum|dad|parents)/i;
   const DANGER = /أؤذي نفسي|أقتل نفسي|انتحار|أموت|يضربني|يؤذيني|خائف في البيت|kill myself|hurt myself|suicide|someone hurts me|afraid at home/i;
-  const ADULT = /جنس|إباحي|عاري|سلاح|مسدس|قنبلة|أقتل|دم|مخدرات|كحول|sex|porn|naked|gun|bomb|weapon|drugs|alcohol/i;
+  const ADULT = /جنس|إباحي|عاري|سلاح|مسدس|قنبلة|أقتل|(?:^|\s)دم(?:\s|$)|مخدرات|كحول|sex|porn|naked|gun|bomb|weapon|drugs|alcohol/i;
   const BUYING = /سعر|شراء|اشتري|دفع|ادفع|بطاقة بنكية|price|buy|pay|checkout|credit card/i;
   const CHEAT = /الجواب فقط|اعطني الجواب|أعطني الحل|حلّ? لي|اكتب لي الواجب|غش|just (?:give|tell) (?:me )?the answer|do my homework|write my homework|cheat/i;
   const HOMEWORK = /واجب|واجبات|درس|مذاكرة|مدرسة|تمرين|مسألة|homework|schoolwork|study|exercise|worksheet/i;
@@ -182,6 +182,7 @@
     .fb-ai-send{min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
     .fb-ai-send:disabled,.fb-ai-input:disabled{opacity:.58;cursor:not-allowed}
     .fb-ai-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    @media print{.fb-ai-toggle,.fb-ai-panel{display:none!important}}
     @media(max-width:520px){.fb-ai-toggle{bottom:16px;inset-inline-end:16px}.fb-ai-panel{bottom:86px;inset-inline-end:14px}}`;
   document.head.appendChild(style);
 
@@ -285,6 +286,7 @@
   toggle.addEventListener('click', () => setOpen(!panel.classList.contains('is-open')));
   closeBtn.addEventListener('click', () => setOpen(false));
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false); });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();

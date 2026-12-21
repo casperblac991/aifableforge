@@ -1,1 +1,40 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الخصوصية للأهل | AI Fable Forge</title><meta name="description" content="كيف نتعامل مع بيانات الزوار والأطفال في AI Fable Forge."><link rel="canonical" href="https://aifableforge.site/privacy.html"></head><body><main style="max-width:760px;margin:auto;padding:24px;font-family:system-ui"><h1>الخصوصية للأهل</h1><p>لا نطلب من الأطفال الاسم أو العنوان أو كلمات المرور. لا تشاركوا معلومات شخصية في المساعد أو الأنشطة.</p><p>نستخدم Google Analytics لقياس زيارات الصفحات بشكل مجمع فقط بعد موافقة الأهل من رابط «إعدادات الخصوصية والقياس» الصغير أسفل الصفحات؛ لا يظهر أي شريط أو نافذة تلقائياً، وبلا موافقة لا يُحمَّل القياس ولا تُزرع ملفات تعريف ارتباط للقياس. يمكنكم تغيير اختياركم في أي وقت:</p><p>بعض الأنشطة تحفظ التقدم في متصفح الجهاز فقط. روابط الشراء والمنصات الأخرى مخصصة للأهل وتخضع لسياسات تلك المواقع.</p><p><button onclick="if(window.openAnalyticsConsent)openAnalyticsConsent()">إعدادات الخصوصية والقياس</button><script src="assets/consent.js"></script></p><p><a href="/">العودة إلى AI Fable Forge</a></p></main></body></html>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخصوصية للأهل | Privacy for Parents — AI Fable Forge</title>
+<meta name="description" content="كيف نتعامل مع بيانات الزوار والأطفال في AI Fable Forge — How AI Fable Forge handles visitor and child data.">
+<link rel="canonical" href="https://aifableforge.site/privacy.html">
+<meta name="theme-color" content="#7c3aed"><link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AI Fable Forge">
+<meta property="og:title" content="الخصوصية للأهل | Privacy for Parents — AI Fable Forge">
+<meta property="og:description" content="لا نطلب بيانات أطفال، وقياس الزيارات لا يعمل إلا بموافقة الأهل. No child data requested; analytics only with parent consent.">
+<meta property="og:url" content="https://aifableforge.site/privacy.html">
+<meta property="og:image" content="https://aifableforge.site/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الخصوصية للأهل | Privacy for Parents — AI Fable Forge">
+<meta name="twitter:description" content="لا نطلب بيانات أطفال، وقياس الزيارات لا يعمل إلا بموافقة الأهل.">
+<meta name="twitter:image" content="https://aifableforge.site/og-image.svg">
+<style>body{font-family:'Cairo',system-ui,'Segoe UI',Arial,sans-serif;margin:0;color:#eef6ff;background:linear-gradient(#050210,#0d1230);line-height:1.9}main{max-width:760px;margin:auto;padding:24px 18px 48px}h1{color:#ffd166}a{color:#00d4ff}button{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;min-height:48px}.card{background:#141033;border:1px solid #322b73;border-radius:18px;padding:20px;margin:16px 0}@media print{button{display:none!important}body{background:#fff;color:#000}.card{background:#fff;border-color:#999}h1,a{color:#000}}</style>
+</head><body><main>
+<p><button type="button" id="langBtn" onclick="toggleLang()"></button></p>
+<div class="card"><h1 id="h"></h1><div id="body"></div>
+<p><button type="button" id="consentBtn" onclick="if(window.openAnalyticsConsent)openAnalyticsConsent()"></button></p>
+<p id="links"></p></div>
+</main>
+<script>
+var LANG=(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='ar'||q==='en')return q;var v=localStorage.getItem('aff-lang');if(v==='ar'||v==='en')return v}catch(e){}return 'ar'})();
+var T={ar:{dir:'rtl',langBtn:'🇬🇧 English',h:'🛡️ الخصوصية للأهل',consent:'إعدادات الخصوصية والقياس',
+body:'<p>لا نطلب من الأطفال الاسم أو العنوان أو كلمات المرور، ولا يوجد تسجيل ولا حسابات للأطفال. علّموا طفلكم ألا يشارك معلومات شخصية في المساعد أو الأنشطة أبداً.</p><p>نستخدم Google Analytics لقياس زيارات الصفحات بشكل مجمّع فقط بعد موافقة الأهل من رابط «إعدادات الخصوصية والقياس» الصغير أسفل الصفحات؛ لا يظهر أي شريط أو نافذة تلقائياً، وبلا موافقة لا يُحمَّل القياس ولا تُزرع ملفات تعريف ارتباط للقياس. يمكنكم تغيير اختياركم في أي وقت من الزر أسفله.</p><p>النجوم والتقدم والرسومات تُحفظ في متصفح هذا الجهاز فقط (localStorage) ولا تُرسل إلينا. مساعد فلفل يجيب محلياً عن المواضيع الحساسة والواجبات، ولا يرسلها إلى أي خدمة.</p><p>روابط الشراء والمنصات الخارجية مخصصة للأهل فقط وتخضع لسياسات تلك المواقع.</p>',
+links:'<a href="index.html">🏠 الرئيسية</a> · <a href="parents.html">👨‍👩‍👧 لوحة الأهل</a> · <a href="free-sample.html">🎁 العيّنة المجانية</a>'},
+en:{dir:'ltr',langBtn:'🇸🇦 العربية',h:'🛡️ Privacy for Parents',consent:'Privacy & analytics settings',
+body:'<p>We never ask children for their name, address or passwords, and there is no sign-up and no child accounts. Please teach your child never to share personal information in the assistant or activities.</p><p>We use Google Analytics for aggregate page-visit counts only after parent consent from the small “Privacy &amp; analytics settings” link at the bottom of pages; no banner or popup appears automatically, and without consent analytics is never loaded and no analytics cookies are set. You can change your choice any time with the button below.</p><p>Stars, progress and drawings are stored only in this device’s browser (localStorage) and are not sent to us. The Felfel assistant answers sensitive topics and homework locally and never sends them to any service.</p><p>Purchase links and external platforms are for parents only and follow those sites’ own policies.</p>',
+links:'<a href="index.html">🏠 Home</a> · <a href="parents.html">👨‍👩‍👧 Parent dashboard</a> · <a href="free-sample.html">🎁 Free sample</a>'}};
+function render(){var t=T[LANG];document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
+document.getElementById('langBtn').textContent=t.langBtn;
+document.getElementById('h').textContent=t.h;
+document.getElementById('body').innerHTML=t.body;
+document.getElementById('consentBtn').textContent=t.consent;
+document.getElementById('links').innerHTML=t.links;}
+function toggleLang(){LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('aff-lang',LANG)}catch(e){}render()}
+render();
+</script>
+<script src="assets/consent.js"></script>
+</body></html>

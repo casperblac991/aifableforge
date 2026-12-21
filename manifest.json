@@ -1,6 +1,7 @@
 {
   "name": "AI Fable Forge Kids",
   "short_name": "Fable Kids",
+  "description": "قصص وأغانٍ وألعاب وحروف للأطفال بالعربية والإنجليزية — Free Arabic & English kids stories, songs, games and letter tracing.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",

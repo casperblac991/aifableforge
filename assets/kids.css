@@ -102,3 +102,8 @@ button:disabled{opacity:.55;cursor:default}
 .memcard[aria-pressed=true]{outline:4px solid var(--gold)}
 .balloon{background:none;border:0;padding:0;line-height:1;z-index:3}
 @media(max-width:820px){header h1{font-size:1.05rem}.floaters{display:none}}
+
+/* Thorough QA 2026-12-21 */
+header nav a[aria-current=page]{background:linear-gradient(90deg,#f59e0b,#ffd166);color:#2a1800;border-color:var(--gold)}
+.mascotBtn{background:none;padding:0;margin:0;border-radius:50%}
+@media print{input,select,textarea,#enrich,#qr-strip,#gumroad-book,#free-sample,#gumroad-scam,.fb-ai-toggle,.fb-ai-panel,#analytics-consent-link,#analytics-consent-dialog{display:none!important}h2,h3,a,.story,.tag,.feedback{color:#000!important}}

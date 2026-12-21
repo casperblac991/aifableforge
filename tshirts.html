@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>لوّن تيشرتك | Color Your T-Shirt — AI Fable Forge Kids</title><meta name="description" content="Original AI-generated designs: color kids t-shirts for boys and girls free Arabic English — AI Fable Forge. Preview, customize, print your design.">
 <link rel="canonical" href="https://aifableforge.site/tshirts.html">
-<link rel="stylesheet" href="assets/kids.css?v=20261221d"><script src="assets/kids.js?v=20261221d"></script>
+<link rel="stylesheet" href="assets/kids.css?v=20261221e"><script src="assets/kids.js?v=20261221e"></script>
 <script src="assets/consent.js"></script>
 <style>.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.row button{font-size:1.05rem}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #0004;cursor:pointer;padding:0}
@@ -57,9 +57,11 @@ document.getElementById('aiLbl').textContent=ar?'🤖 تصاميم أصلية م
 document.getElementById('designs').innerHTML=DESIGNS[who].map((d,i)=>`<button class="${i===di?'gold':'alt'}" onclick="di=${i};onLang()">${d[0]} ${ar?d[1]:d[2]}</button>`).join('');
 document.getElementById('shirtLbl').textContent=ar?'🎨 لون التيشرت':'🎨 Shirt color';
 document.getElementById('inkLbl').textContent=ar?'✏️ لون الكتابة':'✏️ Text color';
-document.getElementById('shirtColors').innerHTML=SHIRTS.map(c=>`<button class="sw" style="background:${c}" aria-label="${c}" onclick="shirt='${c}';render()"></button>`).join('');
-document.getElementById('inkColors').innerHTML=INKS.map(c=>`<button class="sw" style="background:${c}" aria-label="${c}" onclick="ink='${c}';render()"></button>`).join('');
-document.getElementById('kidName').placeholder=ar?'اسمك على التيشرت (اختياري)':'Your name on the shirt (optional)';
+const CN={'#ffffff':['أبيض','white'],'#ffe3ec':['وردي فاتح','light pink'],'#dbeafe':['أزرق فاتح','light blue'],'#dcfce7':['أخضر فاتح','light green'],'#fef3c7':['أصفر فاتح','light yellow'],'#111827':['أسود','black'],'#7c3aed':['بنفسجي','purple'],'#f97316':['برتقالي','orange'],'#dc2626':['أحمر','red'],'#2563eb':['أزرق','blue'],'#16a34a':['أخضر','green'],'#9333ea':['بنفسجي غامق','dark purple'],'#ec4899':['وردي','pink'],'#f59e0b':['ذهبي','gold']};
+const cn=c=>(CN[c]||[c,c])[ar?0:1];
+document.getElementById('shirtColors').innerHTML=SHIRTS.map(c=>`<button class="sw" style="background:${c}" aria-label="${ar?'لون التيشرت':'Shirt colour'}: ${cn(c)}" aria-pressed="${c===shirt}" onclick="shirt='${c}';onLang()"></button>`).join('');
+document.getElementById('inkColors').innerHTML=INKS.map(c=>`<button class="sw" style="background:${c}" aria-label="${ar?'لون الكتابة':'Text colour'}: ${cn(c)}" aria-pressed="${c===ink}" onclick="ink='${c}';onLang()"></button>`).join('');
+document.getElementById('kidName').setAttribute('aria-label',ar?'اسمك على التيشرت (اختياري)':'Your name on the shirt (optional)');document.getElementById('size').setAttribute('aria-label',ar?'المقاس':'Size');document.getElementById('kidName').placeholder=ar?'اسمك على التيشرت (اختياري)':'Your name on the shirt (optional)';
 let sizes=ar?['3-4 سنوات','5-6 سنوات','7-8 سنوات','9-11 سنة','12-14 سنة']:['Age 3-4','Age 5-6','Age 7-8','Age 9-11','Age 12-14'];
 let sel=document.getElementById('size');let keep=sel.selectedIndex;sel.innerHTML=sizes.map(s=>`<option>${s}</option>`).join('');sel.selectedIndex=keep<0?1:keep;
 document.getElementById('printBtn').textContent=ar?'🖨️ اطبع تصميمي':'🖨️ Print my design';
@@ -69,4 +71,4 @@ document.getElementById('note').textContent=ar?'👨‍👩‍👧 للأهل: �
 render()}
 document.getElementById('kidName').addEventListener('input',render);
 document.getElementById('size').addEventListener('change',render);
-</script><script src="assets/kids-assistant.js?v=20261221d" defer></script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261221e" defer></script></body></html>

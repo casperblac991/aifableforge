@@ -52,10 +52,10 @@
     var d = new Date(iso);
     if (isNaN(d)) return '';
     try {
-      return new Intl.DateTimeFormat(l === 'ar' ? 'ar-EG' : 'en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric',
-        hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid', timeZoneName: 'short'
-      }).format(d);
+      var dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(String(iso).trim());
+      var opts = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' };
+      if (!dateOnly) { opts.hour = '2-digit'; opts.minute = '2-digit'; opts.timeZoneName = 'short'; }
+      return new Intl.DateTimeFormat(l === 'ar' ? 'ar-EG' : 'en-GB', opts).format(d);
     } catch (e) { return iso; }
   }
   function slug(text, i) {
