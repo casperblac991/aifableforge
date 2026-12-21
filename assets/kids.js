@@ -52,7 +52,7 @@ function pickVoice(){try{let vs=speechSynthesis.getVoices()||[];let pref=lang===
 function speechFallback(text){let id='speech-fallback';let box=document.getElementById(id);if(!box){box=document.createElement('p');box.id=id;box.className='feedback';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.style.cssText='position:fixed;inset-inline:14px;bottom:96px;z-index:10003;max-width:560px;margin:auto;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.35)';document.body.appendChild(box)}
 box.textContent=(lang==='ar'?'🔇 الصوت غير متاح على هذا الجهاز. اقرأ مع شخص كبير: ':'🔇 Voice is not available on this device. Read together: ')+text;clearTimeout(box._t);box._t=setTimeout(()=>box.remove(),7000)}
 function speak(text){if(!('speechSynthesis' in window)){speechFallback(text);return}
-let run=()=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=pickVoice();if(v)u.voice=v;else speechFallback(text);u.rate=.88;u.pitch=1.05;u.onerror=e=>{if(!e||(e.error!=='interrupted'&&e.error!=='canceled'))speechFallback(text)};speechSynthesis.speak(u)};
+let run=(retry)=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=retry?null:pickVoice();if(v)u.voice=v;u.rate=.88;u.pitch=1.05;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(!retry)run(true);else speechFallback(text)};speechSynthesis.speak(u)};
 if(speechSynthesis.getVoices().length)run();else{let done=false;let go=()=>{if(!done){done=true;run()}};speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',go,{once:true});setTimeout(go,700)}}
 document.addEventListener('DOMContentLoaded',applyLang);
 // ===== ALIVE: sounds, confetti, mascot, daily, progress =====
@@ -76,7 +76,7 @@ function floaters(){let d=document.createElement('div');d.className='floaters';d
 document.addEventListener('DOMContentLoaded',floaters);
 // character voices
 const VOICES={fox:{pitch:1.4,rate:.95},owl:{pitch:.8,rate:.8},bunny:{pitch:1.7,rate:1.05},bear:{pitch:.55,rate:.78}};
-function speakAs(text,who){if(!('speechSynthesis' in window)){speechFallback(text);return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v0=pickVoice();if(v0)u.voice=v0;let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;speechSynthesis.speak(u)}
+function speakAs(text,who,retry){if(!('speechSynthesis' in window)){speechFallback(text);return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v0=retry?null:pickVoice();if(v0)u.voice=v0;let v=VOICES[who]||VOICES.fox;u.pitch=v.pitch;u.rate=v.rate;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(!retry)speakAs(text,who,true);else speechFallback(text)};speechSynthesis.speak(u)}
 
 // ===== TOP-10 inspired: daily quest, badges, age path, PWA, theme =====
 const QUESTS={ar:[["📖 اقرأ قصة","stories.html"],["🎵 اسمع أغنية","music.html"],["🔢 العب حساباً","math.html"],["🧩 حل أحجية","riddles.html"],["🎮 العب لعبة","games.html"],["🌍 تعلّم معلومة","facts.html"],["✏️ تتبّع حرفاً","letters.html"]],
@@ -88,6 +88,7 @@ return `<h2>${t('quest')}</h2>`+items.map((it,i)=>`<label class="quest ${done.in
 function questDone(i,on){let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];
 if(on&&!done.includes(i)){done.push(i);awardOnce(key+'-'+i,2);if(done.length===3)confetti(90)}if(!on)done=done.filter(x=>x!==i);
 lsSet(key,JSON.stringify(done));let e=document.getElementById('quest');if(e)e.innerHTML=questHTML()}
+function creditQuestForPage(){try{let page=(location.pathname.split('/').pop()||'index.html');let q=QUESTS[lang],d=daySeed(),items=[q[d%q.length],q[(d+2)%q.length],q[(d+4)%q.length]];let i=items.findIndex(it=>it[1]===page);if(i<0)return false;let key='aff-quest-'+new Date().toDateString(),done=lsJSON(key,[]);if(!Array.isArray(done))done=[];if(done.includes(i))return false;done.push(i);lsSet(key,JSON.stringify(done));awardOnce(key+'-'+i,2);if(done.length===3)confetti(90);let e=document.getElementById('quest');if(e)e.innerHTML=questHTML();syncStars();return true}catch(e){return false}}
 const BADGES=[[5,"🌱","البداية","First steps"],[15,"⭐","نجم صاعد","Rising star"],[30,"🏅","بطل القصص","Story hero"],[50,"👑","ملك المغامرات","Adventure king"],[100,"🚀","أسطورة","Legend"]];
 function badgesHTML(){return `<h2>${t('badges')}</h2><div class="grid">`+BADGES.map(b=>{let ok=stars()>=b[0];
 return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1]:'🔒'}</div><h3>${lang==='ar'?b[2]:b[3]}</h3><p>${b[0]} ⭐</p></div>`}).join('')+'</div>'}
