@@ -25,7 +25,9 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID, window.wnwGaConfig ? window.wnwGaConfig({ anonymize_ip: true }) : { anonymize_ip: true });
+    var cfg = { anonymize_ip: true };
+    try { var q = new URLSearchParams(location.search); if (q.get('ga_internal') === '1') localStorage.setItem('wnw_internal_traffic', '1'); if (q.get('ga_internal') === '0') localStorage.removeItem('wnw_internal_traffic'); if (localStorage.getItem('wnw_internal_traffic') === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) cfg.traffic_type = 'internal'; if (q.get('ga_debug') === '1') cfg.debug_mode = true; } catch (e) {}
+    window.gtag('config', GA_ID, cfg);
   }
   if (choice === 'granted') loadGA();
   function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
