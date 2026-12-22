@@ -20,7 +20,9 @@ Two shared files do all the work; pages only carry truthful metadata:
   labelled "for parents" — no child accounts, no chat, no share SDKs.
 
 Pages using it today: `stories.html`, `storybook.html`, `library.html`,
-`explore.html`, `ai.html`, `facts.html`, `parents.html`, `free-sample.html`
+`explore.html`, `ai.html`, `facts.html`, `parents.html`, `free-sample.html`,
+`blog.html` and its articles (e.g. `story-walking-library-ar.html` /
+`story-walking-library-en.html`)
 (the last one adds `class="aff-light"` on `<body>` because it is a light page).
 
 ## Adding a new story/article (generator checklist)
@@ -38,6 +40,10 @@ Pages using it today: `stories.html`, `storybook.html`, `library.html`,
      date is known, use the date only.
    - `aff:modified` — date of the last real content change.
    - `aff:hero` — an existing image under `images/` (no hotlinked/expiering URLs).
+   - `aff:lang` — `ar` or `en` on single-language articles, so the template
+     chrome always matches the article language, never the stored site
+     preference. The visible byline must show date **and time** in a
+     `<time datetime="…">` element, matching `aff:published`.
    - `aff:section-ar` / `aff:section-en` — section name in both languages.
    - `aff:related` — `href|emoji|Arabic title|English title` entries separated
      by `;` (the page itself is filtered out automatically).

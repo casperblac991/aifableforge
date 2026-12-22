@@ -61,7 +61,7 @@ body.aff-light .aff-hero figcaption{background:#fff;color:#443a6e}
   .aff-hero img{aspect-ratio:16/10}
   .aff-byline,.aff-toc{padding:12px 14px}
   .aff-share,.aff-related,.aff-cta{padding:16px;margin:12px 0;border-radius:16px}
-  .aff-related .aff-grid{grid-template-columns:1fr 1fr}
+  .aff-related .aff-grid{grid-template-columns:1fr}
   .aff-btn{flex:1 1 auto;justify-content:center}
 }
 /* Tablet */
@@ -79,6 +79,10 @@ body.aff-light .aff-hero figcaption{background:#fff;color:#443a6e}
   .aff-share h2,.aff-related h2,.aff-cta h2{font-size:1.7rem}
   .aff-btn{padding:16px 28px;font-size:1.15rem}
   .aff-article :focus-visible{outline-width:6px;transform:scale(1.03)}
+}
+/* Touch devices (incl. phone desktop-mode width): one column */
+@media (max-width:1200px) and (pointer:coarse),(max-width:1200px) and (hover:none){
+  .aff-related .aff-grid{grid-template-columns:1fr!important}
 }
 @media (prefers-reduced-motion:reduce){
   .aff-progress{transition:none}

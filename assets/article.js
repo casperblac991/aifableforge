@@ -40,6 +40,8 @@
     return m ? m.getAttribute('content') : '';
   }
   function lang() {
+    var fixed = meta('aff:lang'); /* single-language article: content language wins */
+    if (fixed === 'ar' || fixed === 'en') return fixed;
     var l = (document.documentElement.lang || 'ar').toLowerCase();
     return l.indexOf('en') === 0 ? 'en' : 'ar'; /* Arabic default */
   }
@@ -65,8 +67,12 @@
   }
 
   var page = (location.pathname.split('/').pop() || 'index.html');
-  var published = meta('aff:published');   /* truthful ISO from git history */
-  var modified = meta('aff:modified');
+  function metaProp(name) {
+    var m = document.querySelector('meta[property="' + name + '"]');
+    return m ? m.getAttribute('content') : '';
+  }
+  var published = meta('aff:published') || metaProp('article:published_time');
+  var modified = meta('aff:modified') || metaProp('article:modified_time');
   var hero = meta('aff:hero');
   var section = { ar: meta('aff:section-ar'), en: meta('aff:section-en') };
   var related = meta('aff:related').split(';').filter(Boolean).map(function (r) {
