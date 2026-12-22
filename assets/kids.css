@@ -118,3 +118,6 @@ header nav{mask-image:linear-gradient(to left,transparent,#000 28px,#000 calc(10
 @media(max-width:820px){.nav-hint{display:block}}
 .progressbar{position:relative}
 @media print{body{padding-bottom:0}.nav-hint{display:none!important}}
+
+/* Phone nav fix 2026-12-23: wrap pills, never clip */
+@media(max-width:820px){header nav,nav{flex-wrap:wrap!important;overflow-x:visible!important;mask-image:none!important;-webkit-mask-image:none!important}.nav-hint{display:none!important}}
