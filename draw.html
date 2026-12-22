@@ -71,7 +71,7 @@ brush:"🖌️ Brush",fill:"🪣 Fill",stamp:"⭐ Stickers",eraser:"🧽 Eraser"
 undo:"↩️ Undo",clear:"🗑️ Clear all",save:"💾 Save to my gallery",contest:"🏆 Enter contest",dl:"⬇️ Download PNG",print:"🖨️ Print my art",
 contestH:"🏆 Best Picture Contest — This Week",contestP:"Save your art with the contest button and tap ⭐ on pictures you love. The most-starred picture wins the Champion of the Week badge! Everything stays on your device — no names, no data.",
 galH:"🖼️ My Art Gallery",saved:"🎉 Saved to your gallery!",entered:"🏆 Your picture entered the contest! Good luck, artist",empty:"No pictures yet — draw your first one and save it!",vote:"⭐ Vote",del:"🗑️",winner:"👑 Champion of the Week",nowinner:"No entries this week yet — be the first artist!",open:"✏️ Keep coloring"}};
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),oc=document.getElementById('outline').getContext('2d');
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d')||new Proxy({canvas:null},{get:function(o,k){return k in o?o[k]:function(){}},set:function(){return true}}),oc=document.getElementById('outline').getContext('2d')||ctx;
 let color='#e63946',brush=10,tool='brush',stamp='⭐',drawing=false,last=null,history=[],tpl='fox';
 const COLORS=['#e63946','#ff7b00','#ffd166','#06d6a0','#118ab2','#7c3aed','#ec4899','#8b5a2b','#000000','#ffffff','#00d4ff','#90e0a0','#ffb3c6','#a2d2ff','#f4a261','#2a9d8f'];
 function base(){ctx.fillStyle='#fff';ctx.fillRect(0,0,800,600)}

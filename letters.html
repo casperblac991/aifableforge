@@ -97,7 +97,7 @@ const COLORS=["#7c3aed","#ec4899","#f59e0b","#059669","#0284c7","#dc2626"];
 let cur=0,color=COLORS[0],guideOn=true,drawing=false,last=null,samples=[],covered=0,celebrated=false,activePtr=null,kb={x:320,y:250},kbOn=false;
 const COLOR_NAMES={ar:['بنفسجي','وردي','برتقالي','أخضر','أزرق','أحمر'],en:['purple','pink','orange','green','blue','red']};
 const guide=document.getElementById('guide'),ink=document.getElementById('ink');
-const gtx=guide.getContext('2d'),itx=ink.getContext('2d');
+const gtx=guide.getContext('2d')||new Proxy({canvas:null},{get:function(o,k){return k in o?o[k]:function(){}},set:function(){return true}}),itx=ink.getContext('2d')||gtx;
 function doneList(){let d=lsJSON(doneKey(),[]);if(!Array.isArray(d))return[];const valid=new Set(LETTERS.map(L=>L[0]));return[...new Set(d.filter(x=>valid.has(x)))]}
 
 /* Stroke order guides: each letter = list of strokes, each stroke = list of
