@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصة فلفل التفاعلية | AI Fable Forge</title>
+<meta name="description" content="قصة أطفال تفاعلية مجانية بالعربية والإنجليزية: اقرأ، اختر، والعب لعبة المطابقة في النهاية.">
+<link rel="canonical" href="https://aifableforge.site/interactive-storybook.html">
+<link rel="alternate" hreflang="ar" href="https://aifableforge.site/interactive-storybook.html">
+<link rel="alternate" hreflang="en" href="https://aifableforge.site/interactive-storybook.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://aifableforge.site/interactive-storybook.html">
+<style>
+:root{--bg:#fff8ec;--ink:#2b2140;--accent:#ff7a45;--accent2:#3aa99e;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center}h1{font-size:clamp(26px,6vw,40px);margin:12px 0 4px}
+.sub{opacity:.8;margin:0 0 16px}
+.lang{display:flex;gap:8px;justify-content:center;margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 22px;background:var(--accent);color:#fff;font-weight:700;min-height:48px}
+button.secondary{background:var(--accent2)}button.ghost{background:#eee6d8;color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 8px 30px rgba(43,33,64,.10);text-align:center}
+.scene{font-size:clamp(64px,18vw,110px);line-height:1.15}
+.text{font-size:clamp(19px,4.5vw,24px);line-height:1.9;min-height:5.4em}
+.progress{height:10px;background:#eee6d8;border-radius:99px;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;background:var(--accent2);width:0;transition:width .3s}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.choices{display:grid;gap:10px;margin-top:14px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.match button{background:#f3ecdd;color:var(--ink);font-size:20px}
+.match button.ok{background:#cdeedd}.match button.sel{outline:3px solid var(--accent)}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.links a{background:var(--ink);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:700}
+.stars{font-size:28px;letter-spacing:4px}
+@media(max-width:480px){.card{padding:18px}.nav button{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="scene" aria-hidden="true">🌶️⭐</div>
+<h1 id="title">فلفل والنجمة الضائعة</h1>
+<p class="sub" id="subtitle">قصة تفاعلية مجانية: اقرأ، اختر الطريق، والعب في النهاية</p>
+<div class="lang">
+<button class="ghost" id="btnAr" type="button">العربية</button>
+<button class="ghost" id="btnEn" type="button">English</button>
+</div>
+</header>
+
+<section class="card" aria-live="polite">
+<div class="scene" id="scene">🌙</div>
+<p class="text" id="text"></p>
+<div class="choices" id="choices"></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="nav">
+<button class="secondary" id="prev" type="button">السابق</button>
+<button id="next" type="button">التالي</button>
+</div>
+</section>
+
+<section class="card" id="game" hidden style="margin-top:18px">
+<h2 id="gameTitle">لعبة المطابقة 🎮</h2>
+<p id="gameHint">اضغط الكلمة ثم الصورة الصحيحة</p>
+<div class="stars" id="stars"></div>
+<div class="match" id="match"></div>
+<p id="gameMsg"></p>
+</section>
+
+<div class="links">
+<a id="giftsLink" href="gifts.html?utm_source=interactive-storybook&utm_medium=onsite&utm_campaign=fable-free">🎁 هدايا مجانية للأطفال</a>
+<a id="sampleLink" href="free-sample.html?utm_source=interactive-storybook&utm_medium=onsite&utm_campaign=fable-free">📖 عينة مجانية للوالدين</a>
+<a id="homeLink" href="./">🏠 الرئيسية</a>
+</div>
+</main>
+<script>
+const S={
+ar:{dir:"rtl",title:"فلفل والنجمة الضائعة",sub:"قصة تفاعلية مجانية: اقرأ، اختر الطريق، والعب في النهاية",prev:"السابق",next:"التالي",finish:"العب الآن 🎮",
+pages:[
+["🌙","في ليلة هادئة، رأى فلفل نجمة صغيرة تسقط خلف التل. قال: «سأعيدك إلى السماء!»"],
+["🦉","في الطريق قابل البومة الحكيمة. قالت: «النجمة تخاف الظلام، خذ معك نورًا وصديقًا»."],
+["CHOICE","أمام فلفل طريقان. أي طريق يختار؟"],
+["🐢","اختار فلفل الطريق الآمن، وساعد السلحفاة الصغيرة على عبور النهر. شكرته وأعطته صدفة تلمع في الظلام."],
+["⭐","وصل فلفل إلى التل، ورفع النجمة بالصدفة اللامعة. ضحكت النجمة وعادت إلى السماء."],
+["🌈","قال فلفل: «المساعدة الصغيرة تصنع نورًا كبيرًا». ومنذ ذلك اليوم، صارت النجمة تلمع له كل ليلة. النهاية"]],
+choices:["🌳 الطريق الآمن بين الأشجار","⛰️ الطريق السريع فوق الصخور"],
+choiceReply:"اختيار جميل! فلفل يحب الطريق الآمن ويساعد أصدقاءه في الطريق. اضغط التالي.",
+game:"لعبة المطابقة 🎮",hint:"اضغط الكلمة ثم الصورة الصحيحة",win:"أحسنت! طابقت كل الكلمات ⭐⭐⭐",
+words:[["نجمة","⭐"],["بومة","🦉"],["سلحفاة","🐢"],["قمر","🌙"]]},
+en:{dir:"ltr",title:"Felfel and the Lost Star",sub:"A free interactive story: read, choose the path, then play",prev:"Back",next:"Next",finish:"Play now 🎮",
+pages:[
+["🌙","On a quiet night, Felfel saw a little star fall behind the hill. “I will take you back to the sky!” he said."],
+["🦉","On the way he met the wise owl. “The star is afraid of the dark,” she said. “Take light and a friend with you.”"],
+["CHOICE","Two paths lay ahead of Felfel. Which one should he take?"],
+["🐢","Felfel chose the safe path and helped a little turtle cross the river. She thanked him with a shell that glows in the dark."],
+["⭐","Felfel reached the hill and lifted the star with the glowing shell. The star laughed and flew back to the sky."],
+["🌈","“A small kindness makes a big light,” said Felfel. From that night on, the star twinkled for him every evening. The End"]],
+choices:["🌳 The safe path through the trees","⛰️ The fast path over the rocks"],
+choiceReply:"Great choice! Felfel likes the safe path and helps his friends along the way. Tap Next.",
+game:"Matching game 🎮",hint:"Tap a word, then tap the right picture",win:"Well done! You matched every word ⭐⭐⭐",
+words:[["star","⭐"],["owl","🦉"],["turtle","🐢"],["moon","🌙"]]}
+};
+let lang=new URLSearchParams(location.search).get("lang")==="en"?"en":"ar",page=0,chosen=false,sel=null,done=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const d=S[lang];document.documentElement.lang=lang;document.documentElement.dir=d.dir;
+ $("title").textContent=d.title;$("subtitle").textContent=d.sub;
+ $("prev").textContent=d.prev;$("next").textContent=page===d.pages.length-1?d.finish:d.next;
+ $("prev").disabled=page===0;
+ $("giftsLink").textContent=lang==="en"?"🎁 Free gifts for kids":"🎁 هدايا مجانية للأطفال";
+ $("giftsLink").href="gifts.html"+(lang==="en"?"?lang=en&":"?")+"utm_source=interactive-storybook&utm_medium=onsite&utm_campaign=fable-free";
+ $("sampleLink").textContent=lang==="en"?"📖 Free sample for parents":"📖 عينة مجانية للوالدين";
+ $("sampleLink").href="free-sample.html"+(lang==="en"?"?lang=en&":"?")+"utm_source=interactive-storybook&utm_medium=onsite&utm_campaign=fable-free";
+ $("homeLink").textContent=lang==="en"?"🏠 Home":"🏠 الرئيسية";$("homeLink").href="./"+(lang==="en"?"?lang=en":"");
+ const p=d.pages[page];
+ $("scene").textContent=p[0]==="CHOICE"?"🛤️":p[0];
+ $("text").textContent=p[1];
+ $("bar").style.width=((page+1)/d.pages.length*100)+"%";
+ const c=$("choices");c.innerHTML="";
+ if(p[0]==="CHOICE"&&!chosen){
+   $("next").disabled=true;
+   d.choices.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;
+     b.onclick=()=>{chosen=true;$("text").textContent=d.choiceReply;$("next").disabled=false;c.innerHTML="";};
+     c.appendChild(b);});
+ }else{$("next").disabled=false;}
+ $("game").hidden=page!==d.pages.length-1;
+ if(page===d.pages.length-1)buildGame();
+}
+function buildGame(){
+ const d=S[lang];$("gameTitle").textContent=d.game;$("gameHint").textContent=d.hint;
+ $("stars").textContent="⭐".repeat(done);$("gameMsg").textContent=done===d.words.length?d.win:"";
+ const m=$("match");if(m.dataset.lang===lang&&m.children.length)return;
+ m.dataset.lang=lang;m.innerHTML="";sel=null;done=0;$("stars").textContent="";
+ const pics=[...d.words].sort(()=>0.5-Math.random());
+ d.words.forEach((w,i)=>{
+   const wb=document.createElement("button");wb.type="button";wb.textContent=w[0];wb.dataset.emoji=w[1];
+   wb.onclick=()=>{sel=wb;[...m.children].forEach(x=>x.classList.remove("sel"));wb.classList.add("sel");};
+   const pb=document.createElement("button");pb.type="button";pb.textContent=pics[i][1];pb.dataset.emoji=pics[i][1];
+   pb.onclick=()=>{if(!sel||pb.classList.contains("ok"))return;
+     if(sel.dataset.emoji===pb.dataset.emoji){sel.classList.add("ok");pb.classList.add("ok");sel.disabled=pb.disabled=true;sel=null;done++;
+       $("stars").textContent="⭐".repeat(done);
+       if(done===d.words.length)$("gameMsg").textContent=d.win;}
+     else{$("gameMsg").textContent="↩️";}};
+   m.append(wb,pb);
+ });
+}
+$("next").onclick=()=>{const d=S[lang];if(page<d.pages.length-1){page++;render();}else{$("game").scrollIntoView({behavior:"smooth"});}};
+$("prev").onclick=()=>{if(page>0){page--;render();}};
+$("btnAr").onclick=()=>{lang="ar";page=0;chosen=false;$("match").innerHTML="";render();};
+$("btnEn").onclick=()=>{lang="en";page=0;chosen=false;$("match").innerHTML="";render();};
+render();
+</script>
+</body>
+</html>
