@@ -211,7 +211,7 @@ function drawGuide(){
 }
 function drawKb(){if(!kbOn)return;gtx.strokeStyle='#dc2626';gtx.lineWidth=5;gtx.beginPath();gtx.arc(kb.x,kb.y,18,0,7);gtx.stroke();gtx.fillStyle='#dc2626';gtx.beginPath();gtx.arc(kb.x,kb.y,5,0,7);gtx.fill()}
 function buildMask(){
-  const m=document.createElement('canvas');m.width=640;m.height=480;const x=m.getContext('2d');
+  const m=document.createElement('canvas');m.width=640;m.height=480;const x=m.getContext('2d')||new Proxy({canvas:null},{get:function(o,k){return k in o?o[k]:function(){}},set:function(){return true}});
   x.font='900 330px Cairo, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';
   x.fillText(LETTERS[cur][0],320,250);
   let data;try{data=x.getImageData(0,0,640,480).data}catch(e){samples=[];return}

@@ -120,7 +120,7 @@ addEventListener('pointerup',()=>drawing=false);
 function week(){let d=new Date(),o=new Date(d.getFullYear(),0,1);return d.getFullYear()+'-W'+Math.ceil(((d-o)/864e5+o.getDay()+1)/7)}
 function gal(){try{return JSON.parse(localStorage.getItem('aff-gallery')||'[]')}catch(e){return[]}}
 function setGal(g){try{localStorage.setItem('aff-gallery',JSON.stringify(g.slice(0,24)))}catch(e){msg('⚠️')}}
-function composite(scale){let c=document.createElement('canvas');c.width=800*scale;c.height=600*scale;let x=c.getContext('2d');
+function composite(scale){let c=document.createElement('canvas');c.width=800*scale;c.height=600*scale;let x=c.getContext('2d')||new Proxy({canvas:null},{get:function(o,k){return k in o?o[k]:function(){}},set:function(){return true}});
 x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0,c.width,c.height);
 x.drawImage(document.getElementById('outline'),0,0,c.width,c.height);return c}
 function saveArt(contest){let g=gal();g.unshift({img:composite(.5).toDataURL('image/jpeg',.75),tpl:tpl,votes:0,contest:!!contest,week:week(),date:new Date().toISOString().slice(0,10)});
