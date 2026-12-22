@@ -15,11 +15,11 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 document.querySelectorAll('[data-tph]').forEach(e=>e.placeholder=t(e.dataset.tph));
 let b=document.getElementById('langBtn');if(b)b.textContent=lang==='ar'?'🇬🇧 English':'🇸🇦 العربية';
-syncStars();markCurrentNav();document.querySelectorAll('.nav-hint').forEach(e=>e.textContent=lang==='ar'?'↔ مرّر لترى كل الأنشطة':'↔ Swipe to see every activity');if(window.onLang)onLang();}
+syncStars();markCurrentNav();document.querySelectorAll('header nav a,footer a').forEach(function(a){var href=a.getAttribute('href');if(!href||href.indexOf('://')>-1||href.charAt(0)==='#'||a.hasAttribute('hreflang'))return;var clean=href.split('?')[0];if(clean&&clean.slice(-5)!=='.html'&&clean!=='/'&&clean!=='index.html')return;a.setAttribute('href',lang==='en'?clean+'?lang=en':clean)});document.querySelectorAll('.nav-hint').forEach(e=>e.textContent=lang==='ar'?'↔ مرّر لترى كل الأنشطة':'↔ Swipe to see every activity');if(window.onLang)onLang();}
 function markCurrentNav(){let page=(location.pathname.split('/').pop()||'index.html');if(page==='')page='index.html';
 document.querySelectorAll('header nav a').forEach(a=>{let cur=a.getAttribute('href')===page;
 if(cur){a.setAttribute('aria-current','page');try{let nav=a.parentElement;nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.clientWidth)/2}catch(e){}}else a.removeAttribute('aria-current')})}
-function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);applyLang();}
+function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);try{history.replaceState(null,'',location.pathname+(lang==='en'?'?lang=en':''))}catch(e){}applyLang();if(window.affApplyMeta)affApplyMeta(lang);}
 function stars(){return lsNum('aff-stars')}
 function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key)){syncStars();return false}a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);syncStars();return true}
 function syncStars(){try{let s=stars();let e=document.getElementById('stars');if(e)e.textContent='⭐ '+s;

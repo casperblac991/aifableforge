@@ -53,10 +53,24 @@ Pages using it today: `stories.html`, `storybook.html`, `library.html`,
 3. Include the shared template:
    `<link rel="stylesheet" href="assets/article.css">` and
    `<script src="assets/article.js" defer></script>`.
-4. Add the page to `sitemap.xml` (truthful `lastmod`), the nav in
+4. International visibility (real languages only, never fake alternates):
+   - Single-language article with a real translation: publish the pair as
+     separate URLs (e.g. `story-x-ar.html` / `story-x-en.html`), each
+     self-canonical, with reciprocal `hreflang="ar"` + `hreflang="en"` +
+     `hreflang="x-default"` (Arabic default) links, `og:locale` +
+     `og:locale:alternate`, and JSON-LD `inLanguage` matching the page.
+   - Bilingual JS page (Arabic/English toggle): Arabic is the bare URL,
+     English is the same page with `?lang=en`; it must carry the three
+     hreflang links above and the `aff-i18n` head script so canonical,
+     `og:url`, title and description follow `?lang=`.
+   - A page with both languages stacked and no language URL (e.g.
+     `privacy.html`) gets **no** hreflang — only `inLanguage: ["ar","en"]`.
+   - Never remove the Search Console verification meta on `index.html`.
+5. Add the page to `sitemap.xml` (truthful `lastmod`, both language URLs
+   with `xhtml:link` hreflang alternates for a real pair), the nav in
    `assets/kids.js` if it is a main section, and the precache list in `sw.js`
    (bump the cache version, e.g. `aff-v14`).
-5. Verify live as a visitor: Arabic and English both correct (Arabic letters
+6. Verify live as a visitor: Arabic and English both correct (Arabic letters
    joined, English A–Z intact), phone/tablet/desktop/TV widths, byline date
    and time shown, TOC anchors work, share copy works, related + free-sample
    CTA links open, consent banner still gates GA, no console errors.
