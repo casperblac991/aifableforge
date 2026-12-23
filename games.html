@@ -32,7 +32,7 @@ main{position:relative;z-index:2}
 .memgrid button.memcard:focus-visible{outline:5px solid var(--gold);outline-offset:3px}
 .memgrid button.memcard[aria-pressed="true"]{background:#14532d;border-color:var(--green)}
 .memgrid button.memcard:disabled{opacity:1;cursor:default}
-@media(max-width:600px){#gameArea .balloon-target{width:68px;height:68px;font-size:54px}.memgrid button.memcard{min-height:72px}}
+@media (max-width:600px),(pointer:coarse) and (max-width:1200px){#gameArea .balloon-target{width:68px;height:68px;font-size:54px}.memgrid button.memcard{min-height:72px}}
 @media(prefers-reduced-motion:reduce){#gameArea .balloon-target{animation:none}}
 </style>
 <script>header()</script><main>
