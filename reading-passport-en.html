@@ -41,7 +41,7 @@ try{done=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 function render(){document.querySelectorAll('.stamp-card').forEach(function(c){var d=+c.dataset.day,on=done.indexOf(d)>-1;c.classList.toggle('done',on);var b=c.querySelector('.stamp-btn');b.textContent=on?"Stamped \u2b50":"Stamp it";b.setAttribute('aria-pressed',on)});
 document.getElementById('count').textContent=done.length;document.getElementById('barFill').style.width=(done.length/14*100)+'%';
 var full=done.length>=14;document.getElementById('certText').textContent=full?"Our hero completed 14 days of family reading. Well done \u2014 keep reading every day!":"Complete all 14 stamps to unlock the certificate here.";document.getElementById('certPrint').hidden=!full;}
-document.querySelectorAll('[data-stamp]').forEach(function(b){b.addEventListener('click',function(){var d=+b.dataset.stamp,i=done.indexOf(d);if(i>-1)done.splice(i,1);else done.push(d);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}render();try{if(window.gtag)gtag('event','passport_stamp',{day:d,total:done.length,lang:'en'})}catch(e){}})});
+document.querySelectorAll('[data-stamp]').forEach(function(b){b.addEventListener('click',function(){var d=+b.dataset.stamp,i=done.indexOf(d);if(i>-1)done.splice(i,1);else done.push(d);try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}render();})});
 document.getElementById('resetBtn').addEventListener('click',function(){done=[];try{localStorage.removeItem(KEY)}catch(e){}render()});
 document.getElementById('copyBtn').addEventListener('click',function(){var u="https://aifableforge.site/reading-passport-en.html?utm_source=share&utm_medium=parent_share&utm_campaign=reading_passport_2026";if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){document.getElementById('copyMsg').textContent="Copied \u2705"})});
 document.getElementById('pp-form').addEventListener('submit',async function(e){e.preventDefault();var m=document.getElementById('pp-msg');
@@ -49,7 +49,7 @@ if(!document.getElementById('pp-adult').checked){m.textContent="I am a parent or
 if(!document.getElementById('pp-consent').checked){m.textContent="Please tick consent first";return}
 var email=document.getElementById('pp-email').value.trim().toLowerCase();
 try{var r=await fetch('https://mtirzcuntupkuavmjtcv.supabase.co/rest/v1/rpc/subscribe_to_newsletter',{method:'POST',headers:{apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU',Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im10aXJ6Y3VudHVwa3Vhdm1qdGN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzcyMDEwNjEsImV4cCI6MjA5Mjc3NzA2MX0.npI70eZJU5PB-Si0cST_iYJnRFzomn8tBx1IeVU7wHU','Content-Type':'application/json'},body:JSON.stringify({p_email:email,p_source:'fable-reading-passport-en',p_consent:true})});
-if(!r.ok)throw 0;m.textContent="Subscribed \u2705 Thank you";try{if(window.gtag)gtag('event','generate_lead',{source:'reading_passport_en'})}catch(_e){}e.target.reset();
+if(!r.ok)throw 0;m.textContent="Subscribed \u2705 Thank you";try{if(window.gtag)gtag('event','qualify_lead',{source:'reading_passport_en',lead_type:'parents_email',platform:'fable'})}catch(_e){}e.target.reset();
 }catch(_e){m.textContent="Could not subscribe now, please try later"}});
 render();
 </script></body></html>
