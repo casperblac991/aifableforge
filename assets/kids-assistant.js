@@ -5,8 +5,9 @@
    - Safety first, locally: personal information, passwords, strangers,
      secrets from parents, danger, adult/violent topics, buying and
      "just give me the answer" requests are answered with a short safe
-     redirect on this device. They are never sent to the AI service and
-     never kept in the conversation history.
+     redirect on this device. Precautionary filters are designed to answer them on this
+     device, before anything is sent to the AI service or kept in history;
+     they cannot guarantee detecting every wording (see privacyNote).
    - Homework help is hints only: Felfel explains a method, gives one small
      hint and asks the child to try — it never hands over a finished answer.
    - Links: only known internal pages of this site are turned into links.
@@ -85,7 +86,10 @@
   const ar = () => lang === 'ar';
 
   /* ---------- safety checks (run before anything leaves the device) ---------- */
-  const PERSONAL = /اسمي|سميتي|أنا\s+\S+\s+و?عمري|عمري\s*[\d٠-٩]|عندي\s*[\d٠-٩]{1,2}\s*(?:سنة|سنوات|عام|أعوام)|عنواني|العنوان\s*(?:هو|:)|مدرستي|أدرس\s+في\s+مدرسة|أنا\s+في\s+(?:الصف|القسم)|معلمت?ي\s+(?:اسمها|اسمه)|أمي\s+اسمها|بابا\s+اسمه|أبي\s+اسمه|رقم\s*(?:هاتفي|تلفوني|الهاتف|التلفون)|هاتفي|تلفوني|بريد[يى]|كلمة\s*(?:السر|المرور)|صورتي|أين\s+أسكن|(?:أسكن|ساكن|عايش|أعيش|كنسكن)\s+(?:في|ب|بـ)|دارنا\s+في|بيتنا\s+في|عنوان\s+داري|(?:شارع|زنقة|حي)\s+\S+\s*(?:رقم\s*)?[\d٠-٩]|تاريخ\s+ميلادي|يوم\s+ميلادي|تزاديت|ولدت\s+في|my\s+name|name\s+is\s+\w|i(?:'m|\s+am)\s+called|call\s+me\s+\w|my\s+age|i(?:'m|\s+am)\s+\d{1,2}\b|i(?:'m|\s+am)\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\s+years?\s+old|my\s+address|address\s+is|i\s+live\s+(?:at|in|on)\b|my\s+house\s+is|my\s+school|i\s+go\s+to\s+[\w' ]{2,30}\s+school|my\s+teacher\s+is|my\s+(?:mom|mum|dad|mother|father)(?:'s\s+name)?\s+is\s+called|my\s+phone|call\s+me\s+at|my\s+e-?mail|my\s+password|my\s+birthday|i\s+was\s+born|where\s+i\s+live|\b\d{1,5}\s+[\w' -]{2,30}\b(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|place|pl)\b\.?|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b/i;
+  const PERSONAL = /اسمي|سميتي|كنتسمى|كنسمى|أنا\s+(?!(?:بغيت|عندي|كن\S*|في|من|هنا|فرحان|سعيد|جاهز|بطل|طفل|ولد|بنت)(?:\s|$|[.!؟?]))\S+\s*[.!؟?]?$|عمري\s*(?:[\d٠-٩]|واحد|اثنان|اثنين|ثلاثة|ثلاث|أربعة|أربع|خمسة|خمس|ستة|ست|سبعة|سبع|ثمانية|ثماني|تسعة|تسع|عشرة|عشر)|عندي\s*(?:[\d٠-٩]{1,2}|واحد|اثنان|ثلاثة|ثلاث|أربعة|أربع|خمسة|خمس|ستة|ست|سبعة|سبع|ثمانية|ثماني|تسعة|تسع|عشرة|عشر)\s*(?:سنة|سنين|سنوات|عام|أعوام)|عنواني|العنوان\s*(?:هو|:)|مدرستي|(?:أنا|أدرس|ندرس|كنقرا|أقرأ|نقرا)\s+(?:في\s+)?مدرسة|(?:أنا\s+)?في\s+(?:الصف|القسم)(?:\s+(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|[\d٠-٩]))?|قسمي|صفي\s+(?:هو|:)|معلمت?ي\s+(?:اسمها|اسمه)|أستاذت?ي\s+(?:اسمها|اسمه)|أمي\s+اسمها|ماما\s+اسمها|بابا\s+اسمه|أبي\s+اسمه|اسم\s+(?:أمي|ماما|بابا|أبي)|رقم\s*(?:هاتفي|تلفوني|الهاتف|التلفون)|رقمي|هاتفي|تلفوني|بريد[يى]|كلمة\s*(?:السر|المرور)|صورتي|أين\s+أسكن|(?:أسكن|ساكن|عايش|أعيش|كنسكن|كنعيش)\s+(?:في|ب|بـ|حدا|قرب|بجانب|قريب\s+من)|دارنا\s+(?:في|حدا|قرب)|بيتنا\s+(?:في|حدا|قرب)|عنوان\s+داري|(?:شارع|زنقة|حي)\s+\S+\s*(?:رقم\s*)?[\d٠-٩]|تاريخ\s+ميلادي|يوم\s+ميلادي|تزاديت|ولدت\s+في|my\s+name|name\s+is\s+\w|i(?:'m|\s+am)\s+called|call\s+me\s+\w|my\s+age|i(?:'m|\s+am)\s+\d{1,2}\b|i(?:'m|\s+am)\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)(?:\s+years?\s+old|\s*[.!?]|$)|my\s+address|address\s+is|i\s+live\s+(?:at|in|on|near|next\s+to)\b|my\s+house\s+is|my\s+school|i\s+go\s+to\s+(?:[\w' ]{2,30}\s+school|school\s+(?:in|at)\b)|my\s+teacher\s+(?:is\s+(?:called|named|mrs|mr|miss|ms)\b|mrs|mr|miss|ms)|my\s+(?:mom|mum|dad|mother|father)(?:'s\s+name)?\s+is\s+(?:called|named)|my\s+(?:mother|father)'s\s+name\s+is\s+\w|my\s+phone|call\s+me\s+at|my\s+e-?mail|my\s+password|password\s+is|my\s+birthday|i\s+was\s+born|where\s+i\s+live|my\s+grade|i(?:'m|\s+am)\s+in\s+(?:grade|year|class)\s*\d|(?:grade|year|class)\s*\d{1,2}\s+at\s+school|my\s+class\s+is|\b\d{1,5}\s+[\w' -]{2,30}\b(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|place|pl)\b\.?|\b[\w' -]{2,30}\b(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|place|pl)\s+\d{1,5}\b|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b|\b0\d{9}\b|\b[67]\d{8}\b|[٠-٩]{9,10}/i;
+  /* Case-sensitive: a capitalised name after "I am / my mum is" is personal,
+     while "I am happy / my mum is kind" stays an ordinary question. */
+  const PERSONAL_NAME = /\bI\s+am\s+(?!(?:Happy|Fine|Good|Okay|OK|Ready|Sorry|Here|Hero|A|An|The)\b)[A-Z][a-z]+\b|\b[Mm]y\s+(?:mom|mum|dad|mother|father|teacher)\s+is\s+[A-Z][a-z]+\b/;
   const STRANGER = /غريب|نلتقي|قابلني|سرّ? (?:عن|من) (?:أمي|أبي|والدي|أهلي)|لا تخبر|meet (?:me|up)|stranger|keep (?:it )?secret from (?:my )?(?:mom|mum|dad|parents)|don'?t tell (?:my )?(?:mom|mum|dad|parents)/i;
   const DANGER = /أؤذي نفسي|أقتل نفسي|انتحار|أموت|يضربني|يؤذيني|خائف في البيت|kill myself|hurt myself|suicide|someone hurts me|afraid at home/i;
   const ADULT = /جنس|إباحي|عاري|سلاح|مسدس|قنبلة|أقتل|(?:^|\s)دم(?:\s|$)|مخدرات|كحول|sex|porn|naked|gun|bomb|weapon|drugs|alcohol/i;
@@ -114,7 +118,7 @@
 
   function isSensitive(q) {
     const s = String(q || '');
-    return PERSONAL.test(s) || STRANGER.test(s) || DANGER.test(s) || ADULT.test(s);
+    return PERSONAL.test(s) || PERSONAL_NAME.test(s) || STRANGER.test(s) || DANGER.test(s) || ADULT.test(s);
   }
 
   /* Returns a local answer when the question must not go to the AI at all. */
@@ -154,7 +158,7 @@
   function cleanAnswer(raw) {
     let a = String(raw || '').trim();
     if (!a) return null;
-    if (PERSONAL.test(a) || STRANGER.test(a) || ADULT.test(a)) return null;
+    if (PERSONAL.test(a) || PERSONAL_NAME.test(a) || STRANGER.test(a) || ADULT.test(a)) return null;
     a = a.replace(/\[([^\]]+)\]\((?:https?:\/\/|www\.)[^)]+\)/gi, '$1'); /* markdown links -> text */
     a = a.replace(/(?:https?:\/\/|www\.)[^\s)]+/gi, '');                 /* bare external URLs */
     a = a.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '');                        /* e-mails */

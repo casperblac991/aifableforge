@@ -109,7 +109,7 @@ return `<div class="tile ${ok?'':'locked'}"><div style="font-size:56px">${ok?b[1
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
 return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js?v=20261221j',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}).catch(()=>{})}
+/* Service worker registration lives in consent.js (loaded on every page). */
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
 // ===== ENRICH: every page gets multiple useful sections =====
@@ -162,6 +162,6 @@ if(window[m[1]])return Promise.resolve(window[m[1]]);
 return AFFAudio.load(m[0]).then(function(){if(!window[m[1]])throw new Error('audio asset empty');return window[m[1]]})}
 
 // Conversion tracking (parents' purchase / free-sample clicks only; no child data)
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||'';
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||(a.classList&&a.classList.contains('book-gift-link'))||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||''; /* book-gift links fire their own richer purchase_click inline: skip here so one click = one event */
 var ev=a.hasAttribute('data-ga-starter')?'starter_activity_click':(/gumroad\.com\//i.test(h)?'purchase_click':(/free-sample|gifts\.html/i.test(h)?'free_sample_click':(/paypal\.com/i.test(h)?'checkout_click':null)));
 if(ev&&window.wnwGaEvent)window.wnwGaEvent(ev,{link_url:h.slice(0,120),page_type:(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),transport_type:'beacon'});});

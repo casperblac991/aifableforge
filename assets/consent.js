@@ -20,6 +20,10 @@
     if (window.__analyticsLoaded) return;
     window.__analyticsLoaded = true;
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    /* Re-granting after a withdrawal reuses the one script + config already
+       on the page: no duplicate GA script, config or page_view. */
+    if (window.__analyticsScriptLoaded) return;
+    window.__analyticsScriptLoaded = true;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -63,11 +67,20 @@
     d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') d.remove(); });
     var yesBtn = document.getElementById('analytics-consent-yes'); if (yesBtn) yesBtn.focus();
     document.getElementById('analytics-consent-yes').onclick = function () {
-      try { localStorage.setItem(KEY, 'granted'); } catch (e) {}
+      try { localStorage.setItem(KEY, 'granted'); localStorage.setItem('fable_ga_consent', 'granted'); } catch (e) {}
       d.remove(); loadGA();
     };
     document.getElementById('analytics-consent-no').onclick = function () {
-      try { localStorage.setItem(KEY, 'denied'); } catch (e) {}
+      try { localStorage.setItem(KEY, 'denied'); localStorage.setItem('fable_ga_consent', 'denied'); } catch (e) {}
+      /* Withdrawal takes effect immediately on this page too: events are
+         dropped by wnwGaEvent and GA consent is updated to denied. */
+      window.__analyticsLoaded = false;
+      if (window.__analyticsScriptLoaded && typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          ad_storage: 'denied', ad_user_data: 'denied',
+          ad_personalization: 'denied', analytics_storage: 'denied'
+        });
+      }
       d.remove();
     };
   }
@@ -87,6 +100,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addSettingsLink);
   else addSettingsLink();
+  /* Offline: consent.js is the one script on every page (incl. gifts/,
+     reading-passport and interactive-storybook), so it registers the
+     service worker root-relative for the whole site. */
+  try {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
+        /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('/sw.js?v=20261223e', { scope: '/', updateViaCache: 'none' })
+        .then(function (r) { return r.update(); }).catch(function () {});
+    }
+  } catch (e) {}
 })();
 
 /* GA measurement standard 2026-12-22: one qualified lead event.
