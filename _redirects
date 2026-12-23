@@ -1,0 +1,5 @@
+# AI Fable Forge — no redirect rules needed at migration time.
+# Cloudflare Pages already 308-redirects /page.html -> /page automatically;
+# adding a rule back to .html would create a loop. Canonical/sitemap/internal
+# links should use the extensionless form instead (see README-AR.md section 3).
+# www -> apex is a zone Redirect Rule (301, preserve path), not a _redirects rule.
