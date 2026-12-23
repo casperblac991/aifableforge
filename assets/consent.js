@@ -1,10 +1,31 @@
 /* Analytics consent — NO popup/banner on load.
-   Google Analytics stays OFF (not loaded, no analytics cookies) until the
-   visitor explicitly agrees via the small "Privacy settings" footer link.
-   Rejecting is one click and never blocks content. */
+   Cloudflare Web Analytics is cookieless (no cookies, no fingerprinting,
+   aggregate counts only) and loads by default so visit counts are not
+   consent-skewed. Google Analytics stays OFF (not loaded, no analytics
+   cookies) until the visitor explicitly agrees via the small
+   "Privacy settings" footer link. Rejecting is one click and never
+   blocks content. */
 (function () {
   var script = document.currentScript;
   var GA_ID = (script && script.getAttribute('data-ga-id')) || 'G-DWEYWYWTM3';
+
+  /* Cloudflare Web Analytics (cookieless): aggregate page-view/visit counts
+     only; no cookies, no localStorage, no fingerprinting, no individual
+     tracking (per Cloudflare). Loads by default so counts are not
+     consent-skewed; Google Analytics below stays consent-only.
+     The beacon token is public by design (visible in page source), it is
+     NOT an API secret. */
+  var CF_BEACON_TOKEN = 'dde6359b44074e0c952b77064ab6d695';
+  function loadCookieless() {
+    if (document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
+    var cf = document.createElement('script');
+    cf.type = 'module';
+    cf.defer = true;
+    cf.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    cf.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN }));
+    (document.head || document.documentElement).appendChild(cf);
+  }
+  loadCookieless();
   var KEY = 'analytics_consent_' + location.hostname;
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
@@ -58,8 +79,8 @@
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : 'Analytics settings');
     d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? '92px' : '12px') + ';z-index:10002;max-height:calc(100dvh - 112px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
     d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong> ' +
-      (ar ? 'نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم. بلا موافقة لا يُحمَّل القياس أبداً ولا تتأثر المنصة. '
-          : 'We use Google Analytics for aggregate visit counts only if you agree. Without consent it is never loaded and the site works the same. ') +
+      (ar ? 'للأهل: نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي وبدون أي بيانات عن الأطفال، لأعداد زيارات مجمّعة فقط. الرفض لا يحجب أي محتوى. '
+          : 'For parents: we use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking and no child data. Refusing never blocks content. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
       '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
       '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>';
@@ -106,7 +127,7 @@
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
         /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/sw.js?v=20261223e', { scope: '/', updateViaCache: 'none' })
+      navigator.serviceWorker.register('/sw.js?v=20261223f', { scope: '/', updateViaCache: 'none' })
         .then(function (r) { return r.update(); }).catch(function () {});
     }
   } catch (e) {}
