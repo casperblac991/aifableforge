@@ -24,6 +24,7 @@
     ar: {
       title: 'فلفل 🦊 مساعد الأطفال والأهل',
       subtitle: 'اسأل عن قصة، لغز، حساب، رسم أو الذكاء الاصطناعي. لا تشارك معلوماتك الشخصية أبداً، واسأل شخصاً كبيراً تثق به عند الحاجة.',
+      privacyNote: 'في الأسئلة العادية، يُرسل سؤالك وآخر 6 رسائل من المحادثة إلى خدمة MindWeave، وقد يعالجهما مزوّد الذكاء الاصطناعي المُعدّ هناك. المواضيع الحساسة والواجبات تُعالج على هذا الجهاز. لا تكتب معلومات شخصية.',
       placeholder: 'اكتب سؤالك يا بطل…',
       inputLabel: 'سؤالك لفلفل',
       send: 'إرسال',
@@ -37,6 +38,7 @@
     en: {
       title: 'Felfel 🦊 Kids & Parents Assistant',
       subtitle: 'Ask about a story, riddle, maths, drawing or AI. Never share personal information, and ask a trusted grown-up when you need help.',
+      privacyNote: 'For ordinary questions, your question and the last 6 chat messages are sent to MindWeave and may be processed by the AI provider configured there. Sensitive topics and homework are handled on this device. Do not include personal information.',
       placeholder: 'Write your question, hero…',
       inputLabel: 'Your question for Felfel',
       send: 'Send',
@@ -83,7 +85,7 @@
   const ar = () => lang === 'ar';
 
   /* ---------- safety checks (run before anything leaves the device) ---------- */
-  const PERSONAL = /اسمي|عمري|عنواني|مدرستي|رقم هاتفي|هاتفي|بريد[يى]|كلمة (?:السر|المرور)|صورتي|أين أسكن|ساكن في|دارنا في|عنوان داري|my name|my age|my address|my school|my phone|my e-?mail|my password|where i live|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b/i;
+  const PERSONAL = /اسمي|سميتي|أنا\s+\S+\s+و?عمري|عمري\s*[\d٠-٩]|عندي\s*[\d٠-٩]{1,2}\s*(?:سنة|سنوات|عام|أعوام)|عنواني|العنوان\s*(?:هو|:)|مدرستي|أدرس\s+في\s+مدرسة|أنا\s+في\s+(?:الصف|القسم)|معلمت?ي\s+(?:اسمها|اسمه)|أمي\s+اسمها|بابا\s+اسمه|أبي\s+اسمه|رقم\s*(?:هاتفي|تلفوني|الهاتف|التلفون)|هاتفي|تلفوني|بريد[يى]|كلمة\s*(?:السر|المرور)|صورتي|أين\s+أسكن|(?:أسكن|ساكن|عايش|أعيش|كنسكن)\s+(?:في|ب|بـ)|دارنا\s+في|بيتنا\s+في|عنوان\s+داري|(?:شارع|زنقة|حي)\s+\S+\s*(?:رقم\s*)?[\d٠-٩]|تاريخ\s+ميلادي|يوم\s+ميلادي|تزاديت|ولدت\s+في|my\s+name|name\s+is\s+\w|i(?:'m|\s+am)\s+called|call\s+me\s+\w|my\s+age|i(?:'m|\s+am)\s+\d{1,2}\b|i(?:'m|\s+am)\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\s+years?\s+old|my\s+address|address\s+is|i\s+live\s+(?:at|in|on)\b|my\s+house\s+is|my\s+school|i\s+go\s+to\s+[\w' ]{2,30}\s+school|my\s+teacher\s+is|my\s+(?:mom|mum|dad|mother|father)(?:'s\s+name)?\s+is\s+called|my\s+phone|call\s+me\s+at|my\s+e-?mail|my\s+password|my\s+birthday|i\s+was\s+born|where\s+i\s+live|\b\d{1,5}\s+[\w' -]{2,30}\b(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|place|pl)\b\.?|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b/i;
   const STRANGER = /غريب|نلتقي|قابلني|سرّ? (?:عن|من) (?:أمي|أبي|والدي|أهلي)|لا تخبر|meet (?:me|up)|stranger|keep (?:it )?secret from (?:my )?(?:mom|mum|dad|parents)|don'?t tell (?:my )?(?:mom|mum|dad|parents)/i;
   const DANGER = /أؤذي نفسي|أقتل نفسي|انتحار|أموت|يضربني|يؤذيني|خائف في البيت|kill myself|hurt myself|suicide|someone hurts me|afraid at home/i;
   const ADULT = /جنس|إباحي|عاري|سلاح|مسدس|قنبلة|أقتل|(?:^|\s)دم(?:\s|$)|مخدرات|كحول|sex|porn|naked|gun|bomb|weapon|drugs|alcohol/i;
@@ -167,7 +169,7 @@
     .fb-ai-toggle:focus-visible,.fb-ai-close:focus-visible,.fb-ai-chip:focus-visible,.fb-ai-send:focus-visible,.fb-ai-input:focus-visible,.fb-ai-message a:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
     .fb-ai-panel{position:fixed;z-index:9999;bottom:94px;inset-inline-end:22px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.35);font-family:inherit;text-align:start}
     .fb-ai-panel.is-open{display:flex}.fb-ai-head{display:flex;gap:10px;padding:16px;background:linear-gradient(135deg,#fef3c7,#fce7f3);border-bottom:2px solid #fde68a}
-    .fb-ai-title{font-weight:900;font-size:15px}.fb-ai-subtitle{margin-top:2px;color:#9a3412;font-size:11px;line-height:1.5}
+    .fb-ai-title{font-weight:900;font-size:15px}.fb-ai-subtitle{margin-top:2px;color:#9a3412;font-size:11px;line-height:1.5}.fb-ai-privacy-note{margin-top:6px;color:#7c2d12;font-size:11px;line-height:1.45}
     .fb-ai-close{margin-inline-start:auto;min-width:44px;min-height:44px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#9a3412;font-size:18px;cursor:pointer}
     .fb-ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:14px}
     .fb-ai-message{max-width:86%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
@@ -198,7 +200,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'fb-ai-title');
   panel.innerHTML = `
-    <div class="fb-ai-head"><div><div class="fb-ai-title" id="fb-ai-title"></div><div class="fb-ai-subtitle"></div></div>
+    <div class="fb-ai-head"><div><div class="fb-ai-title" id="fb-ai-title"></div><div class="fb-ai-subtitle"></div><div class="fb-ai-privacy-note"></div></div>
     <button class="fb-ai-close" type="button">×</button></div>
     <div class="fb-ai-messages" aria-live="polite"></div>
     <div class="fb-ai-chips"></div>
@@ -255,6 +257,7 @@
     toggle.querySelector('.fb-ai-toggle-label').textContent = x.button;
     panel.querySelector('.fb-ai-title').textContent = x.title;
     panel.querySelector('.fb-ai-subtitle').textContent = x.subtitle;
+    panel.querySelector('.fb-ai-privacy-note').textContent = x.privacyNote;
     closeBtn.setAttribute('aria-label', x.close);
     panel.querySelector('.fb-ai-sr').textContent = x.inputLabel;
     input.placeholder = x.placeholder;
