@@ -164,4 +164,4 @@ return AFFAudio.load(m[0]).then(function(){if(!window[m[1]])throw new Error('aud
 // Conversion tracking (parents' purchase / free-sample clicks only; no child data)
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||'';
 var ev=a.hasAttribute('data-ga-starter')?'starter_activity_click':(/gumroad\.com\//i.test(h)?'purchase_click':(/free-sample|gifts\.html/i.test(h)?'free_sample_click':(/paypal\.com/i.test(h)?'checkout_click':null)));
-if(ev)gtag('event',ev,{link_url:h.slice(0,120),page_type:(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),transport_type:'beacon'});});
+if(ev&&window.wnwGaEvent)window.wnwGaEvent(ev,{link_url:h.slice(0,120),page_type:(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),transport_type:'beacon'});});

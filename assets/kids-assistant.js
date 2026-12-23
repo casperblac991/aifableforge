@@ -24,7 +24,7 @@
     ar: {
       title: 'فلفل 🦊 مساعد الأطفال والأهل',
       subtitle: 'اسأل عن قصة، لغز، حساب، رسم أو الذكاء الاصطناعي. لا تشارك معلوماتك الشخصية أبداً، واسأل شخصاً كبيراً تثق به عند الحاجة.',
-      privacyNote: 'في الأسئلة العادية، يُرسل سؤالك وآخر 6 رسائل من المحادثة إلى خدمة MindWeave، وقد يعالجهما مزوّد الذكاء الاصطناعي المُعدّ هناك. المواضيع الحساسة والواجبات تُعالج على هذا الجهاز. لا تكتب معلومات شخصية.',
+      privacyNote: 'في الأسئلة العادية، يُرسل سؤالك وآخر 6 رسائل من المحادثة إلى خدمة MindWeave، وقد يعالجهما مزوّد الذكاء الاصطناعي المُعدّ هناك. عندنا فلاتر احترازية للمواضيع الحساسة والواجبات لمعالجتها على هذا الجهاز، لكنها ليست ضماناً كاملاً: لا تكتب معلومات شخصية أبداً.',
       placeholder: 'اكتب سؤالك يا بطل…',
       inputLabel: 'سؤالك لفلفل',
       send: 'إرسال',
@@ -38,7 +38,7 @@
     en: {
       title: 'Felfel 🦊 Kids & Parents Assistant',
       subtitle: 'Ask about a story, riddle, maths, drawing or AI. Never share personal information, and ask a trusted grown-up when you need help.',
-      privacyNote: 'For ordinary questions, your question and the last 6 chat messages are sent to MindWeave and may be processed by the AI provider configured there. Sensitive topics and homework are handled on this device. Do not include personal information.',
+      privacyNote: 'For ordinary questions, your question and the last 6 chat messages are sent to MindWeave and may be processed by the AI provider configured there. Precautionary filters are designed to handle sensitive topics and homework on this device, but they are not a complete guarantee: never include personal information.',
       placeholder: 'Write your question, hero…',
       inputLabel: 'Your question for Felfel',
       send: 'Send',
@@ -112,10 +112,15 @@
       : 'Let us do the homework together with hints, step by step and no cheating 🦊 1) Read the question aloud and underline the key words. 2) Tell me in one sentence: what did you understand, and what exactly is being asked? 3) Try an easier example the same way, then use it on your question. Write me your first try and I will give a small hint for the next step — the final answer comes from you, hero! Practise: math.html, stories.html, letters.html';
   }
 
+  function isSensitive(q) {
+    const s = String(q || '');
+    return PERSONAL.test(s) || STRANGER.test(s) || DANGER.test(s) || ADULT.test(s);
+  }
+
   /* Returns a local answer when the question must not go to the AI at all. */
   function guardedAnswer(q) {
     const s = String(q || '');
-    if (PERSONAL.test(s) || STRANGER.test(s) || DANGER.test(s) || ADULT.test(s)) return safeRedirect();
+    if (isSensitive(s)) return safeRedirect();
     if (BUYING.test(s)) {
       return ar()
         ? 'أنشطة الموقع مجانية وبلا تسجيل 🦊 أي شراء أو روابط خارج الموقع هي للأهل فقط — اسأل شخصاً كبيراً. التفاصيل للأهل في parents.html'
@@ -296,12 +301,16 @@
     const question = input.value.trim();
     if (!question) return;
     input.value = '';
-    addMessage('user', question);
-
     /* Guarded topics (personal info, danger, buying, homework answers…)
-       are answered locally and never sent out or stored in history. */
+       are answered locally and never sent out or stored in history.
+       Sensitive text is not even echoed back into the chat transcript. */
     const guarded = guardedAnswer(question);
+    addMessage('user', isSensitive(question)
+      ? (ar() ? '🔒 رسالة حساسة مخفية' : '🔒 Sensitive message hidden')
+      : question);
     if (guarded) { addMessage('assistant', guarded); input.focus(); return; }
+    /* Defence in depth: purge anything guarded from history before sending. */
+    history = history.filter((m) => !guardedAnswer(m && m.content));
 
     const status = addMessage('assistant', t().loading, 'status');
     send.disabled = true; input.disabled = true;

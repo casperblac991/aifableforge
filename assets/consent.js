@@ -29,6 +29,20 @@
     try { var q = new URLSearchParams(location.search); if (q.get('ga_internal') === '1') localStorage.setItem('wnw_internal_traffic', '1'); if (q.get('ga_internal') === '0') localStorage.removeItem('wnw_internal_traffic'); if (localStorage.getItem('wnw_internal_traffic') === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) cfg.traffic_type = 'internal'; if (q.get('ga_debug') === '1') cfg.debug_mode = true; } catch (e) {}
     window.gtag('config', GA_ID, cfg);
   }
+  /* Unified GA event gate: events attempted before explicit consent are
+     dropped immediately — never queued in dataLayer for retroactive
+     sending if consent is granted later. */
+  window.wnwAnalyticsConsentGranted = function () {
+    var c = null;
+    try { c = localStorage.getItem(KEY) || localStorage.getItem('fable_ga_consent'); } catch (e) {}
+    return c === 'granted';
+  };
+  window.wnwGaEvent = function (name, params) {
+    if (!window.wnwAnalyticsConsentGranted() || !window.__analyticsLoaded) return false;
+    if (typeof window.gtag !== 'function') return false;
+    window.gtag('event', name, params || {});
+    return true;
+  };
   if (choice === 'granted') loadGA();
   function isAr() { return (document.documentElement.lang || 'ar').indexOf('ar') === 0; }
   function openDialog() {
@@ -111,9 +125,7 @@
     var now = Date.now();
     if (now - lastLeadAt < 30000) return false;
     if (typeof window.gtag !== 'function') return false;
-    var consent = null;
-    try { consent = localStorage.getItem('analytics_consent_' + location.hostname) || localStorage.getItem('neo_measurement_consent') || localStorage.getItem('fable_ga_consent'); } catch (e) {}
-    if (consent !== 'granted' && !window.__analyticsLoaded) return false;
+    if (!window.wnwAnalyticsConsentGranted() || !window.__analyticsLoaded) return false;
     lastLeadAt = now;
     var utm = {};
     try { utm = JSON.parse(sessionStorage.getItem('wnw_utm') || '{}'); } catch (e) {}
@@ -125,9 +137,9 @@
       transport_type: 'beacon'
     });
     if (window.wnwInternalTraffic()) params.traffic_type = 'internal';
-    window.gtag('event', 'generate_lead', params);
-    window.gtag('event', 'qualify_lead', params);
-    return true;
+    var sentGenerate = window.wnwGaEvent('generate_lead', params);
+    var sentQualify = window.wnwGaEvent('qualify_lead', params);
+    return sentGenerate && sentQualify;
   };
   if (!window.__wnwLeadFetchWrapped && typeof window.fetch === 'function') {
     window.__wnwLeadFetchWrapped = true;
