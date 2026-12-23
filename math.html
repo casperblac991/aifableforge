@@ -33,4 +33,4 @@ document.getElementById('opts').innerHTML=[...set].sort(()=>Math.random()-.5).ma
 document.getElementById('fb').textContent='';}
 function pick(o){if(solved)return;let ok=o===ans;document.getElementById('fb').textContent=ok?t('correct'):t('wrong');if(ok){solved=true;document.querySelectorAll('#opts button').forEach(b=>b.disabled=true);score+=10;awardOnce('math-'+probKey,1);document.getElementById('score').textContent=score;setTimeout(newProb,900);}}
 function onLang(){newProb();}
-</script><script src="assets/kids-assistant.js?v=20261221g" defer></script></body></html>
+</script><script src="assets/kids-assistant.js?v=20261223a" defer></script></body></html>
