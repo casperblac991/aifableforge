@@ -1,0 +1,14 @@
+{
+  // AI Fable Forge on Cloudflare Workers Static Assets (free).
+  // Pure static site served from the repo root, no build, no secrets.
+  // html_handling "none" keeps every .html URL exactly as published
+  // (canonical/sitemap/internal links/SW precache) — no 308 to
+  // extensionless, and /gifts.html cannot collide with gifts/.
+  "name": "aifableforge",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": ".",
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  }
+}
