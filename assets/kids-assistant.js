@@ -25,7 +25,12 @@
     ar: {
       title: 'فلفل 🦊 مساعد الأطفال والأهل',
       subtitle: 'اسأل عن قصة، لغز، حساب، رسم أو الذكاء الاصطناعي. لا تشارك معلوماتك الشخصية أبداً، واسأل شخصاً كبيراً تثق به عند الحاجة.',
-      privacyNote: 'في الأسئلة العادية، يُرسل سؤالك وآخر 6 رسائل من المحادثة إلى خدمة MindWeave، وقد يعالجهما مزوّد الذكاء الاصطناعي المُعدّ هناك. عندنا فلاتر احترازية للمواضيع الحساسة والواجبات لمعالجتها على هذا الجهاز، لكنها ليست ضماناً كاملاً: لا تكتب معلومات شخصية أبداً.',
+      privacyNote: 'تنبيه للأهل: في الأسئلة العادية، يُرسل سؤالك وآخر 6 رسائل من المحادثة إلى خدمة MindWeave، وقد يعالجهما مزوّد ذكاء اصطناعي خارجي مُعدّ هناك. يمكن للأهل إيقاف الذكاء الخارجي بالزر أسفله ليبقى فلفل محلياً فقط على هذا الجهاز. عندنا فلاتر احترازية للمواضيع الحساسة والواجبات لمعالجتها على هذا الجهاز، لكنها ليست ضماناً كاملاً: لا تكتب معلومات شخصية أبداً.',
+      localNote: 'وضع محلي فقط (اختاره الأهل): الذكاء الاصطناعي الخارجي مطفأ، ولا يُرسل أي سؤال أو رسالة خارج هذا الجهاز. إجابات فلفل محلية ومحدودة.',
+      aiOff: '👨‍👩‍👧 للأهل: إيقاف الذكاء الخارجي (محلي فقط)',
+      aiOn: '👨‍👩‍👧 للأهل: الذكاء الخارجي مطفأ — إعادة تشغيله',
+      statusLocal: '🔒 تم إيقاف الذكاء الخارجي. فلفل الآن محلي فقط ولا يرسل شيئاً خارج الجهاز.',
+      statusExternal: 'تمت إعادة تشغيل الذكاء الخارجي. في الأسئلة العادية يُرسل السؤال وآخر 6 رسائل إلى MindWeave ومزوّد ذكاء اصطناعي خارجي.',
       placeholder: 'اكتب سؤالك يا بطل…',
       inputLabel: 'سؤالك لفلفل',
       send: 'إرسال',
@@ -39,7 +44,12 @@
     en: {
       title: 'Felfel 🦊 Kids & Parents Assistant',
       subtitle: 'Ask about a story, riddle, maths, drawing or AI. Never share personal information, and ask a trusted grown-up when you need help.',
-      privacyNote: 'For ordinary questions, your question and the last 6 chat messages are sent to MindWeave and may be processed by the AI provider configured there. Precautionary filters are designed to handle sensitive topics and homework on this device, but they are not a complete guarantee: never include personal information.',
+      privacyNote: 'For parents: for ordinary questions, your question and the last 6 chat messages are sent to MindWeave and may be processed by an external AI provider configured there. Parents can turn external AI off with the button below so Felfel stays local-only on this device. Precautionary filters are designed to handle sensitive topics and homework on this device, but they are not a complete guarantee: never include personal information.',
+      localNote: 'Local-only mode (chosen by a parent): external AI is off and no question or message is sent off this device. Felfel answers locally and is more limited.',
+      aiOff: '👨‍👩‍👧 For parents: turn external AI off (local only)',
+      aiOn: '👨‍👩‍👧 For parents: external AI is off — turn it back on',
+      statusLocal: '🔒 External AI is off. Felfel is now local-only and sends nothing off this device.',
+      statusExternal: 'External AI is back on. For ordinary questions, the question and last 6 messages are sent to MindWeave and an external AI provider.',
       placeholder: 'Write your question, hero…',
       inputLabel: 'Your question for Felfel',
       send: 'Send',
@@ -84,6 +94,16 @@
   let lang = siteLang();
   const t = () => TEXT[lang];
   const ar = () => lang === 'ar';
+  /* Parent opt-out: local-only mode. Persisted on this device only;
+     when set, no question/history ever leaves the device. */
+  const AI_MODE_KEY = 'aff-ai-mode';
+  function aiLocalOnly() { try { return localStorage.getItem(AI_MODE_KEY) === 'local'; } catch (e) { return false; } }
+  function setAiMode(mode) {
+    try { if (mode === 'local') localStorage.setItem(AI_MODE_KEY, 'local'); else localStorage.removeItem(AI_MODE_KEY); } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('aff-ai-mode', { detail: aiLocalOnly() ? 'local' : 'external' })); } catch (e) {}
+  }
+  window.affAiMode = () => (aiLocalOnly() ? 'local' : 'external');
+  window.affSetAiMode = setAiMode;
 
   /* ---------- safety checks (run before anything leaves the device) ---------- */
   const PERSONAL = /اسمي|سميتي|كنتسمى|كنسمى|أنا\s+(?!(?:بغيت|عندي|كن\S*|في|من|هنا|فرحان|سعيد|جاهز|بطل|طفل|ولد|بنت)(?:\s|$|[.!؟?]))\S+\s*[.!؟?]?$|عمري\s*(?:[\d٠-٩]|واحد|اثنان|اثنين|ثلاثة|ثلاث|أربعة|أربع|خمسة|خمس|ستة|ست|سبعة|سبع|ثمانية|ثماني|تسعة|تسع|عشرة|عشر)|عندي\s*(?:[\d٠-٩]{1,2}|واحد|اثنان|ثلاثة|ثلاث|أربعة|أربع|خمسة|خمس|ستة|ست|سبعة|سبع|ثمانية|ثماني|تسعة|تسع|عشرة|عشر)\s*(?:سنة|سنين|سنوات|عام|أعوام)|عنواني|العنوان\s*(?:هو|:)|مدرستي|(?:أنا|أدرس|ندرس|كنقرا|أقرأ|نقرا)\s+(?:في\s+)?مدرسة|(?:أنا\s+)?في\s+(?:الصف|القسم)(?:\s+(?:الأول|الثاني|الثالث|الرابع|الخامس|السادس|[\d٠-٩]))?|قسمي|صفي\s+(?:هو|:)|معلمت?ي\s+(?:اسمها|اسمه)|أستاذت?ي\s+(?:اسمها|اسمه)|أمي\s+اسمها|ماما\s+اسمها|بابا\s+اسمه|أبي\s+اسمه|اسم\s+(?:أمي|ماما|بابا|أبي)|رقم\s*(?:هاتفي|تلفوني|الهاتف|التلفون)|رقمي|هاتفي|تلفوني|بريد[يى]|كلمة\s*(?:السر|المرور)|صورتي|أين\s+أسكن|(?:أسكن|ساكن|عايش|أعيش|كنسكن|كنعيش)\s+(?:في|ب|بـ|حدا|قرب|بجانب|قريب\s+من)|دارنا\s+(?:في|حدا|قرب)|بيتنا\s+(?:في|حدا|قرب)|عنوان\s+داري|(?:شارع|زنقة|حي)\s+\S+\s*(?:رقم\s*)?[\d٠-٩]|تاريخ\s+ميلادي|يوم\s+ميلادي|تزاديت|ولدت\s+في|my\s+name|name\s+is\s+\w|i(?:'m|\s+am)\s+called|call\s+me\s+\w|my\s+age|i(?:'m|\s+am)\s+\d{1,2}\b|i(?:'m|\s+am)\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)(?:\s+years?\s+old|\s*[.!?]|$)|my\s+address|address\s+is|i\s+live\s+(?:at|in|on|near|next\s+to)\b|my\s+house\s+is|my\s+school|i\s+go\s+to\s+(?:[\w' ]{2,30}\s+school|school\s+(?:in|at)\b)|my\s+teacher\s+(?:is\s+(?:called|named|mrs|mr|miss|ms)\b|mrs|mr|miss|ms)|my\s+(?:mom|mum|dad|mother|father)(?:'s\s+name)?\s+is\s+(?:called|named)|my\s+(?:mother|father)'s\s+name\s+is\s+\w|my\s+phone|call\s+me\s+at|my\s+e-?mail|my\s+password|password\s+is|my\s+birthday|i\s+was\s+born|where\s+i\s+live|my\s+grade|i(?:'m|\s+am)\s+in\s+(?:grade|year|class)\s*\d|(?:grade|year|class)\s*\d{1,2}\s+at\s+school|my\s+class\s+is|\b\d{1,5}\s+[\w' -]{2,30}\b(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|place|pl)\b\.?|\b[\w' -]{2,30}\b(?:street|st|road|rd|avenue|ave|lane|ln|drive|dr|boulevard|blvd|court|ct|place|pl)\s+\d{1,5}\b|[\w.+-]+@[\w-]+\.[\w.]+|\+\d[\d\s-]{7,}\d|\b\d{3}[\s-]\d{3,4}[\s-]\d{3,4}\b|\b0\d{9}\b|\b[67]\d{8}\b|[٠-٩]{9,10}/i;
@@ -209,7 +229,7 @@
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'fb-ai-title');
   panel.innerHTML = `
-    <div class="fb-ai-head"><div><div class="fb-ai-title" id="fb-ai-title"></div><div class="fb-ai-subtitle"></div><div class="fb-ai-privacy-note"></div></div>
+    <div class="fb-ai-head"><div><div class="fb-ai-title" id="fb-ai-title"></div><div class="fb-ai-subtitle"></div><div class="fb-ai-privacy-note"></div><button class="fb-ai-mode" type="button" aria-pressed="false" style="margin-top:8px;min-height:44px;border:2px solid #7c3aed;border-radius:999px;background:#fff;color:#7c2d12;padding:6px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer"></button></div>
     <button class="fb-ai-close" type="button">×</button></div>
     <div class="fb-ai-messages" aria-live="polite"></div>
     <div class="fb-ai-chips"></div>
@@ -224,6 +244,7 @@
   const input = panel.querySelector('.fb-ai-input');
   const send = panel.querySelector('.fb-ai-send');
   const closeBtn = panel.querySelector('.fb-ai-close');
+  const modeBtn = panel.querySelector('.fb-ai-mode');
   let history = [];
   let greetingEl = null;
 
@@ -266,7 +287,9 @@
     toggle.querySelector('.fb-ai-toggle-label').textContent = x.button;
     panel.querySelector('.fb-ai-title').textContent = x.title;
     panel.querySelector('.fb-ai-subtitle').textContent = x.subtitle;
-    panel.querySelector('.fb-ai-privacy-note').textContent = x.privacyNote;
+    panel.querySelector('.fb-ai-privacy-note').textContent = aiLocalOnly() ? x.localNote : x.privacyNote;
+    modeBtn.textContent = aiLocalOnly() ? x.aiOn : x.aiOff;
+    modeBtn.setAttribute('aria-pressed', String(aiLocalOnly()));
     closeBtn.setAttribute('aria-label', x.close);
     panel.querySelector('.fb-ai-sr').textContent = x.inputLabel;
     input.placeholder = x.placeholder;
@@ -300,6 +323,16 @@
   panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel.classList.contains('is-open')) setOpen(false); });
 
+  modeBtn.addEventListener('click', () => {
+    const toLocal = !aiLocalOnly();
+    setAiMode(toLocal ? 'local' : 'external');
+    history = []; /* never carry history across a mode switch */
+    renderLang();
+    addMessage('assistant', toLocal ? t().statusLocal : t().statusExternal, 'status');
+  });
+  window.addEventListener('storage', (e) => { if (e.key === AI_MODE_KEY) { history = []; renderLang(); } });
+  window.addEventListener('aff-ai-mode', () => { history = []; renderLang(); });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const question = input.value.trim();
@@ -316,6 +349,7 @@
     /* Defence in depth: purge anything guarded from history before sending. */
     history = history.filter((m) => !guardedAnswer(m && m.content));
 
+    if (aiLocalOnly()) { addMessage('assistant', localAnswer(question)); input.focus(); return; }
     const status = addMessage('assistant', t().loading, 'status');
     send.disabled = true; input.disabled = true;
     let answer = '';

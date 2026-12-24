@@ -35,9 +35,26 @@
   });
   var choice = null;
   try { choice = localStorage.getItem(KEY); } catch (e) {}
+  /* Official GA opt-out flag: when set, gtag.js sends nothing, even if
+     the script was already loaded before consent was withdrawn. */
+  function setGaDisabled(disabled) { try { window['ga-disable-' + GA_ID] = !!disabled; } catch (e) {} }
+  function deleteGaCookies() {
+    try {
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+          ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        }
+      });
+    } catch (e) {}
+  }
   // Migrate Fable's earlier key so a prior parent choice is honoured.
   if (!choice) { try { choice = localStorage.getItem('fable_ga_consent'); } catch (e) {} }
+  if (choice === 'denied') setGaDisabled(true);
   function loadGA() {
+    setGaDisabled(false);
     if (window.__analyticsLoaded) return;
     window.__analyticsLoaded = true;
     window.gtag('consent', 'update', { analytics_storage: 'granted' });
@@ -83,8 +100,26 @@
           : 'For parents: we use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking and no child data. Refusing never blocks content. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
       '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
-      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>';
+      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>' +
+      '<div style="margin-top:12px;border-top:1px solid #7c3aed;padding-top:10px">' +
+      (ar ? 'مساعد فلفل: في الأسئلة العادية يُرسل السؤال وآخر 6 رسائل إلى MindWeave ومزوّد ذكاء اصطناعي خارجي. يمكنكم إيقافه ليبقى محلياً فقط على هذا الجهاز. '
+          : 'Felfel assistant: for ordinary questions, the question and last 6 messages are sent to MindWeave and an external AI provider. You can turn it off so it stays local-only on this device. ') +
+      '<button id="aff-ai-toggle" type="button" style="display:block;width:100%;min-height:44px;margin-top:8px;border:2px solid #f59e0b;border-radius:12px;background:transparent;color:#fff;font-size:15px;cursor:pointer"></button></div>';
     document.body.appendChild(d);
+    var aiBtn = document.getElementById('aff-ai-toggle');
+    function aiLocal() { try { return localStorage.getItem('aff-ai-mode') === 'local'; } catch (e) { return false; } }
+    function renderAiBtn() {
+      aiBtn.textContent = aiLocal()
+        ? (ar ? '👨‍👩‍👧 الذكاء الخارجي مطفأ (محلي فقط) — إعادة تشغيله' : '👨‍👩‍👧 External AI is off (local only) — turn it back on')
+        : (ar ? '👨‍👩‍👧 إيقاف الذكاء الخارجي (محلي فقط)' : '👨‍👩‍👧 Turn external AI off (local only)');
+      aiBtn.setAttribute('aria-pressed', String(aiLocal()));
+    }
+    renderAiBtn();
+    aiBtn.onclick = function () {
+      try { if (aiLocal()) localStorage.removeItem('aff-ai-mode'); else localStorage.setItem('aff-ai-mode', 'local'); } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('aff-ai-mode', { detail: aiLocal() ? 'local' : 'external' })); } catch (e) {}
+      renderAiBtn();
+    };
     d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') d.remove(); });
     var yesBtn = document.getElementById('analytics-consent-yes'); if (yesBtn) yesBtn.focus();
     document.getElementById('analytics-consent-yes').onclick = function () {
@@ -102,6 +137,11 @@
           ad_personalization: 'denied', analytics_storage: 'denied'
         });
       }
+      /* Immediate stop on this page too: the official ga-disable flag
+         makes an already-loaded gtag.js send nothing further, the
+         wnwGaEvent gate drops new events, and GA cookies are deleted. */
+      setGaDisabled(true);
+      deleteGaCookies();
       d.remove();
     };
   }
@@ -127,7 +167,7 @@
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
         /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/sw.js?v=20261223f', { scope: '/', updateViaCache: 'none' })
+      navigator.serviceWorker.register('/sw.js?v=20261224a', { scope: '/', updateViaCache: 'none' })
         .then(function (r) { return r.update(); }).catch(function () {});
     }
   } catch (e) {}
@@ -168,6 +208,9 @@
   window.wnwQualifyLead = function (leadType, qualification) {
     var now = Date.now();
     if (now - lastLeadAt < 30000) return false;
+    /* One lead per browser session: a repeated parents-pack submit in
+       the same session must not count as a second lead. */
+    try { if (sessionStorage.getItem('wnw_lead_fired_' + PLATFORM) === '1') return false; } catch (e) {}
     if (typeof window.gtag !== 'function') return false;
     if (!window.wnwAnalyticsConsentGranted() || !window.__analyticsLoaded) return false;
     lastLeadAt = now;
@@ -181,9 +224,12 @@
       transport_type: 'beacon'
     });
     if (window.wnwInternalTraffic()) params.traffic_type = 'internal';
-    var sentGenerate = window.wnwGaEvent('generate_lead', params);
+    /* Exactly one lead event per signup: qualify_lead only. Firing
+       generate_lead as well double-counted the same parents-pack
+       signup as two leads. */
     var sentQualify = window.wnwGaEvent('qualify_lead', params);
-    return sentGenerate && sentQualify;
+    if (sentQualify) { try { sessionStorage.setItem('wnw_lead_fired_' + PLATFORM, '1'); } catch (e) {} }
+    return sentQualify;
   };
   if (!window.__wnwLeadFetchWrapped && typeof window.fetch === 'function') {
     window.__wnwLeadFetchWrapped = true;
