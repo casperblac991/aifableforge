@@ -299,16 +299,23 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   vm.runInContext(read('sw.js'), ctx);
   let installed; handlers.install({ waitUntil: p => { installed = p; } });
   await installed;
-  assert.ok(store.size >= 50, 'precache populated on fresh install: ' + store.size);
-  ok('SW fresh install precaches ' + store.size + ' files, all present');
+  /* Precache list is the source of truth, not a hard-coded count: a partial
+     snapshot may lack unchanged assets (47 of 65 present locally), while a
+     full checkout precaches all 65. Every listed file that is present must
+     be cached on fresh install. */
+  const precacheList = [...read('sw.js').match(/const F=\[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+  const present = precacheList.filter(u => fs.existsSync(path.join(root, u.split('?')[0])));
+  assert.equal(store.size, present.length,
+    'precache populated on fresh install: ' + store.size + '/' + present.length + ' present of ' + precacheList.length + ' listed');
+  assert.ok(store.size >= 47, 'precache populated on fresh install: ' + store.size);
+  ok('SW fresh install precaches ' + store.size + ' files (' + present.length + ' present of ' + precacheList.length + ' listed)');
 
   /* Exact versioned URLs the pages reference are the ones precached:
-     derive the unified asset version from the SW precache itself. */
-  const precached = [...store.values()].map(v => v.url);
-  const assetVersion = precached.find(u => u.startsWith('assets/consent.js?v=')).split('?v=')[1];
+     derive the unified asset version from the SW precache list itself. */
+  const assetVersion = precacheList.find(u => u.startsWith('assets/consent.js?v=')).split('?v=')[1];
   for (const f of ['assets/kids.js', 'assets/consent.js', 'assets/kids-assistant.js',
                    'assets/kids.css', 'assets/article.js', 'assets/article.css'])
-    assert.ok(precached.includes(f + '?v=' + assetVersion), 'precache exact version: ' + f);
+    assert.ok(precacheList.includes(f + '?v=' + assetVersion), 'precache exact version: ' + f);
   let activated; handlers.activate({ waitUntil: p => { activated = p; } });
   await activated;
   assert.deepEqual(deleted, ['aff-v0-old'], 'old cache version deleted, current kept: ' + CURRENT_CACHE);
