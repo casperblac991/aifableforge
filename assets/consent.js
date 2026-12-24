@@ -94,18 +94,20 @@
     d.id = 'analytics-consent-dialog';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : 'Analytics settings');
-    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? '92px' : '12px') + ';z-index:10002;max-height:calc(100dvh - 112px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
-    d.innerHTML = '<strong>' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong> ' +
+    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? 'calc(76px + env(safe-area-inset-bottom,0px))' : '12px') + ';z-index:10002;box-sizing:border-box;max-height:calc(100dvh - 92px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+    d.innerHTML = '<div style="display:flex;align-items:flex-start;gap:10px"><strong style="flex:1;min-width:0">' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong>' +
+      '<button id="analytics-consent-close" type="button" aria-label="' + (ar ? 'إغلاق بلا تغيير الاختيار' : 'Close without changing your choice') + '" style="flex:0 0 48px;width:48px;height:48px;min-height:48px;margin:0;padding:0;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer">×</button></div>' +
       (ar ? 'للأهل: نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي وبدون أي بيانات عن الأطفال، لأعداد زيارات مجمّعة فقط. الرفض لا يحجب أي محتوى. '
           : 'For parents: we use Google Analytics for aggregate visit counts only if you agree; without consent it is never loaded. Cloudflare Web Analytics counts aggregate visits cookielessly, with no individual tracking and no child data. Refusing never blocks content. ') +
       '<div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">' +
-      '<button id="analytics-consent-yes" style="flex:1;min-height:44px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
-      '<button id="analytics-consent-no" style="flex:1;min-height:44px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>' +
+      '<button id="analytics-consent-yes" style="flex:1;min-height:48px;margin:0;padding:8px 12px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'أوافق' : 'I agree') + '</button>' +
+      '<button id="analytics-consent-no" style="flex:1;min-height:48px;margin:0;padding:8px 12px;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:16px;cursor:pointer">' + (ar ? 'لا، شكراً' : 'No thanks') + '</button></div>' +
       '<div style="margin-top:12px;border-top:1px solid #7c3aed;padding-top:10px">' +
       (ar ? 'مساعد فلفل: الذكاء الخارجي مطفأ افتراضياً (محلي فقط) ولا يُفعَّل إلا ببوابة الأهل؛ عند التفعيل يُرسل السؤال وحده بلا تاريخ محادثة إلى MindWeave ومزوّد ذكاء اصطناعي خارجي. '
           : 'Felfel assistant: external AI is off by default (local only) and only a parent gate can enable it; when enabled, only the question itself, with no chat history, is sent to MindWeave and an external AI provider. ') +
-      '<button id="aff-ai-toggle" type="button" style="display:block;width:100%;min-height:44px;margin-top:8px;border:2px solid #f59e0b;border-radius:12px;background:transparent;color:#fff;font-size:15px;cursor:pointer"></button></div>';
+      '<button id="aff-ai-toggle" type="button" style="display:block;width:100%;min-height:48px;margin:8px 0 0;padding:8px 12px;box-sizing:border-box;border:2px solid #f59e0b;border-radius:12px;background:transparent;color:#fff;font-size:15px;cursor:pointer"></button></div>';
     document.body.appendChild(d);
+    document.getElementById('analytics-consent-close').onclick = function () { d.remove(); };
     var aiBtn = document.getElementById('aff-ai-toggle');
     function aiLocal() { try { return localStorage.getItem('aff-ai-mode') !== 'external'; } catch (e) { return true; } }
     function renderAiBtn() {
@@ -161,7 +163,7 @@
     a.id = 'analytics-consent-link';
     a.href = '#analytics-consent';
     a.textContent = ar ? 'إعدادات الخصوصية والقياس' : 'Privacy & analytics settings';
-    a.style.cssText = 'display:inline-block;margin:8px;font-size:13px;opacity:.85;text-decoration:underline;cursor:pointer';
+    a.style.cssText = 'display:inline-flex;align-items:center;min-height:44px;padding:6px 12px;margin:8px;font-size:13px;opacity:.9;text-decoration:underline;cursor:pointer';
     a.onclick = function (ev) { ev.preventDefault(); openDialog(); };
     var host = document.querySelector('footer') || document.body;
     host.appendChild(a);
@@ -175,7 +177,7 @@
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
         /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/sw.js?v=20261224b', { scope: '/', updateViaCache: 'none' })
+      navigator.serviceWorker.register('/sw.js?v=20261224c', { scope: '/', updateViaCache: 'none' })
         .then(function (r) { return r.update(); }).catch(function () {});
     }
   } catch (e) {}

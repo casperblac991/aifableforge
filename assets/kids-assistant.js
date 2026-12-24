@@ -216,28 +216,30 @@
   /* ---------- UI ---------- */
   const style = document.createElement('style');
   style.textContent = `
-    .fb-ai-toggle{position:fixed;z-index:9998;bottom:22px;inset-inline-end:22px;min-height:56px;display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 14px 34px rgba(236,72,153,.4);font:inherit;font-size:17px;font-weight:900;cursor:pointer}
+    body{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+    .fb-ai-toggle{position:fixed;z-index:9998;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;min-height:56px;margin:0;max-width:calc(100vw - 24px);display:inline-flex;align-items:center;gap:8px;padding:8px 18px 8px 14px;border:0;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 14px 34px rgba(236,72,153,.4);font:inherit;font-size:17px;font-weight:900;cursor:pointer}
     .fb-ai-toggle .fb-ai-fox{font-size:28px;line-height:1}
     .fb-ai-toggle:focus-visible,.fb-ai-close:focus-visible,.fb-ai-chip:focus-visible,.fb-ai-send:focus-visible,.fb-ai-input:focus-visible,.fb-ai-message a:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}
-    .fb-ai-panel{position:fixed;z-index:9999;bottom:94px;inset-inline-end:22px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;overflow:hidden;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.35);font-family:inherit;text-align:start}
-    .fb-ai-panel.is-open{display:flex}.fb-ai-head{display:flex;gap:10px;padding:16px;background:linear-gradient(135deg,#fef3c7,#fce7f3);border-bottom:2px solid #fde68a}
+    .fb-ai-panel{position:fixed;z-index:9999;bottom:calc(84px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;width:min(390px,calc(100vw - 24px));height:min(560px,calc(100vh - 108px));height:min(560px,calc(100dvh - 108px));max-height:calc(100dvh - 108px);margin:0;box-sizing:border-box;display:none;flex-direction:column;overflow:hidden;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.35);font-family:inherit;text-align:start}
+    .fb-ai-panel.is-open{display:flex}.fb-ai-head{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;flex:0 0 auto;background:linear-gradient(135deg,#fef3c7,#fce7f3);border-bottom:2px solid #fde68a}
     .fb-ai-title{font-weight:900;font-size:15px}.fb-ai-subtitle{margin-top:2px;color:#9a3412;font-size:11px;line-height:1.5}.fb-ai-privacy-note{margin-top:6px;color:#7c2d12;font-size:11px;line-height:1.45}
-    .fb-ai-close{margin-inline-start:auto;min-width:44px;min-height:44px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#9a3412;font-size:18px;cursor:pointer}
-    .fb-ai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:14px}
+    .fb-ai-head>div{min-width:0;flex:1 1 auto}.fb-ai-mode{margin:8px 0 0!important;max-width:100%;white-space:normal;text-align:start;line-height:1.45}
+    .fb-ai-close{margin:0;margin-inline-start:auto;flex:0 0 48px;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;line-height:1;align-self:flex-start;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#9a3412;font-size:26px;cursor:pointer}
+    .fb-ai-messages{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:10px;overflow:auto;padding:14px}
     .fb-ai-message{max-width:86%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7}
     .fb-ai-message.assistant{align-self:flex-start;background:#fff;border:1px solid #fde68a}
     .fb-ai-message.user{align-self:flex-end;background:#ec4899;color:#fff}
     .fb-ai-message.status{align-self:center;background:#fef3c7;color:#92400e;font-size:12px}
     .fb-ai-message a{color:#7c3aed;font-weight:800}
     .fb-ai-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 0;background:#fff7ed}
-    .fb-ai-chip{min-height:40px;border:1px solid #f59e0b;background:#fff;color:#9a3412;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
+    .fb-ai-chip{min-height:44px;margin:0;border:1px solid #f59e0b;background:#fff;color:#9a3412;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;cursor:pointer}
     .fb-ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #fde68a;background:#fff7ed}
-    .fb-ai-input{min-width:0;min-height:44px;flex:1;padding:10px 11px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#431407;font:inherit;font-size:14px}
-    .fb-ai-send{min-height:44px;padding:9px 14px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+    .fb-ai-input{min-width:0;min-height:48px;flex:1;margin:0;box-sizing:border-box;padding:10px 11px;border:1px solid #f59e0b;border-radius:10px;background:#fff;color:#431407;font:inherit;font-size:14px}
+    .fb-ai-send{min-height:48px;margin:0;flex:0 0 auto;padding:9px 14px;border:0;border-radius:10px;background:#ec4899;color:#fff;font:inherit;font-weight:800;cursor:pointer}
     .fb-ai-send:disabled,.fb-ai-input:disabled{opacity:.58;cursor:not-allowed}
     .fb-ai-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-    @media print{.fb-ai-toggle,.fb-ai-panel{display:none!important}}
-    @media(max-width:520px){.fb-ai-toggle{bottom:16px;inset-inline-end:16px}.fb-ai-panel{bottom:86px;inset-inline-end:14px}}`;
+    @media print{.fb-ai-toggle,.fb-ai-panel{display:none!important}body{padding-bottom:0}}
+    @media(max-width:520px){.fb-ai-toggle{bottom:calc(12px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;min-height:52px;padding:6px 14px 6px 10px;font-size:16px}.fb-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom,0px));inset-inline:12px;width:auto;height:min(560px,calc(100dvh - 92px));max-height:calc(100dvh - 92px)}.fb-ai-head{padding:12px}.fb-ai-form{padding:10px}}`;
   document.head.appendChild(style);
 
   const toggle = document.createElement('button');

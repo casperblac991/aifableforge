@@ -368,4 +368,29 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   ok('kindness story JSON-LD headline/description/url match the page (AR+EN)');
 }
 
+
+/* ---- 6. Phone visual QA invariants (2026-12-24) ---- */
+{
+  const css = read('assets/kids.css');
+  const assistant = read('assets/kids-assistant.js');
+  const consent = read('assets/consent.js');
+  assert.ok(css.includes('input[type=checkbox],input[type=radio]{width:24px;height:24px'),
+    'checkboxes square 24px, not stretched by global input min-height');
+  assert.ok(css.includes('label:has(>input[type=checkbox]){display:flex!important;align-items:flex-start'),
+    'checkbox labels flex-aligned');
+  assert.ok(css.includes('header nav{flex-wrap:nowrap!important;overflow-x:auto!important'),
+    'phone header nav is one swipe row, not half the screen');
+  assert.ok(css.includes('footer nav a{min-height:40px'),
+    'phone footer links compact');
+  assert.ok(css.includes('#playerBar:not([hidden]){display:flex'),
+    'sticky music player compact and hidden state preserved');
+  assert.ok(assistant.includes('.fb-ai-close{margin:0;margin-inline-start:auto;flex:0 0 48px;width:48px;height:48px'),
+    'assistant close is a fixed 48px target');
+  assert.ok(assistant.includes('body{padding-bottom:calc(100px'),
+    'assistant reserves footer space on pages without kids.css');
+  assert.ok(consent.includes('analytics-consent-close'),
+    'consent dialog has a close button (dismiss without changing choice)');
+  ok('phone QA invariants: nav/footer/checkbox/sticky/assistant-close/consent-close');
+}
+
 console.log(`\n${passed}/${passed} fable-gaps tests passed`);
