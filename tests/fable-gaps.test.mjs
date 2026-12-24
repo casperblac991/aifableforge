@@ -44,9 +44,18 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     addEventListener() {}, querySelector: () => null,
   };
   const calls = [];
+  let gateMode = 'wrong'; /* parent-gate prompt: wrong | right | cancel */
   const ctx = {
     console, document, MutationObserver: class { observe() {} },
     AbortSignal, setTimeout, clearTimeout,
+    localStorage: storage(),
+    CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
+    addEventListener() {}, dispatchEvent() { return true; },
+    prompt: (msg) => {
+      if (gateMode === 'cancel') return null;
+      const m = String(msg).match(/(\d+)\s*×\s*(\d+)/);
+      return gateMode === 'right' && m ? String(Number(m[1]) * Number(m[2])) : '1';
+    },
     fetch: async (url, init) => { calls.push({ url, body: JSON.parse(init.body) }); return { ok: true, json: async () => ({ answer: 'A safe story idea.' }) }; },
   };
   ctx.window = ctx; ctx.globalThis = ctx;
@@ -63,18 +72,31 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   assert.ok(!messages.textContent.includes('Oak Street'), 'sensitive text must not be echoed');
   ok('blocked sensitive question: no fetch, not echoed');
 
+  /* Parent gate: external AI is OFF by default. An ordinary question
+     stays local, and a failed/cancelled gate changes nothing. */
+  await submit('Tell me a story about a fox');
+  assert.equal(calls.length, 0, 'default local-only: ordinary question must not call fetch');
+  const modeBtn = panel.querySelector('.fb-ai-mode');
+  gateMode = 'wrong'; modeBtn.listeners.click[0]();
+  gateMode = 'cancel'; modeBtn.listeners.click[0]();
+  await submit('Tell me a story about a fox');
+  assert.equal(calls.length, 0, 'failed/cancelled parent gate: still local-only');
+  ok('parent gate: default local-only, wrong/cancelled gate enables nothing');
+
+  gateMode = 'right'; modeBtn.listeners.click[0]();
+  assert.equal(ctx.affAiMode(), 'external', 'correct parent gate enables external AI');
   await submit('Tell me a story about a fox');
   assert.equal(calls.length, 1);
-  assert.ok(!JSON.stringify(calls[0].body).includes('Oak'), 'history must not contain blocked text');
-  assert.ok(!JSON.stringify(calls[0].body.history).includes('8'), 'history must not contain blocked age');
-  ok('next ordinary message: history clean of blocked question');
+  assert.deepEqual(calls[0].body.history, [], 'no chat history is sent, ever');
+  assert.ok(!JSON.stringify(calls[0].body).includes('Oak'), 'request must not contain blocked text');
+  ok('parent gate passed: question alone sent, history empty, blocked text absent');
 
   await submit('Do my homework for me');
   assert.equal(calls.length, 1, 'homework cheat request must stay local');
   await submit('What games can I play?');
   assert.equal(calls.length, 2);
-  assert.ok(!JSON.stringify(calls[1].body.history).toLowerCase().includes('homework'));
-  ok('guarded homework: local only, absent from later history');
+  assert.deepEqual(calls[1].body.history, [], 'later request still carries no history');
+  ok('guarded homework: local only, absent from later requests');
 
   /* Ordinary AR/EN phrasings for age, address, phone, email, school,
      parents/teacher and password must all stay local too. */
@@ -87,6 +109,9 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     'My teacher Mrs Sara', 'Password is abc123', 'My mum is Sara',
     'My dad is Mohamed', 'I am in grade 3', 'I live near school',
     'my email is test@example.com',
+    /* Relative/friend + name, either script. */
+    'أختي Emma', 'أختي سارة', 'صديقي يوسف', 'أخي عمره 8', 'ابنتي ليلى',
+    'My sister Emma', 'my friend Yusuf', "I'm Emma", 'My brother is Omar',
   ];
   const before = calls.length;
   for (const q of blocked) await submit(q);
@@ -96,9 +121,23 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   await submit('Tell me a story about a fox and a school');
   assert.equal(calls.length, before + 1, 'ordinary story question still goes out');
   const sent = JSON.stringify(calls[calls.length - 1].body);
-  for (const marker of ['سنين', 'ثمانية', 'مدرسة النور', '0612345678', 'Oak Street', 'Sara', 'abc123', 'grade 3', 'test@example.com'])
-    assert.ok(!sent.includes(marker), 'history clean of blocked marker: ' + marker);
-  ok('history after blocked phrasings contains none of them');
+  for (const marker of ['سنين', 'ثمانية', 'مدرسة النور', '0612345678', 'Oak Street', 'Sara', 'abc123', 'grade 3', 'test@example.com', 'Emma', 'سارة', 'يوسف', 'Omar'])
+    assert.ok(!sent.includes(marker), 'request clean of blocked marker: ' + marker);
+  assert.deepEqual(calls[calls.length - 1].body.history, [], 'no history names can ride along');
+  ok('request after blocked phrasings contains none of them, history empty');
+
+  /* Ordinary relation sentences without a name are not blocked. */
+  await submit('أختي تحب القصص، شنو نقرأ اليوم؟');
+  await submit('My sister is happy, tell me a story');
+  assert.equal(calls.length, before + 3, 'relation without a name stays an ordinary question');
+  ok('أختي تحب القصص / my sister is happy: not blocked');
+
+  /* Turning external AI back off needs no gate and is immediate. */
+  gateMode = 'cancel'; modeBtn.listeners.click[0]();
+  assert.equal(ctx.affAiMode(), 'local');
+  await submit('Tell me a story about a fox');
+  assert.equal(calls.length, before + 3, 'back to local-only: no fetch');
+  ok('parent turns external AI off without a gate: local-only again');
 }
 
 /* ---- 2. Unified GA consent gate: no retroactive pre-consent events ---- */
@@ -113,8 +152,16 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     getElementById: id => { if (id === 'analytics-consent-dialog' && !byId.has(id)) return null; if (!byId.has(id)) byId.set(id, new El()); return byId.get(id); },
   };
   const swRegister = [];
+  let gateMode = 'wrong';
   const ctx = {
     console, document, localStorage: storage(), sessionStorage: storage(),
+    CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
+    dispatchEvent() { return true; },
+    prompt: (msg) => {
+      if (gateMode === 'cancel') return null;
+      const m = String(msg).match(/(\d+)\s*×\s*(\d+)/);
+      return gateMode === 'right' && m ? String(Number(m[1]) * Number(m[2])) : '1';
+    },
     location: { hostname: 'aifableforge.site', pathname: '/gifts.html', search: '', hash: '', protocol: 'https:' },
     navigator: { serviceWorker: { register: async (url, opts) => { swRegister.push([url, opts]); return { update: async () => {} }; } } },
     URLSearchParams, Date, fetch: async () => ({ ok: true }),
@@ -143,9 +190,11 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   assert.deepEqual(offenders, []);
   ok('all GA events go through wnwGaEvent');
 
-  /* SW registration from consent.js (every page), root-relative. */
-  assert.equal(JSON.stringify(swRegister), JSON.stringify([['/sw.js?v=20261223e', { scope: '/', updateViaCache: 'none' }]]));
-  ok('consent.js registers /sw.js?v=20261223e for scope /');
+  /* SW registration from consent.js (every page), root-relative, at the
+     version consent.js itself declares (no stale hardcoded version). */
+  const swVersion = read('assets/consent.js').match(/\/sw\.js\?v=([\w-]+)/)[1];
+  assert.equal(JSON.stringify(swRegister), JSON.stringify([['/sw.js?v=' + swVersion, { scope: '/', updateViaCache: 'none' }]]));
+  ok('consent.js registers /sw.js?v=' + swVersion + ' for scope /');
 
   /* Withdrawal: immediate denied update + dropped events; re-grant must
      not duplicate the GA script or config. */
@@ -157,7 +206,7 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   byId.get('analytics-consent-yes').onclick();
   const configs = (JSON.stringify(ctx.dataLayer).match(/"config"/g) || []).length;
   assert.equal(configs, 1, 'exactly one GA config after grant/withdraw/re-grant');
-  assert.equal(document.head.children.length, 1, 'exactly one GA script element');
+  assert.equal(document.head.children.filter(e => String(e.src || '').includes('googletagmanager')).length, 1, 'exactly one GA script element (cookieless beacon aside)');
   assert.equal(ctx.wnwGaEvent('purchase_click', { book: 'b' }), true, 'events flow again after re-grant');
   ok('consent withdrawal immediate; re-grant has no duplicate GA script/config');
 
@@ -173,6 +222,33 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   for (const rel of ['gifts.html', 'parents.html'])
     assert.ok(read(rel).includes("wnwGaEvent('purchase_click'"), rel + ' inline purchase_click present');
   ok('no passport_stamp event; book-gift purchase_click cannot double-fire');
+
+  /* Exactly one lead event: qualify_lead only, once per session. */
+  assert.equal(ctx.wnwQualifyLead('email_signup', 'parent_confirmed_consented_signup'), true);
+  assert.equal(ctx.wnwQualifyLead('email_signup', 'parent_confirmed_consented_signup'), false, 'second lead in session deduped');
+  const layer = JSON.stringify(ctx.dataLayer);
+  assert.equal((layer.match(/qualify_lead/g) || []).length, 1, 'one qualify_lead in dataLayer');
+  assert.ok(!layer.includes('generate' + '_lead'), 'no second lead event fired');
+  const leadOffenders = [];
+  for (const p of fs.readdirSync(root, { recursive: true })) {
+    const rel = String(p);
+    if (!/\.(html|js)$/.test(rel) || rel.startsWith('.git') || rel.startsWith('tests')) continue;
+    if (read(rel).includes('generate' + '_lead')) leadOffenders.push(rel);
+  }
+  assert.deepEqual(leadOffenders, [], 'no generate_lead anywhere in site code');
+  ok('single lead event: qualify_lead once per session, no other lead event');
+
+  /* Parent gate in the privacy dialog too: wrong answer stays local,
+     correct answer enables, turning off needs no gate. */
+  byId.delete('analytics-consent-dialog'); ctx.openAnalyticsConsent();
+  const aiBtn = byId.get('aff-ai-toggle');
+  gateMode = 'wrong'; aiBtn.onclick();
+  assert.notEqual(ctx.localStorage.getItem('aff-ai-mode'), 'external', 'wrong gate: stays local');
+  gateMode = 'right'; aiBtn.onclick();
+  assert.equal(ctx.localStorage.getItem('aff-ai-mode'), 'external', 'correct gate: external enabled');
+  gateMode = 'cancel'; aiBtn.onclick();
+  assert.equal(ctx.localStorage.getItem('aff-ai-mode'), 'local', 'turning off needs no gate');
+  ok('privacy-dialog parent gate: wrong stays local, right enables, off is free');
 }
 
 /* ---- 3. Privacy wording: precautionary, no absolute promise ---- */
@@ -187,11 +263,20 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   assert.ok(privacy.includes('ليست ضماناً كاملاً'));
   assert.ok(assistant.includes('not a complete guarantee'));
   ok('privacy policy states precautionary filters, no absolute promise');
+  for (const rel of ['privacy.html', 'parents.html', 'assets/kids-assistant.js', 'assets/consent.js', 'assets/kids.js']) {
+    const t = read(rel);
+    assert.ok(!t.includes('last 6') && !t.includes('آخر 6'), rel + ': no stale last-6 history claim');
+  }
+  assert.ok(privacy.includes('parent gate') && privacy.includes('بوابة الأهل'), 'privacy states the parent gate');
+  assert.ok(privacy.includes('no chat history'), 'privacy states no chat history is sent');
+  assert.ok(assistant.includes('history: []'), 'assistant sends empty history');
+  ok('wording: parent gate by default, question only, no chat history');
 }
 
 /* ---- 4. SW fresh install: precache complete, offline match ignores ?v= ---- */
 {
   const handlers = {};
+  const CURRENT_CACHE = read('sw.js').match(/const C='([^']+)'/)[1];
   const store = new Map();
   const key = (u, ignore) => { const url = new URL(u, 'https://aifableforge.site/'); return ignore ? url.origin + url.pathname : url.href; };
   const deleted = [];
@@ -202,7 +287,7 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   };
   const ctx = {
     console, URL, Response,
-    caches: { open: async () => cache, keys: async () => ['aff-v41', 'aff-v42'], delete: async (k) => { deleted.push(k); return true; },
+    caches: { open: async () => cache, keys: async () => ['aff-v0-old', CURRENT_CACHE], delete: async (k) => { deleted.push(k); return true; },
               match: (req, opts) => cache.match(req, opts) },
     fetch: async () => { throw new Error('offline'); },
   };
@@ -217,15 +302,17 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   assert.ok(store.size >= 50, 'precache populated on fresh install: ' + store.size);
   ok('SW fresh install precaches ' + store.size + ' files, all present');
 
-  /* Exact versioned URLs the pages reference are the ones precached. */
-  for (const u of ['assets/kids.js?v=20261223e', 'assets/consent.js?v=20261223e',
-                   'assets/kids-assistant.js?v=20261223e', 'assets/kids.css?v=20261223e',
-                   'assets/article.js?v=20261223e', 'assets/article.css?v=20261223e'])
-    assert.ok([...store.values()].some(v => v.url === u), 'precache exact version: ' + u);
+  /* Exact versioned URLs the pages reference are the ones precached:
+     derive the unified asset version from the SW precache itself. */
+  const precached = [...store.values()].map(v => v.url);
+  const assetVersion = precached.find(u => u.startsWith('assets/consent.js?v=')).split('?v=')[1];
+  for (const f of ['assets/kids.js', 'assets/consent.js', 'assets/kids-assistant.js',
+                   'assets/kids.css', 'assets/article.js', 'assets/article.css'])
+    assert.ok(precached.includes(f + '?v=' + assetVersion), 'precache exact version: ' + f);
   let activated; handlers.activate({ waitUntil: p => { activated = p; } });
   await activated;
-  assert.deepEqual(deleted, ['aff-v41'], 'old cache version deleted on activate');
-  ok('SW precache versions exact; old aff-v41 cache deleted');
+  assert.deepEqual(deleted, ['aff-v0-old'], 'old cache version deleted, current kept: ' + CURRENT_CACHE);
+  ok('SW precache versions exact (?v=' + assetVersion + '); old cache deleted, ' + CURRENT_CACHE + ' kept');
 
   /* Every page references one unified asset version and loads consent.js
      (which registers the SW), including gifts/ and passport pages. */
@@ -237,25 +324,41 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   assert.ok(htmlFiles.length >= 44, 'html inventory: ' + htmlFiles.length);
   for (const rel of htmlFiles) {
     const t = read(rel);
-    assert.ok(t.includes('consent.js?v=20261223e'), rel + ' loads consent.js?v=20261223e');
-    for (const m of t.matchAll(/assets\/(?:consent|kids-assistant|kids)\.js\?v=([\w-]+)/g))
-      assert.equal(m[1], '20261223e', rel + ' unified script version');
+    assert.ok(t.includes('consent.js?v=' + assetVersion), rel + ' loads consent.js?v=' + assetVersion);
+    for (const m of t.matchAll(/assets\/(?:consent|kids-assistant|kids|article)\.js\?v=([\w-]+)/g))
+      assert.equal(m[1], assetVersion, rel + ' unified script version');
     for (const m of t.matchAll(/assets\/(?:kids|article)\.css\?v=([\w-]+)/g))
-      assert.equal(m[1], '20261223e', rel + ' unified style version');
+      assert.equal(m[1], assetVersion, rel + ' unified style version');
   }
-  ok(htmlFiles.length + ' pages: unified ?v=20261223e, consent.js on every page');
+  ok(htmlFiles.length + ' pages: unified ?v=' + assetVersion + ', consent.js on every page');
 
   const offlineGet = async (url, mode = 'cors') => {
     let result; handlers.fetch({ request: { method: 'GET', url, mode }, respondWith: p => { result = p; } });
     return result;
   };
-  const a = await offlineGet('https://aifableforge.site/assets/kids-assistant.js?v=20261223a');
+  const a = await offlineGet('https://aifableforge.site/assets/kids-assistant.js?v=old-version');
   assert.ok(a && a.url.includes('kids-assistant'), 'old ?v= assistant served offline');
   const c = await offlineGet('https://aifableforge.site/assets/consent.js');
   assert.ok(c && c.url.includes('consent'), 'unversioned consent served offline');
   const page = await offlineGet('https://aifableforge.site/stories.html', 'navigate');
   assert.ok(page && page.url.includes('stories'), 'precached page served offline');
   ok('SW offline: versioned/unversioned scripts and pages match precache');
+}
+
+/* ---- 5. Kindness story JSON-LD describes the kindness story ---- */
+{
+  for (const rel of ['story-kindness-card-ar.html', 'story-kindness-card-en.html']) {
+    const t = read(rel);
+    const ld = JSON.parse(t.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const title = t.match(/<title>([^<]+)<\/title>/)[1].replace(/\s*\| AI Fable Forge$/, '');
+    const meta = t.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.equal(ld.headline, title, rel + ': JSON-LD headline = page title');
+    assert.equal(ld.description, meta, rel + ': JSON-LD description = meta description');
+    assert.equal(ld.url, 'https://aifableforge.site/' + rel, rel + ': JSON-LD url');
+    assert.ok(!t.includes('Walking Library') && !t.includes('المكتبة التي تمشي'),
+      rel + ': no copy-pasted Walking Library text');
+  }
+  ok('kindness story JSON-LD headline/description/url match the page (AR+EN)');
 }
 
 console.log(`\n${passed}/${passed} fable-gaps tests passed`);
