@@ -380,7 +380,7 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     'checkbox labels flex-aligned');
   assert.ok(css.includes('header nav{flex-wrap:nowrap!important;overflow-x:auto!important'),
     'phone header nav is one swipe row, not half the screen');
-  assert.ok(css.includes('footer nav a{min-height:40px'),
+  assert.ok(css.includes('footer nav a{white-space:normal!important;flex:1 1 44%;min-height:44px'),
     'phone footer links compact');
   assert.ok(css.includes('#playerBar:not([hidden]){display:flex'),
     'sticky music player compact and hidden state preserved');
@@ -390,6 +390,9 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     'assistant reserves footer space on pages without kids.css');
   assert.ok(consent.includes('analytics-consent-close'),
     'consent dialog has a close button (dismiss without changing choice)');
+  assert.ok(css.includes('html,body{overflow-x:clip}'), 'overflow clip keeps sticky player working');
+  const kids = read('assets/kids.js');
+  assert.ok(!kids.includes('scrollIntoView'), 'current-nav centring scrolls the nav container only, never the page sideways');
   ok('phone QA invariants: nav/footer/checkbox/sticky/assistant-close/consent-close');
 }
 
