@@ -2,6 +2,11 @@
 # .html URLs are served exactly, no extensionless redirect.
 # www -> apex is a zone Redirect Rule (301, preserve path), not a _redirects rule.
 
+# Blog index lives at /blog.html (no blog/ directory): send the
+# directory-style URLs visitors/search engines try to the canonical page.
+/blog /blog.html 301
+/blog/ /blog.html 301
+
 # Workers Static Assets html_handling:"none" serves exact files only,
 # so map directory URLs to their index.html without redirecting .html.
 / /index.html 200
