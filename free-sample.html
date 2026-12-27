@@ -205,7 +205,7 @@ function render(){
 function toggleLang(){
  LANG=LANG==='ar'?'en':'ar';
  try{localStorage.setItem('aff-lang',LANG);}catch(e){}
- location.href=location.pathname+(LANG==='en'?'?lang=en':''); /* reload so the shared article header/footer match the language */
+ var _u=new URL(location.href);if(LANG==='en')_u.searchParams.set('lang','en');else _u.searchParams.delete('lang');location.href=_u.pathname+_u.search+_u.hash; /* reload so the shared article header/footer match the language */
 }
 function printPart(part){
  document.body.setAttribute('data-print',part);
