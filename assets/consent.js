@@ -177,7 +177,7 @@
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
         /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/sw.js?v=20261228a', { scope: '/', updateViaCache: 'none' })
+      navigator.serviceWorker.register('/sw.js?v=20261228b', { scope: '/', updateViaCache: 'none' })
         .then(function (r) { return r.update(); }).catch(function () {});
     }
   } catch (e) {}
