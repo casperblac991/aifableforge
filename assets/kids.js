@@ -19,7 +19,7 @@ syncStars();markCurrentNav();document.querySelectorAll('header nav a,footer a').
 function markCurrentNav(){let page=(location.pathname.split('/').pop()||'index.html');if(page==='')page='index.html';
 document.querySelectorAll('header nav a').forEach(a=>{let cur=a.getAttribute('href')===page;
 if(cur){a.setAttribute('aria-current','page');try{let nav=a.parentElement;if(nav.scrollWidth>nav.clientWidth){let nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();nav.scrollLeft+=(ar.left+ar.width/2)-(nr.left+nr.width/2)}}catch(e){}}else a.removeAttribute('aria-current')})}
-function toggleLang(){lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);try{var q=new URLSearchParams(location.search);if(lang==='en')q.set('lang','en');else q.delete('lang');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}applyLang();if(window.affApplyMeta)affApplyMeta(lang);}
+function toggleLang(){affStopAllAudio();lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);try{var q=new URLSearchParams(location.search);if(lang==='en')q.set('lang','en');else q.delete('lang');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}applyLang();if(window.affApplyMeta)affApplyMeta(lang);}
 function stars(){return lsNum('aff-stars')}
 function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key)){syncStars();return false}a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);syncStars();return true}
 function syncStars(){try{let s=stars();let e=document.getElementById('stars');if(e)e.textContent='⭐ '+s;
@@ -36,13 +36,13 @@ let b=document.getElementById('badges');if(b&&b.innerHTML.trim()&&typeof badgesH
 let c=document.getElementById('continueBox');if(c&&c.innerHTML.trim()&&typeof continueHTML==='function')c.innerHTML=continueHTML();
 }catch(err){}}
 function addStar(n=1){lsSet('aff-stars',stars()+(isFinite(n)?n:1));syncStars();}
-function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()"></button><h1 data-t="brand"></h1><p class="tag" data-t="tag"></p><span class="stars" id="stars" aria-live="polite">⭐ ${stars()}</span> <span data-t="stars"></span><nav aria-label="${lang==='ar'?'الأبواب الرئيسية':'Main doors'}">
-<a href="index.html" data-t="home"></a>
-<a href="stories.html" data-t="stories"></a>
-<a href="games.html">🎮 <span data-t="games"></span></a>
-<a href="music.html" data-t="music"></a>
-<a href="letters.html" data-t="letters"></a>
-<a href="parents.html" data-t="parents"></a></nav></header>`)}
+function header(){document.write(`<header><button class="lang gold" id="langBtn" onclick="toggleLang()">${lang==='ar'?'🇬🇧 English':'🇸🇦 العربية'}</button><h1 data-t="brand">${t('brand')}</h1><p class="tag" data-t="tag">${t('tag')}</p><span class="stars" id="stars" aria-live="polite">⭐ ${stars()}</span> <span data-t="stars">${t('stars')}</span><nav aria-label="${lang==='ar'?'الأبواب الرئيسية':'Main doors'}">
+<a href="index.html" data-t="home">${t('home')}</a>
+<a href="stories.html" data-t="stories">${t('stories')}</a>
+<a href="games.html">🎮 <span data-t="games">${t('games')}</span></a>
+<a href="music.html" data-t="music">${t('music')}</a>
+<a href="letters.html" data-t="letters">${t('letters')}</a>
+<a href="parents.html" data-t="parents">${t('parents')}</a></nav></header>`)}
 function footer(){document.write(`<footer><p data-t="parent"></p><nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:.35em 1em;justify-content:center;line-height:1.7;margin:.6em auto;max-width:980px"><a href="./" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="stories.html" data-ar="القصص" data-en="Stories">القصص</a><a href="storybook.html" data-ar="كتاب صوتي" data-en="Audio storybook">كتاب صوتي</a><a href="letters.html" data-ar="الحروف" data-en="Letters">الحروف</a><a href="games.html" data-ar="الألعاب" data-en="Games">الألعاب</a><a href="music.html" data-ar="الأغاني" data-en="Songs">الأغاني</a><a href="gifts.html" data-ar="الهدايا" data-en="Gifts">الهدايا</a><a href="free-sample.html" data-ar="عيّنة مجانية" data-en="Free sample">عيّنة مجانية</a><a href="printables.html" data-ar="للطباعة" data-en="Printables">للطباعة</a><a href="blog.html" data-ar="المدونة" data-en="Blog">المدونة</a><a href="parents.html" data-ar="للأهل" data-en="For parents">للأهل</a><a href="privacy.html" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a></nav><p><span data-t="footParents"></span>: <a href="https://aidreamweaver.store" rel="noopener">Weaver</a> · <a href="https://neo-pulse-hub.it.com" rel="noopener">NEO</a> · <a href="https://mindweave.store" rel="noopener">MindWeave</a></p>${document.getElementById('parents-contact')?'':'<p><span data-t="footContact"></span> <a href="mailto:hello@mindweave.store" dir="ltr">hello@mindweave.store</a></p>'}</footer>`)}
 // Consistent illustrated scene (same characters/style, varied crops)
 function scene(seed){let s=seed||Math.floor(Math.random()*1e9);let pos=['50% 50%','20% 40%','80% 40%','35% 65%','65% 65%','50% 25%'][Math.abs(s)%6];
@@ -50,12 +50,14 @@ return `<img src="images/hero.svg" alt="" style="width:100%;aspect-ratio:16/9;ob
 function pickVoice(){try{let vs=speechSynthesis.getVoices()||[];let pref=lang==='ar'?'ar':'en';return vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith(pref))||null}catch(e){return null}}
 function speechFallback(text){let id='speech-fallback';let box=document.getElementById(id);if(!box){box=document.createElement('p');box.id=id;box.className='feedback';box.setAttribute('role','status');box.setAttribute('aria-live','polite');box.style.cssText='position:fixed;inset-inline:14px;top:calc(12px + env(safe-area-inset-top,0px));z-index:10003;box-sizing:border-box;max-width:560px;margin:auto;background:#fff7ed;color:#431407;border:2px solid #f59e0b;border-radius:16px;padding:12px 16px;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.35)';document.body.appendChild(box)}
 box.textContent=(lang==='ar'?'🔇 الصوت غير متاح على هذا الجهاز. اقرأ مع شخص كبير: ':'🔇 Voice is not available on this device. Read together: ')+text;clearTimeout(box._t);box._t=setTimeout(()=>box.remove(),7000)}
+let affSpeechGen=0;
 function speak(text){if(!('speechSynthesis' in window)){speechFallback(text);return}
-let run=(retry)=>{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=retry?null:pickVoice();if(v)u.voice=v;u.rate=.88;u.pitch=1.05;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(!retry)run(true);else speechFallback(text)};speechSynthesis.speak(u)};
+let gen=affSpeechGen;
+let run=(retry)=>{if(gen!==affSpeechGen)return;speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'en-US';let v=retry?null:pickVoice();if(v)u.voice=v;u.rate=.88;u.pitch=1.05;u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;if(!retry)run(true);else speechFallback(text)};speechSynthesis.speak(u)};
 if(speechSynthesis.getVoices().length)run();else{let done=false;let go=()=>{if(!done){done=true;run()}};speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',go,{once:true});setTimeout(go,700)}}
 document.addEventListener('DOMContentLoaded',applyLang);
 // ===== ALIVE: sounds, confetti, mascot, daily, progress =====
-let AC;function tone(f,d=.15,type='sine',v=.18){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+let AC;function tone(f,d=.15,type='sine',v=.18){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function sfx(n){if(n==='pop'){tone(520,.12,'square');setTimeout(()=>tone(880,.15),70)}else if(n==='win'){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.25),i*130))}else if(n==='star'){tone(1318,.3,'triangle')}else tone(440,.1)}
 function confetti(n=70){const em=['🎉','⭐','🎈','🌟','🎊','💫'];for(let i=0;i<n;i++){let s=document.createElement('span');s.className='confetti';s.textContent=em[i%em.length];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*26)+'px';s.style.animationDuration=(2+Math.random()*2.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4800)}sfx('win')}
 const _addStar=addStar;addStar=function(n=1){_addStar(n);touchStreak();lsSet('aff-acts',lsNum('aff-acts')+1);lsSet('aff-lastact',new Date().toLocaleString());sfx('star');syncStars();if(stars()>0&&stars()%10===0)confetti(50)};
@@ -136,15 +138,34 @@ let a=new Audio(curUrl);cur=a;a.preload='auto';try{a.playbackRate=opts.rate||1}c
 a.onplay=function(){if(my===seq&&opts.onplay)opts.onplay(a)};
 a.onpause=function(){if(my===seq&&opts.onpause)opts.onpause(a)};
 a.onended=function(){if(my===seq&&opts.onended)opts.onended(a)};
-a.onerror=function(){if(my===seq&&opts.onerror)opts.onerror(a)};
+a.onerror=function(e){if(my===seq&&opts.onerror)opts.onerror(a,e)};
 a.ontimeupdate=function(){if(my===seq&&opts.ontimeupdate)opts.ontimeupdate(a)};
-let pr=a.play();if(pr&&pr.catch)pr.catch(function(){if(my===seq&&opts.onerror)opts.onerror(a)});
+let pr=a.play();if(pr&&pr.catch)pr.catch(function(err){if(my===seq&&opts.onerror)opts.onerror(a,err)});
 return a}
 return{load:load,stop:stop,playB64:playB64,current:function(){return cur}}})();
 function recordedAudio(kind,lg){let map={'letters-ar':['assets/audio-letters-ar.js?v=20261221j','AFF_AUDIO_LETTERS_AR'],'letters-en':['assets/audio-letters-en.js?v=20261221j','AFF_AUDIO_LETTERS_EN'],'storybook-ar':['assets/audio-storybook-ar.js?v=20261221j','AFF_AUDIO_STORYBOOK_AR'],'storybook-en':['assets/audio-storybook-en.js?v=20261221j','AFF_AUDIO_STORYBOOK_EN']};
 let m=map[kind+'-'+lg];if(!m)return Promise.reject(new Error('unknown audio asset'));
 if(window[m[1]])return Promise.resolve(window[m[1]]);
 return AFFAudio.load(m[0]).then(function(){if(!window[m[1]])throw new Error('audio asset empty');return window[m[1]]})}
+
+// ===== Stop ALL audio on navigation, language switch and page hide =====
+/* Song/story narration must never continue into another page or language.
+   speechSynthesis can outlive navigation in some browsers and a page can
+   return from the back/forward cache, so stop explicitly on every exit path. */
+function affStopAllAudio(){affSpeechGen++;
+try{if(window.AFFAudio)AFFAudio.stop()}catch(e){}
+try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+try{document.querySelectorAll('audio,video').forEach(function(m){try{m.pause()}catch(e){}})}catch(e){}
+try{if(typeof AC!=='undefined'&&AC&&AC.state==='running')AC.suspend()}catch(e){}}
+window.affStopAllAudio=affStopAllAudio;
+window.addEventListener('pagehide',affStopAllAudio);
+window.addEventListener('beforeunload',affStopAllAudio);
+document.addEventListener('visibilitychange',function(){if(document.hidden)affStopAllAudio()});
+document.addEventListener('click',function(e){
+let a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+let href=a.getAttribute('href')||'';
+if(!href||href.charAt(0)==='#'||/^javascript:/i.test(href))return;
+affStopAllAudio();},true);
 
 // Conversion tracking (parents' purchase / free-sample clicks only; no child data)
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||(a.classList&&a.classList.contains('book-gift-link'))||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||''; /* book-gift links: consent.js paid_transition_click owns them; skip here so one click = one event */
