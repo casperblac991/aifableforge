@@ -94,7 +94,7 @@
     d.id = 'analytics-consent-dialog';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', ar ? 'إعدادات قياس الزيارات' : 'Analytics settings');
-    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? 'calc(76px + env(safe-area-inset-bottom,0px))' : '12px') + ';z-index:10002;box-sizing:border-box;max-height:calc(100dvh - 92px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
+    d.style.cssText = 'position:fixed;inset-inline:12px;bottom:' + ((window.innerWidth <= 768 || (window.innerWidth <= 1200 && window.matchMedia('(pointer:coarse)').matches)) ? 'calc(88px + env(safe-area-inset-bottom,0px))' : '12px') + ';z-index:10002;box-sizing:border-box;max-height:calc(100dvh - 92px);overflow:auto;max-width:520px;margin:auto;background:#1b1035;color:#fff;border:2px solid #7c3aed;border-radius:16px;padding:14px 16px;font-family:system-ui,sans-serif;font-size:15px;line-height:1.6;box-shadow:0 8px 30px rgba(0,0,0,.45)';
     d.innerHTML = '<div style="display:flex;align-items:flex-start;gap:10px"><strong style="flex:1;min-width:0">' + (ar ? 'قياس الزيارات (اختياري)' : 'Visit measurement (optional)') + '</strong>' +
       '<button id="analytics-consent-close" type="button" aria-label="' + (ar ? 'إغلاق بلا تغيير الاختيار' : 'Close without changing your choice') + '" style="flex:0 0 48px;width:48px;height:48px;min-height:48px;margin:0;padding:0;border:2px solid #fff;border-radius:12px;background:transparent;color:#fff;font-size:26px;line-height:1;cursor:pointer">×</button></div>' +
       (ar ? 'للأهل: نستعمل Google Analytics لقياس الزيارات بشكل مجمّع فقط إذا وافقتم، وبلا موافقة لا يُحمَّل أبداً. عدّاد Cloudflare Web Analytics يعمل بدون كوكيز وبدون تتبع فردي وبدون أي بيانات عن الأطفال، لأعداد زيارات مجمّعة فقط. الرفض لا يحجب أي محتوى. '
@@ -177,7 +177,7 @@
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
         /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/sw.js?v=20261228e', { scope: '/', updateViaCache: 'none' })
+      navigator.serviceWorker.register('/sw.js?v=20261228f', { scope: '/', updateViaCache: 'none' })
         .then(function (r) { return r.update(); }).catch(function () {});
     }
   } catch (e) {}

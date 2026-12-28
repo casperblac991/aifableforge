@@ -239,7 +239,7 @@
     .fb-ai-send:disabled,.fb-ai-input:disabled{opacity:.58;cursor:not-allowed}
     .fb-ai-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
     @media print{.fb-ai-toggle,.fb-ai-panel{display:none!important}body{padding-bottom:0}}
-    @media(max-width:520px){.fb-ai-toggle{bottom:calc(12px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;min-height:52px;padding:6px 14px 6px 10px;font-size:16px}.fb-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom,0px));inset-inline:12px;width:auto;height:min(560px,calc(100dvh - 92px));max-height:calc(100dvh - 92px)}.fb-ai-head{padding:12px}.fb-ai-form{padding:10px}}`;
+    @media(max-width:520px){body{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}.fb-ai-toggle{bottom:calc(12px + env(safe-area-inset-bottom,0px));inset-inline-end:12px;min-height:48px;max-width:calc(100vw - 24px);padding:6px 14px 6px 10px;font-size:16px}.fb-ai-panel{bottom:calc(76px + env(safe-area-inset-bottom,0px));inset-inline:12px;width:auto;height:min(560px,calc(100dvh - 92px));max-height:calc(100dvh - 92px)}.fb-ai-head{padding:12px}.fb-ai-form{padding:10px}}`;
   document.head.appendChild(style);
 
   const toggle = document.createElement('button');
