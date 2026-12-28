@@ -148,7 +148,7 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     documentElement: { lang: 'en' }, readyState: 'complete',
     head: new El('head'), body: new El('body'),
     createElement: t => new El(t), createTextNode: t => ({ textContent: t }),
-    querySelector: () => null, addEventListener() {},
+    querySelector: () => null, addEventListener(type, fn) { (this.listeners ||= {})[type] = fn; },
     getElementById: id => { if (id === 'analytics-consent-dialog' && !byId.has(id)) return null; if (!byId.has(id)) byId.set(id, new El()); return byId.get(id); },
   };
   const swRegister = [];
@@ -176,8 +176,8 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   ctx.openAnalyticsConsent();
   byId.get('analytics-consent-yes').onclick(); /* grant later */
   assert.ok(!JSON.stringify(ctx.dataLayer).includes('free_sample_click'), 'no retroactive send after later consent');
-  assert.equal(ctx.wnwGaEvent('purchase_click', { book: 'b' }), true, 'post-consent event sent');
-  assert.ok(JSON.stringify(ctx.dataLayer).includes('purchase_click'));
+  assert.equal(ctx.wnwGaEvent('paid_transition_click', { product_id: 'b' }), true, 'post-consent event sent');
+  assert.ok(JSON.stringify(ctx.dataLayer).includes('paid_transition_click'));
   ok('later consent sends only new events, nothing retroactive');
 
   /* No direct gtag event calls outside the unified gate. */
@@ -200,14 +200,14 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
      not duplicate the GA script or config. */
   byId.delete('analytics-consent-dialog'); ctx.openAnalyticsConsent();
   byId.get('analytics-consent-no').onclick();
-  assert.equal(ctx.wnwGaEvent('purchase_click', { book: 'b' }), false, 'event after withdrawal dropped');
+  assert.equal(ctx.wnwGaEvent('paid_transition_click', { product_id: 'b' }), false, 'event after withdrawal dropped');
   assert.ok(JSON.stringify(ctx.dataLayer).includes('denied'), 'consent update denied queued');
   byId.delete('analytics-consent-dialog'); ctx.openAnalyticsConsent();
   byId.get('analytics-consent-yes').onclick();
   const configs = (JSON.stringify(ctx.dataLayer).match(/"config"/g) || []).length;
   assert.equal(configs, 1, 'exactly one GA config after grant/withdraw/re-grant');
   assert.equal(document.head.children.filter(e => String(e.src || '').includes('googletagmanager')).length, 1, 'exactly one GA script element (cookieless beacon aside)');
-  assert.equal(ctx.wnwGaEvent('purchase_click', { book: 'b' }), true, 'events flow again after re-grant');
+  assert.equal(ctx.wnwGaEvent('paid_transition_click', { product_id: 'b' }), true, 'events flow again after re-grant');
   ok('consent withdrawal immediate; re-grant has no duplicate GA script/config');
 
   /* No passport_stamp GA event anywhere; stamps are device-local only. */
@@ -215,19 +215,26 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     assert.ok(!read(rel).includes('passport_stamp'), rel + ': no passport_stamp');
     assert.ok(!/wnwGaEvent|gtag\(/.test(read(rel)), rel + ': stamp sends no GA event');
   }
-  /* One click = one purchase_click: kids.js global handler skips the
-     book-gift links that fire their own richer inline event. */
+  /* One click = one paid transition: consent.js central handler owns
+     Gumroad/PayPal (parent zone only); no purchase_click anywhere, a
+     click is not a purchase. */
   assert.ok(read('assets/kids.js').includes("classList.contains('book-gift-link')"),
-    'kids.js skips book-gift-link (inline handler owns that event)');
-  for (const rel of ['gifts.html', 'parents.html'])
-    assert.ok(read(rel).includes("wnwGaEvent('purchase_click'"), rel + ' inline purchase_click present');
-  ok('no passport_stamp event; book-gift purchase_click cannot double-fire');
+    'kids.js skips book-gift-link (consent.js owns that event)');
+  for (const rel of ['gifts.html', 'parents.html', 'free-sample.html', 'assets/kids.js'])
+    assert.ok(!read(rel).includes("wnwGaEvent('purchase_click'") && !read(rel).includes("'purchase_click':"),
+      rel + ' no purchase_click firing');
+  assert.ok(read('assets/consent.js').includes("wnwGaEvent('paid_transition_click'"),
+    'consent.js fires paid_transition_click');
+  ok('no passport_stamp event; paid_transition_click cannot double-fire');
 
-  /* Exactly one lead event: qualify_lead only, once per session. */
-  assert.equal(ctx.wnwQualifyLead('email_signup', 'parent_confirmed_consented_signup'), true);
-  assert.equal(ctx.wnwQualifyLead('email_signup', 'parent_confirmed_consented_signup'), false, 'second lead in session deduped');
+  /* One signup moment, once per session: parent_signup_confirmed
+     (diagnostic, not a key event) + qualify_lead (the one key event). */
+  assert.equal(ctx.wnwQualifyLead('parent_email_signup', 'parent_consented_email_save_confirmed_by_server'), true);
+  assert.equal(ctx.wnwQualifyLead('parent_email_signup', 'parent_consented_email_save_confirmed_by_server'), false, 'second lead in session deduped');
   const layer = JSON.stringify(ctx.dataLayer);
   assert.equal((layer.match(/qualify_lead/g) || []).length, 1, 'one qualify_lead in dataLayer');
+  assert.equal((layer.match(/parent_signup_confirmed/g) || []).length, 1, 'one parent_signup_confirmed in dataLayer');
+  assert.ok(layer.includes('pending_double_optin'), 'signup_status honest: pending double opt-in');
   assert.ok(!layer.includes('generate' + '_lead'), 'no second lead event fired');
   const leadOffenders = [];
   for (const p of fs.readdirSync(root, { recursive: true })) {
@@ -236,7 +243,37 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
     if (read(rel).includes('generate' + '_lead')) leadOffenders.push(rel);
   }
   assert.deepEqual(leadOffenders, [], 'no generate_lead anywhere in site code');
-  ok('single lead event: qualify_lead once per session, no other lead event');
+  ok('lead once per session: parent_signup_confirmed + qualify_lead, no generate_lead');
+
+  /* Funnel events: central click handler, parent zone + sheet type only. */
+  const click = document.listeners.click;
+  assert.equal(typeof click, 'function', 'consent.js registers funnel click handler');
+  const fakeEl = (o) => ({ closest: (sel) => (sel === 'button' ? (o.btn || null) : sel === 'a' ? (o.a || null) : (o.zone ? {} : null)), ...o });
+  const before2 = JSON.stringify(ctx.dataLayer);
+  /* Gumroad on gifts.html outside a parent zone: no paid transition. */
+  click({ target: fakeEl({ a: { href: 'https://casperblac.gumroad.com/l/dxwesn', closest: () => null, hasAttribute: () => false } }) });
+  assert.ok(!JSON.stringify(ctx.dataLayer).slice(before2.length).includes('paid_transition_click'),
+    'gumroad outside parent zone does not fire');
+  /* Gumroad inside #gumroad-book: fires with product_id only. */
+  click({ target: fakeEl({ a: { href: 'https://casperblac.gumroad.com/l/dxwesn?utm_source=fable', closest: () => ({}), hasAttribute: () => false } }) });
+  let tail = JSON.stringify(ctx.dataLayer).slice(before2.length);
+  assert.ok(tail.includes('paid_transition_click') && tail.includes('dxwesn'), 'parent-zone gumroad fires paid_transition_click');
+  /* Print buttons: sheet type only. */
+  click({ target: fakeEl({ btn: { id: 'printChildBtn' } }) });
+  click({ target: fakeEl({ btn: { id: 'printParentBtn' } }) });
+  tail = JSON.stringify(ctx.dataLayer).slice(before2.length);
+  assert.ok(tail.includes('free_sample_print') && tail.includes('child_sheet') && tail.includes('parent_sheet'),
+    'free_sample_print child/parent sheet_type');
+  /* Download-attribute svg: file_download with safe file_name. */
+  click({ target: fakeEl({ a: { href: 'https://aifableforge.site/gifts/coloring-star.svg', closest: () => null, hasAttribute: () => true, getAttribute: () => '' } }) });
+  tail = JSON.stringify(ctx.dataLayer).slice(before2.length);
+  assert.ok(tail.includes('file_download') && tail.includes('coloring-star.svg'), 'svg download fires file_download');
+  /* Plain PDF link: enhanced measurement owns it, no explicit double. */
+  const beforePdf = JSON.stringify(ctx.dataLayer).length;
+  click({ target: fakeEl({ a: { href: 'https://downloads.hindawi.org/books/28183971.pdf', closest: () => null, hasAttribute: () => false } }) });
+  assert.ok(!JSON.stringify(ctx.dataLayer).slice(beforePdf).includes('file_download'),
+    'plain pdf link not double-counted');
+  ok('funnel: paid parent-zone only, print sheet_type, download no double-count');
 
   /* Parent gate in the privacy dialog too: wrong answer stays local,
      correct answer enables, turning off needs no gate. */

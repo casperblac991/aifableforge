@@ -162,6 +162,6 @@ if(window[m[1]])return Promise.resolve(window[m[1]]);
 return AFFAudio.load(m[0]).then(function(){if(!window[m[1]])throw new Error('audio asset empty');return window[m[1]]})}
 
 // Conversion tracking (parents' purchase / free-sample clicks only; no child data)
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||(a.classList&&a.classList.contains('book-gift-link'))||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||''; /* book-gift links fire their own richer purchase_click inline: skip here so one click = one event */
-var ev=a.hasAttribute('data-ga-starter')?'starter_activity_click':(/gumroad\.com\//i.test(h)?'purchase_click':(/free-sample|gifts\.html/i.test(h)?'free_sample_click':(/paypal\.com/i.test(h)?'checkout_click':null)));
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||(a.classList&&a.classList.contains('book-gift-link'))||typeof gtag!=='function'||!window.__analyticsLoaded)return;var h=a.href||''; /* book-gift links: consent.js paid_transition_click owns them; skip here so one click = one event */
+var ev=a.hasAttribute('data-ga-starter')?'starter_activity_click':(/free-sample|gifts\.html/i.test(h)?'free_sample_click':null); /* gumroad/paypal: consent.js paid_transition_click, parent zone only */
 if(ev&&window.wnwGaEvent)window.wnwGaEvent(ev,{link_url:h.slice(0,120),page_type:(location.pathname.split('/').pop()||'index').replace(/\.html$/,''),transport_type:'beacon'});});

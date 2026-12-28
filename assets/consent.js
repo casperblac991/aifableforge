@@ -177,15 +177,17 @@
   try {
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator &&
         /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/sw.js?v=20261224d', { scope: '/', updateViaCache: 'none' })
+      navigator.serviceWorker.register('/sw.js?v=20261228a', { scope: '/', updateViaCache: 'none' })
         .then(function (r) { return r.update(); }).catch(function () {});
     }
   } catch (e) {}
 })();
 
-/* GA measurement standard 2026-12-22: one qualified lead event.
-   qualify_lead fires ONLY after a consented email signup is stored
-   successfully by the server (subscribe_to_newsletter or /api/subscribe).
+/* GA measurement standard 2026-12-22, extended 2026-12-28.
+   parent_signup_confirmed + qualify_lead fire ONLY after a consented
+   parent email signup is stored successfully by the server
+   (subscribe_to_newsletter or /api/subscribe, consent flag in the
+   request body, no error payload). qualify_lead is the one key event.
    It never fires on click/submit attempt. Fable additionally requires the
    parents-only checkbox in its form before that request is sent.
    Internal QA: open any page once with ?ga_internal=1 (and ?ga_internal=0
@@ -234,9 +236,14 @@
       transport_type: 'beacon'
     });
     if (window.wnwInternalTraffic()) params.traffic_type = 'internal';
-    /* Exactly one lead event per signup: qualify_lead only. A second
-       lead event here would double-count the same parents-pack
-       signup as two leads. */
+    /* One signup, two names for the same moment: parent_signup_confirmed
+       (diagnostic, do NOT mark as a GA key event) and qualify_lead (the
+       single key event). Both fire only here, after the server confirmed
+       the consented parent email save; the subscription itself stays
+       pending until the parent clicks the double-opt-in email link, so
+       signup_status says so honestly. No email or child data is sent. */
+    params.signup_status = 'pending_double_optin';
+    var sentSignup = window.wnwGaEvent('parent_signup_confirmed', params);
     var sentQualify = window.wnwGaEvent('qualify_lead', params);
     if (sentQualify) { try { sessionStorage.setItem('wnw_lead_fired_' + PLATFORM, '1'); } catch (e) {} }
     return sentQualify;
@@ -248,12 +255,125 @@
       var url = '';
       try { url = typeof input === 'string' ? input : (input && input.url) || ''; } catch (e) {}
       var isLead = /subscribe_to_newsletter|\/api\/subscribe(?:\?|$)/.test(url);
+      var consented = false;
+      try {
+        var body = init && init.body ? JSON.parse(init.body) : null;
+        consented = !!body && (body.p_consent === true || body.consent === true);
+      } catch (e) {}
       return originalFetch(input, init).then(function (response) {
-        if (isLead && response && response.ok) {
-          window.wnwQualifyLead('email_signup', PLATFORM === 'fable' ? 'parent_confirmed_consented_signup' : 'successful_consented_signup');
+        if (isLead && consented && response && response.ok) {
+          var fire = function () {
+            window.wnwQualifyLead('parent_email_signup', 'parent_consented_email_save_confirmed_by_server');
+          };
+          /* A 200 carrying an error payload is not a confirmed save. */
+          if (response.clone) {
+            response.clone().json().then(function (j) {
+              if (!j || (!j.error && !j.code)) fire();
+            }).catch(fire);
+          } else fire();
         }
         return response;
       });
     };
   }
+})();
+
+/* GA4 funnel events 2026-12-28 — consent-gated via wnwGaEvent (dropped
+   before consent, never queued), no child identifiers, no names, no
+   email addresses, no link text. This file is on every page, so print /
+   download / paid-transition tracking lives here once instead of being
+   copied per page. Existing free_sample_click handlers stay as they are.
+   - free_sample_print: print button on the free sample (child/parent
+     sheet), printables (sheet type only, never the typed child name)
+     and gift worksheets (sheet slug only).
+   - file_download: explicit only where GA enhanced measurement does not
+     already fire it (download-attribute files, svg/png/html), so a PDF
+     link enhanced measurement tracks is not double-counted.
+   - paid_transition_click: Gumroad/PayPal checkout link from a parent
+     zone only (parents page, parent book sections, free-sample parent
+     books, reading-passport parent book). A Gumroad link inside a child
+     worksheet does not fire. This replaces the old purchase_click name:
+     a click is a transition to checkout, not a purchase. */
+(function () {
+  if (window.__wnwFunnelEvents) return;
+  window.__wnwFunnelEvents = true;
+  var SHEET_TYPES = ['trace','maze','color','count','cut','feel','routine','shapes'];
+  function lang() {
+    var l = (document.documentElement && document.documentElement.lang) || 'ar';
+    return l.indexOf('en') === 0 ? 'en' : 'ar';
+  }
+  function pagePath() { return location.pathname || '/'; }
+  function safeName(name) {
+    name = String(name || '').split('/').pop().split('?')[0].toLowerCase();
+    return /^[a-z0-9][a-z0-9._-]{0,80}$/.test(name) ? name : 'download';
+  }
+  function isParentZone(a) {
+    var p = pagePath();
+    if (/\/(parents|free-sample|reading-passport|reading-passport-en)\.html$/.test(p)) return true;
+    try {
+      return !!(a.closest && a.closest('#gumroad-book,#gumroad-scam,#booksList,#books-gift-email,.book-gift-link'));
+    } catch (e) { return false; }
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target;
+    if (!el || typeof window.wnwGaEvent !== 'function') return;
+    var btn = el.closest ? el.closest('button') : null;
+    var a = el.closest ? el.closest('a') : null;
+    var p = pagePath();
+    /* --- free_sample_print --- */
+    if (btn && btn.id === 'printChildBtn') {
+      window.wnwGaEvent('free_sample_print', { sheet_type: 'child_sheet', page_path: p, language: lang(), transport_type: 'beacon' });
+      return;
+    }
+    if (btn && btn.id === 'printParentBtn') {
+      window.wnwGaEvent('free_sample_print', { sheet_type: 'parent_sheet', page_path: p, language: lang(), transport_type: 'beacon' });
+      return;
+    }
+    if (btn && btn.id === 'printBtn' && /\/printables\.html$/.test(p)) {
+      var type = 'printable_sheet';
+      try {
+        var active = document.querySelector('.types button[aria-pressed="true"]');
+        var dt = active && active.getAttribute('data-type');
+        if (SHEET_TYPES.indexOf(dt) !== -1) type = dt;
+      } catch (err) {}
+      window.wnwGaEvent('free_sample_print', { sheet_type: type, page_path: p, language: lang(), transport_type: 'beacon' });
+      return;
+    }
+    if (btn && btn.id === 'printBtn' && /\/gifts\/[a-z0-9-]+\.html$/.test(p)) {
+      window.wnwGaEvent('free_sample_print', { sheet_type: safeName(p).replace(/\.html$/, ''), page_path: p, language: lang(), transport_type: 'beacon' });
+      return;
+    }
+    /* --- file_download: programmatic blob/data downloads --- */
+    if (btn && btn.id === 'dl' && /storybook-moonlight-kite/.test(p)) {
+      window.wnwGaEvent('file_download', { file_name: 'felfel-moonlight-kite-free-sample.pdf', file_extension: 'pdf', page_path: p, transport_type: 'beacon' });
+      return;
+    }
+    if (btn && btn.id === 'dlBtn' && /\/draw\.html$/.test(p)) {
+      window.wnwGaEvent('file_download', { file_name: 'my-picture.png', file_extension: 'png', page_path: p, transport_type: 'beacon' });
+      return;
+    }
+    if (!a || !a.href) return;
+    var href = String(a.href);
+    /* --- paid_transition_click: parent zone only --- */
+    var gum = href.match(/gumroad\.com\/l\/([a-z0-9]+)/i);
+    var paypal = /paypal\.com\//i.test(href);
+    if ((gum || paypal) && isParentZone(a)) {
+      var params = { destination: gum ? 'gumroad' : 'paypal', page_path: p, language: lang(), transport_type: 'beacon' };
+      if (gum) params.product_id = gum[1].toLowerCase();
+      window.wnwGaEvent('paid_transition_click', params);
+      return;
+    }
+    /* --- file_download: download attribute / non-enhanced-measurement types --- */
+    var ext = (href.split('?')[0].match(/\.([a-z0-9]{2,5})$/i) || [])[1];
+    ext = ext ? ext.toLowerCase() : '';
+    var hasDownload = a.hasAttribute && a.hasAttribute('download');
+    if (hasDownload || ['svg','png','jpg','jpeg','webp'].indexOf(ext) !== -1) {
+      var dlName = hasDownload ? a.getAttribute('download') : '';
+      window.wnwGaEvent('file_download', {
+        file_name: safeName(dlName || href),
+        file_extension: ext || 'file',
+        page_path: p, transport_type: 'beacon'
+      });
+    }
+  }, true);
 })();
