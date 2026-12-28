@@ -160,5 +160,5 @@ html,body{overflow-x:clip}
 header h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#ffd166}
 h2{color:#ffd166}.card{color:#eef6ff}.door{color:#172554}.door h3{color:#312e81}.door p{color:#334155;opacity:1}.door .sub a{color:#1d4ed8;background:#eff6ff}
 html[lang="en"] [lang="ar"]:not(html),html[lang="ar"] [lang="en"]:not(html){display:none!important}
-#story,.story{word-spacing:.14em}#story .word,#pageText .word{display:inline-block;margin-inline-end:.14em}
+#story,.story,.page-text{word-spacing:.08em;letter-spacing:0;line-height:1.95}#story .word,#pageText .word,.page-text .word{display:inline;margin:0;padding:0 1px;white-space:normal}button,.btn{background:linear-gradient(90deg,#5b21b6,#9d174d);color:#fff}button.alt,.btn.alt{background:linear-gradient(90deg,#075985,#0e7490);color:#fff}button.gold,.btn.gold{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#2a1800}button:disabled,.btn:disabled{opacity:.72}
 @media(max-width:820px){header nav{flex-wrap:wrap!important;overflow:visible!important}header nav a{flex:1 1 29%;justify-content:center;text-align:center;padding:8px 6px;font-size:.88rem}}
