@@ -424,7 +424,27 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   ok('sitemap lists canonical language pages only; independent English pages remain');
 }
 
-/* ---- 7. Phone visual QA invariants (2026-12-24) ---- */
+/* ---- 7. HTML heads do not expose query-language canonicals/alternates ---- */
+{
+  const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
+    const rel = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(rel) : rel.endsWith('.html') ? [rel] : [];
+  });
+  const htmlFiles = walk('.');
+  for (const rel of htmlFiles) {
+    const head = read(rel).split('</head>')[0];
+    assert.doesNotMatch(head, /<link\b(?=[^>]*rel=["']alternate["'])(?=[^>]*hreflang=["']en["'])[^>]*\?lang=en/i,
+      rel + ': hreflang must not target query-language duplicates');
+    assert.doesNotMatch(head, /(?:B\s*\+\s*['"]\?lang=en|c\.href\s*\+\s*['"]\?lang=en)/,
+      rel + ': runtime code must not make query-language URLs self-canonical');
+    const canonical = head.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)?.[1];
+    assert.ok(!canonical || !/[?&]lang=en(?:&|$)/.test(canonical), rel + ': canonical tag stays on the path URL');
+  }
+  assert.ok(read('index.html').includes("var u=B;"), 'language switch keeps interface selection while canonical stays fixed');
+  ok('HTML heads: no query-language hreflang/canonical across ' + htmlFiles.length + ' pages');
+}
+
+/* ---- 8. Phone visual QA invariants (2026-12-24) ---- */
 {
   const css = read('assets/kids.css');
   const assistant = read('assets/kids-assistant.js');
