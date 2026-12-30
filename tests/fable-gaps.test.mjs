@@ -347,19 +347,24 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   assert.ok(store.size >= 47, 'precache populated on fresh install: ' + store.size);
   ok('SW fresh install precaches ' + store.size + ' files (' + present.length + ' present of ' + precacheList.length + ' listed)');
 
-  /* Exact versioned URLs the pages reference are the ones precached:
-     derive the unified asset version from the SW precache list itself. */
-  const assetVersion = precacheList.find(u => u.startsWith('assets/consent.js?v=')).split('?v=')[1];
+  /* Every page's versioned URL must match the per-file URL in the SW
+     precache list. Files may advance independently; they need not share one
+     global version. */
+  const assetVersionByPath = new Map(precacheList.map((entry) => {
+    const i = entry.lastIndexOf('?v=');
+    return [i === -1 ? entry : entry.slice(0, i), i === -1 ? '' : entry.slice(i + 3)];
+  }));
+  const assetVersion = assetVersionByPath.get('assets/consent.js');
   for (const f of ['assets/kids.js', 'assets/consent.js', 'assets/kids-assistant.js',
                    'assets/kids.css', 'assets/article.js', 'assets/article.css'])
-    assert.ok(precacheList.includes(f + '?v=' + assetVersion), 'precache exact version: ' + f);
+    assert.ok(assetVersionByPath.get(f), 'precache version exists: ' + f);
   let activated; handlers.activate({ waitUntil: p => { activated = p; } });
   await activated;
   assert.deepEqual(deleted, ['aff-v0-old'], 'old cache version deleted, current kept: ' + CURRENT_CACHE);
-  ok('SW precache versions exact (?v=' + assetVersion + '); old cache deleted, ' + CURRENT_CACHE + ' kept');
+  ok('SW per-file precache versions exact; old cache deleted, current ' + CURRENT_CACHE + ' kept');
 
-  /* Every page references one unified asset version and loads consent.js
-     (which registers the SW), including gifts/ and passport pages. */
+  /* Every page references the exact per-file asset version precached by the
+     SW and loads consent.js (which registers the SW), including gifts/ and passport pages. */
   const htmlFiles = [];
   for (const p of fs.readdirSync(root, { recursive: true })) {
     const rel = String(p);
@@ -369,12 +374,12 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
   for (const rel of htmlFiles) {
     const t = read(rel);
     assert.ok(t.includes('consent.js?v=' + assetVersion), rel + ' loads consent.js?v=' + assetVersion);
-    for (const m of t.matchAll(/assets\/(?:consent|kids-assistant|kids|article)\.js\?v=([\w-]+)/g))
-      assert.equal(m[1], assetVersion, rel + ' unified script version');
-    for (const m of t.matchAll(/assets\/(?:kids|article)\.css\?v=([\w-]+)/g))
-      assert.equal(m[1], assetVersion, rel + ' unified style version');
+    for (const m of t.matchAll(/(assets\/(?:consent|kids-assistant|kids|article)\.js)\?v=([\w-]+)/g))
+      assert.equal(m[2], assetVersionByPath.get(m[1]), rel + ' precached version for ' + m[1]);
+    for (const m of t.matchAll(/(assets\/(?:kids|article)\.css)\?v=([\w-]+)/g))
+      assert.equal(m[2], assetVersionByPath.get(m[1]), rel + ' precached version for ' + m[1]);
   }
-  ok(htmlFiles.length + ' pages: unified ?v=' + assetVersion + ', consent.js on every page');
+  ok(htmlFiles.length + ' pages: per-file versions match SW precache; consent.js on every page');
 
   const offlineGet = async (url, mode = 'cors') => {
     let result; handlers.fetch({ request: { method: 'GET', url, mode }, respondWith: p => { result = p; } });
@@ -406,7 +411,20 @@ const storage = () => { const m = new Map(); return { getItem: k => m.get(k) ?? 
 }
 
 
-/* ---- 6. Phone visual QA invariants (2026-12-24) ---- */
+/* ---- 6. Sitemap language alternates must be independently canonical ---- */
+{
+  const sitemap = read('sitemap.xml');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const alternates = [...sitemap.matchAll(/<xhtml:link\b[^>]*\bhref="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(locs.length > 0, 'sitemap has canonical page entries');
+  assert.ok(locs.every((url) => !/[?&]lang=en(?:&|$)/.test(url)), 'query-language duplicates are not sitemap locations');
+  assert.ok(alternates.every((url) => !/[?&]lang=en(?:&|$)/.test(url)), 'hreflang never points at query-language duplicates');
+  assert.ok(alternates.every((url) => locs.includes(url)), 'every hreflang target is represented by a canonical sitemap URL');
+  assert.ok(locs.includes('https://aifableforge.site/story-kindness-card-en.html'), 'independent English pages remain listed');
+  ok('sitemap lists canonical language pages only; independent English pages remain');
+}
+
+/* ---- 7. Phone visual QA invariants (2026-12-24) ---- */
 {
   const css = read('assets/kids.css');
   const assistant = read('assets/kids-assistant.js');
