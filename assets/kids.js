@@ -15,11 +15,11 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
 document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
 document.querySelectorAll('[data-tph]').forEach(e=>e.placeholder=t(e.dataset.tph));
 let b=document.getElementById('langBtn');if(b)b.textContent=lang==='ar'?'🇬🇧 English':'🇸🇦 العربية';
-syncStars();markCurrentNav();document.querySelectorAll('header nav a,footer a').forEach(function(a){var href=a.getAttribute('href');if(!href||href.indexOf('://')>-1||href.charAt(0)==='#'||a.hasAttribute('hreflang'))return;var clean=href.split('?')[0];if(clean&&clean.slice(-5)!=='.html'&&clean!=='/'&&clean!=='index.html')return;var q=new URLSearchParams(href.split('?')[1]||'');if(lang==='en')q.set('lang','en');else q.delete('lang');var qs=q.toString();a.setAttribute('href',clean+(qs?'?'+qs:''))});document.querySelectorAll('header nav,footer nav').forEach(e=>e.setAttribute('aria-label',lang==='ar'?'التنقل':'Navigation'));document.querySelectorAll('footer nav a[data-ar]').forEach(e=>e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en);document.querySelectorAll('.nav-hint').forEach(e=>e.textContent=lang==='ar'?'↔ مرّر لترى كل الأنشطة':'↔ Swipe to see every activity');if(window.onLang)onLang();}
+syncStars();markCurrentNav();document.querySelectorAll('header nav a,footer a').forEach(function(a){var href=a.getAttribute('href');if(!href||href.indexOf('://')>-1||href.charAt(0)==='#'||a.hasAttribute('hreflang'))return;var clean=href.split('?')[0];if(clean&&clean.slice(-5)!=='.html'&&clean!=='/'&&clean!=='index.html')return;var q=new URLSearchParams(href.split('?')[1]||'');q.delete('lang');var qs=q.toString();a.setAttribute('href',clean+(qs?'?'+qs:''))});document.querySelectorAll('header nav,footer nav').forEach(e=>e.setAttribute('aria-label',lang==='ar'?'التنقل':'Navigation'));document.querySelectorAll('footer nav a[data-ar]').forEach(e=>e.textContent=lang==='ar'?e.dataset.ar:e.dataset.en);document.querySelectorAll('.nav-hint').forEach(e=>e.textContent=lang==='ar'?'↔ مرّر لترى كل الأنشطة':'↔ Swipe to see every activity');if(window.onLang)onLang();}
 function markCurrentNav(){let page=(location.pathname.split('/').pop()||'index.html');if(page==='')page='index.html';
 document.querySelectorAll('header nav a').forEach(a=>{let cur=a.getAttribute('href')===page;
 if(cur){a.setAttribute('aria-current','page');try{let nav=a.parentElement;if(nav.scrollWidth>nav.clientWidth){let nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();nav.scrollLeft+=(ar.left+ar.width/2)-(nr.left+nr.width/2)}}catch(e){}}else a.removeAttribute('aria-current')})}
-function toggleLang(){affStopAllAudio();lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);try{var q=new URLSearchParams(location.search);if(lang==='en')q.set('lang','en');else q.delete('lang');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}applyLang();if(window.affApplyMeta)affApplyMeta(lang);}
+function toggleLang(){affStopAllAudio();lang=lang==='ar'?'en':'ar';lsSet('aff-lang',lang);try{var q=new URLSearchParams(location.search);q.delete('lang');var qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch(e){}applyLang();if(window.affApplyMeta)affApplyMeta(lang);}
 function stars(){return lsNum('aff-stars')}
 function awardOnce(key,n=1){let k='aff-awarded';let a=lsJSON(k,[]);if(!Array.isArray(a))a=[];if(a.includes(key)){syncStars();return false}a.push(key);lsSet(k,JSON.stringify(a.slice(-500)));addStar(n);syncStars();return true}
 function syncStars(){try{let s=stars();let e=document.getElementById('stars');if(e)e.textContent='⭐ '+s;
@@ -90,7 +90,7 @@ const BADGES=[[5,"🌱","البداية","First steps"],[15,"⭐","نجم صاع
 function badgesHTML(){return ''}
 function pathHTML(){let steps=lang==='ar'?[["🌱","2-4","قصص وأغانٍ","stories.html"],["⭐","5-7","أحاجي وحساب","math.html"],["🚀","8-10","تحديات ومعلومات","facts.html"]]:
 [["🌱","2-4","Stories & songs","stories.html"],["⭐","5-7","Riddles & math","math.html"],["🚀","8-10","Challenges & facts","facts.html"]];
-return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}${lang==='en'?'?lang=en':''}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
+return `<h2>${t('path')}</h2><div class="path">`+steps.map((s,i)=>`<a class="step s${i}" href="${s[3]}"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></a>${i<2?'<div class="trail">•••</div>':''}`).join('')+'</div>'}
 /* Service worker registration lives in consent.js (loaded on every page). */
 document.addEventListener('DOMContentLoaded',()=>{let l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
 lsSet('aff-visits',lsNum('aff-visits')+1)});
@@ -102,8 +102,8 @@ let seed=page.length+daySeed();let picks=[0,1,2,3].map(i=>feats[(seed+i*3)%feats
 let quests=ar?['اقرأ قصة وارسم بطلها','عدّ 10 أشياء حمراء حولك','اطبع ورقة متاهة وحلّها','قلّد صوت حيوان وخمنه مع عائلتك','تتبّع اسمك ثلاث مرات','ابحث عن شكل دائرة ومربع حولك']:['Read a story and draw its hero','Count 10 red things around you','Print a maze sheet and solve it','Imitate an animal sound for your family','Trace your name three times','Find a circle and a square around you'];
 let d=document.createElement('section');d.id='enrich';d.className='card';
 d.innerHTML=`<h2>${ar?'🌟 المزيد لاستكشافه':'🌟 More to explore'}</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${picks.map(f=>`<a class="btn" href="${f[0]}${ar?'':'?lang=en'}" style="text-decoration:none;text-align:center;margin:0">${f[1]} ${ar?f[2]:f[3]}</a>`).join('')}</div>
-<p class="story">🖨️ ${ar?'ورقة طباعة اليوم جاهزة بلا شاشة':'Today printable is ready, screen-free'}: <a href="printables.html${ar?'':'?lang=en'}">${ar?'اطبع الآن':'Print now'}</a> · 🗺️ <a href="adventure.html${ar?'':'?lang=en'}">${ar?'ابدأ مغامرة جديدة':'Start a new adventure'}</a></p>`;
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${picks.map(f=>`<a class="btn" href="${f[0]}" style="text-decoration:none;text-align:center;margin:0">${f[1]} ${ar?f[2]:f[3]}</a>`).join('')}</div>
+<p class="story">🖨️ ${ar?'ورقة طباعة اليوم جاهزة بلا شاشة':'Today printable is ready, screen-free'}: <a href="printables.html">${ar?'اطبع الآن':'Print now'}</a> · 🗺️ <a href="adventure.html">${ar?'ابدأ مغامرة جديدة':'Start a new adventure'}</a></p>`;
 main.appendChild(d)}
 document.addEventListener('DOMContentLoaded',()=>setTimeout(enrichPage,50));
 const _toggleLang=toggleLang;toggleLang=function(){_toggleLang();setTimeout(enrichPage,50)};
@@ -115,8 +115,8 @@ function continueHTML(){let page=(location.pathname.split('/').pop()||'index.htm
  let all=[['letters.html','✏️','تتبّع الحروف','Trace letters'],['storybook.html','📚','كتاب القصص المصوّر','Audio storybook'],['stories.html','📖','قصص فلفل','Felfel stories'],['games.html','🎮','الألعاب','Games'],['adventure.html','🗺️','مغامرة اختر طريقك','Choose your path'],['music.html','🎵','الأغاني','Songs'],['math.html','🔢','الحساب الذهني','Mental math'],['draw.html','🎨','ارسم ولوّن','Draw & color'],['riddles.html','🧩','الأحاجي','Riddles'],['explore.html','🔭','المستكشف','Explorer']];
  let last=v.find(x=>x!==page&&all.some(a=>a[0]===x));let next=all.find(a=>a[0]!==page&&!v.includes(a[0]))||all.find(a=>a[0]!==page);
  let ar=lang==='ar';let h='';
- if(last){let a=all.find(x=>x[0]===last);h+=`<p class="story">▶️ <b>${ar?'أكمل من حيث وقفت':'Continue where you left'}:</b> <a href="${a[0]}${ar?'':'?lang=en'}">${a[1]} ${ar?a[2]:a[3]}</a></p>`}
- if(next)h+=`<p class="story">🚀 <b>${ar?'مغامرتك التالية':'Your next adventure'}:</b> <a href="${next[0]}${ar?'':'?lang=en'}">${next[1]} ${ar?next[2]:next[3]}</a></p>`;
+ if(last){let a=all.find(x=>x[0]===last);h+=`<p class="story">▶️ <b>${ar?'أكمل من حيث وقفت':'Continue where you left'}:</b> <a href="${a[0]}">${a[1]} ${ar?a[2]:a[3]}</a></p>`}
+ if(next)h+=`<p class="story">🚀 <b>${ar?'مغامرتك التالية':'Your next adventure'}:</b> <a href="${next[0]}">${next[1]} ${ar?next[2]:next[3]}</a></p>`;
  return h}
 document.addEventListener('DOMContentLoaded',()=>{trackVisit();setTimeout(()=>{let e=document.getElementById('enrich');if(e&&!document.getElementById('continueBox')){let d=document.createElement('div');d.id='continueBox';d.innerHTML=continueHTML();e.prepend(d)}},120)});
 
