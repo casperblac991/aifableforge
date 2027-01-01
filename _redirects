@@ -7,6 +7,50 @@
 /blog /blog.html 301
 /blog/ /blog.html 301
 
+# Trailing-slash variants of the clean URLs below (must precede the
+# /*/ wildcard, which would otherwise map them to a missing index.html).
+/stories/ /stories.html 301
+/storybook/ /storybook.html 301
+/interactive-storybook/ /interactive-storybook.html 301
+/letters/ /letters.html 301
+/games/ /games.html 301
+/music/ /music.html 301
+/videos/ /videos.html 301
+/riddles/ /riddles.html 301
+/math/ /math.html 301
+/facts/ /facts.html 301
+/explore/ /explore.html 301
+/library/ /library.html 301
+/ai/ /ai.html 301
+/draw/ /draw.html 301
+/adventure/ /adventure.html 301
+/tshirts/ /tshirts.html 301
+/printables/ /printables.html 301
+/parents/ /parents.html 301
+/gifts/ /gifts.html 301
+/free-sample/ /free-sample.html 301
+/privacy/ /privacy.html 301
+/reading-passport/ /reading-passport.html 301
+/reading-passport-en/ /reading-passport-en.html 301
+/storybook-moonlight-kite/ /storybook-moonlight-kite.html 301
+/en/ /en.html 301
+/gifts/activity-week/ /gifts/activity-week.html 301
+/gifts/arabic-letters/ /gifts/arabic-letters.html 301
+/gifts/count-match/ /gifts/count-match.html 301
+/gifts/crossword/ /gifts/crossword.html 301
+/gifts/english-letters/ /gifts/english-letters.html 301
+/gifts/gift-card/ /gifts/gift-card.html 301
+/gifts/kindness-coupons/ /gifts/kindness-coupons.html 301
+/gifts/maze-pack/ /gifts/maze-pack.html 301
+/gifts/name-tracing/ /gifts/name-tracing.html 301
+/gifts/numbers/ /gifts/numbers.html 301
+/gifts/puzzle/ /gifts/puzzle.html 301
+/gifts/story/ /gifts/story.html 301
+/gifts/storybook-sample/ /gifts/storybook-sample.html 301
+/gifts/tracing-arabic/ /gifts/tracing-arabic.html 301
+/gifts/tracing-english/ /gifts/tracing-english.html 301
+/gifts/tracing-numbers/ /gifts/tracing-numbers.html 301
+
 # Workers Static Assets html_handling:"none" serves exact files only,
 # so map directory URLs to their index.html without redirecting .html.
 / /index.html 200
